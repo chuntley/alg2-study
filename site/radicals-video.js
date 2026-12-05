@@ -61,7 +61,7 @@ window.whiteboardVideo = (() => {
       chapters: () => recording.chapters,
       voice: () => "OpenAI Marin",
       invitation: guide.intro,
-      prompts: guide.steps.map(step => step[1].split(/(?<=[.!?])\s+/)[0]),
+      prompts: guide.steps.map(step => step[1].replace(/([.!?])\s+[\s\S]*$/, "$1")),
     };
   }
 
@@ -149,7 +149,14 @@ window.whiteboardVideo = (() => {
 
     const buttons = [...lesson.querySelectorAll("[data-video-chapter]")];
     let activeChapter = -1;
+    let pendingChapter = review?.startChapter > 0 && chapters[review.startChapter] ? review.startChapter : null;
+    function seekToPendingChapter() {
+      if (pendingChapter === null || video.readyState < HTMLMediaElement.HAVE_METADATA) return;
+      video.currentTime = chapters[pendingChapter].start;
+      pendingChapter = null;
+    }
     function markChapter() {
+      if (pendingChapter !== null) return;
       const index = chapters.findLastIndex(chapter => video.currentTime >= chapter.start - .001);
       if (index === activeChapter || index < 0) return;
       activeChapter = index;
@@ -161,7 +168,9 @@ window.whiteboardVideo = (() => {
       });
     }
     buttons.forEach((button, i) => button.addEventListener("click", () => {
-      video.currentTime = chapters[i].start;
+      pendingChapter = i;
+      seekToPendingChapter();
+      // Safari needs the play request during the tap, even if the seek must wait for metadata.
       video.play().catch(() => video.focus());
       // On a phone the chapter list and the board can be multiple screens apart.
       if (window.matchMedia("(max-width: 820px), (max-width: 940px) and (max-height: 520px)").matches) {
@@ -173,11 +182,9 @@ window.whiteboardVideo = (() => {
       }
     }));
     video.addEventListener("timeupdate", markChapter);
-    if (review?.startChapter > 0 && chapters[review.startChapter]) {
-      const resume = () => { video.currentTime = chapters[review.startChapter].start; };
-      if (video.readyState) resume();
-      else video.addEventListener("loadedmetadata", resume, {once: true});
-    } else markChapter();
+    video.addEventListener("loadedmetadata", seekToPendingChapter);
+    seekToPendingChapter();
+    markChapter();
   }
 
   return { render, mount, has: questionId => Object.hasOwn(lessons, questionId) };
