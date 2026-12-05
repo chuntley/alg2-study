@@ -59,7 +59,8 @@ window.makePractice = function makePractice(question) {
     const radical = m + 1;
     const denominator = m * m - prime;
     const common = gcd(gcd(real, radical), denominator);
-    const top = `${real / common} + ${radical / common}√${prime}`;
+    const coefficient = radical / common;
+    const top = `${real / common} + ${coefficient === 1 ? "" : coefficient}√${prime}`;
     const bottom = denominator / common;
     return result(
       `Rationalize (1 + √${prime})/(${m} − √${prime}).`,

@@ -1643,7 +1643,7 @@ window.studyData = {
         71
       ],
       "prompt": "Sketch the linear, absolute-value, quadratic, cubic, square-root and cube-root parent functions. Describe all transformations of y = −3√(x + 4) + 2 and y = (1/2)(x − 3)² + 1.",
-      "answer": "All six parents pass through (0, 0). For x, |x|, x², x³, also plot (1, 1) and test x = −1. For √x, start at the origin and use (1, 1) and (4, 2). For ∛x, use (−8, −2) and (8, 2). Stretch the square-root parent vertically by 3 and reflect across the x-axis, then shift left 4 and up 2. Compress the quadratic vertically by 1/2, then shift right 3 and up 1."
+      "answer": "All six parents pass through (0, 0). Look two units to each side of the origin. The line passes through (−2, −2) and (2, 2). The V for |x| passes through (−2, 2) and (2, 2). The smooth U for x² passes through (−2, 4) and (2, 4). The cubic flattens at the origin and passes through (−2, −8) and (2, 8). The square-root curve starts at the origin and extends right through (1, 1) and (4, 2). The cube-root curve is steep at the origin and extends both ways through (−8, −2) and (8, 2). Stretch the square-root parent vertically by 3 and reflect across the x-axis, then shift left 4 and up 2. Compress the quadratic vertically by 1/2, then shift right 3 and up 1."
     },
     {
       "id": "P36",
