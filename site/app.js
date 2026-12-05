@@ -185,9 +185,9 @@ function videoResources(topic) {
   ).join("")}</ul>`;
   const primary = matched.length ? matched : general;
   const more = matched.length ? [...general, ...other] : other;
-  return primary.length
-    ? list(primary) + (more.length ? `<details class="written-walkthrough"><summary>More resources for this topic</summary>${list(more)}</details>` : "")
-    : list(more);
+  return (primary.length ? list(primary) : "") + (more.length
+    ? `<details class="written-walkthrough"><summary>More resources for this topic</summary>${list(more)}</details>`
+    : "");
 }
 
 function formatMath(text) {

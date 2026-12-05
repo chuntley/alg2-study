@@ -53,12 +53,12 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 ## Classifying numbers and properties
 
-**Questions 28–35** ask for every set that applies after simplification. For this course, count natural numbers from 1 unless your teacher specifies otherwise. Whole numbers add 0, integers include negative whole numbers, and rationals are ratios of integers with nonzero denominator. Irrational numbers are real. All reals are complex, and numbers with a nonzero imaginary component are nonreal complex.
+**Questions 28–35** ask for every set that applies after simplification. In the class diagram, the natural numbers start at 1. Adding zero gives the whole numbers. The integers also include −1, −2, −3, and so on. A rational number can be written as a ratio of integers with a nonzero denominator. Irrational numbers are real. All reals are complex, and numbers with a nonzero imaginary component are nonreal complex.
 
 **Questions 36–39** ask what changed from one side to the other. Distribution multiplies into a sum or difference, commutation swaps order, additive inverses sum to zero, and multiplicative inverses multiply to one for nonzero values.
 
-- **At 0:30, watch how the sets nest. At 4:12, skip to worked examples.** [Understand The Math · Classification structure](https://www.youtube.com/watch?v=Tgzp8TOHFW4&t=30s) · [Worked examples](https://www.youtube.com/watch?v=Tgzp8TOHFW4&t=252s)
-- **Use the examples to tell a change in order from distribution.** [XoaX · Properties of the real numbers](https://xoax.net/sub_math/crs_algebra/Lesson3/)
+- **For #28–35, start at 0:30 to see how the real-number sets nest. At 4:12, skip to worked examples.** [Understand The Math · Classification structure](https://www.youtube.com/watch?v=Tgzp8TOHFW4&t=30s) · [Worked examples](https://www.youtube.com/watch?v=Tgzp8TOHFW4&t=252s)
+- **For #36–39, use the examples to tell a change in order from distribution.** [XoaX · Properties of the real numbers](https://xoax.net/sub_math/crs_algebra/Lesson3/)
 - Class reference · [1.1 Real numbers and properties](normalized/unit-1.md#lesson-11). Try P12–P13.
 
 ## Factoring
@@ -70,6 +70,7 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 - **For #44, watch how the first and last terms are squares and how the middle term confirms the repeated factor.** [Khan Academy · Factoring perfect squares](https://www.khanacademy.org/math/get-ready-for-algebra-ii/x6e4201668896ef07%3Aget-ready-for-polynomial-operations-and-complex-numbers/x6e4201668896ef07%3Afactoring-quadratics-with-perfect-squares/v/factoring-perfect-square-trinomials)
 - **For #45, jump to 18:15.** Look for the repeated power that becomes a single variable. After factoring, substitute the original power back into each factor. [The Organic Chemistry Tutor · Substitution](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1095s)
 - **For #41–43, jump to 23:49.** Identify the two cube bases before choosing the signs in the binomial and trinomial. [The Organic Chemistry Tutor · Cubes](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1429s)
+- **For #46, watch the middle term split.** After removing the GCF, use the factoring X to find two numbers with product ac and sum b. Follow how those numbers create two groups with the same binomial factor. [Khan Academy · Intro to grouping](https://www.khanacademy.org/math/algebra-home/alg-polynomials/alg-factoring-quadratics-2/v/factor-by-grouping-and-factoring-completely)
 - **For #47, jump to 26:47.** Follow the common binomial that appears after the terms are grouped in pairs. [The Organic Chemistry Tutor · Grouping](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1607s)
 - Class references · [5.2 Factoring polynomials](normalized/unit-5.md#lesson-52), [Factoring brochure](normalized/unit-5.md#factoring-brochure). Try P14–P18.
 
@@ -109,7 +110,8 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 - **For #62, watch how the two cube bases go into the short factor and the three terms of the longer factor.** Identify the two bases in your problem before using the pattern. [Khan Academy · Factoring difference of cubes](https://www.khanacademy.org/math/algebra2/polynomial-functions/modal/v/difference-of-cubes-factoring)
 - **For #63, watch the grouping example beginning at 26:47.** Then turn each factor into an equation. [The Organic Chemistry Tutor · Factoring by grouping](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1607s)
-- **For #64–65, watch for the connection between the exponent on a factor and the graph at that zero.** [Khan Academy · Multiplicity of zeros](https://www.khanacademy.org/math/algebra-2-essentials/xaaae95a5ff080389%3Apolynomial-graphs/xaaae95a5ff080389%3Amultiplicity-of-zeros-of-polynomials/v/polynomial-zero-multiplicity)
+- **For #64, watch for the connection between the exponent on a factor and the graph at that zero.** [Khan Academy · Multiplicity of zeros](https://www.khanacademy.org/math/algebra-2-essentials/xaaae95a5ff080389%3Apolynomial-graphs/xaaae95a5ff080389%3Amultiplicity-of-zeros-of-polynomials/v/polynomial-zero-multiplicity)
+- **For #65, watch each zero become a factor.** Use the multiplicity as its exponent. The guide asks for one possible polynomial, so you can choose a leading coefficient of 1. [Mathispower4u · Building a polynomial from its zeros](https://www.youtube.com/watch?v=zqx8oAZVP5I)
 - Class references · [5.4 Zeros and multiplicity](normalized/unit-5.md#lesson-54), [5.5 Solving polynomials](normalized/unit-5.md#lesson-55). Try P28–P30.
 
 ## Radical equations
@@ -118,6 +120,7 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 - **For #69, jump to 4:29 to check both candidates, or to 5:45 to see the sign mismatch.** In that example, one candidate gives a positive left side and a negative right side. Look for that same mismatch when you substitute into your own original equation. [Khan Academy · Checking candidates](https://www.youtube.com/watch?v=711pdW8TbbY&t=269s) · [Seeing the sign mismatch](https://www.youtube.com/watch?v=711pdW8TbbY&t=345s)
 - **For #66, use the one-solution example and pause after the radical is isolated.** [City Tech · Solving radical equations video guide](https://openlab.citytech.cuny.edu/math1275videolibrary/solving-equations-with-rational-exponents-and-radicals/)
+- **For #67, watch the cube root disappear when both sides are cubed.** Keep the entire radicand together. After solving for the variable, substitute it into the original cube root. [Khan Academy · Solving cube-root equations](https://www.khanacademy.org/math/algebra2/radical-equations-and-functions/solve-cube-root-equations/v/solving-radical-equations-2)
 - Class reference for roots · [6.1 Nth root](normalized/unit-6.md#lesson-61). Try P31–P34.
 
 ## Transformations and graph features
@@ -129,6 +132,7 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 - **For #70–71, watch how an inside change moves a graph horizontally while an outside change moves it vertically.** [Khan Academy · Identifying function transformations](https://www.khanacademy.org/math/algebra-home/alg-functions/alg-stretching-functions/v/shifting-and-reflecting-functions)
 - **For #75, jump to the square-root chapter at 20:45.** [The Organic Chemistry Tutor · Parent functions](https://www.youtube.com/watch?v=Qt6X5KNbZ5c&t=1245s)
 - **For #73, watch for mapping the vertex and a point on each side.** [Khan Academy · Graphing absolute-value functions](https://www.khanacademy.org/math/algebra/x2f4f7d/graphing-absolute-value-functions/v/graphing-absolute-value-functions)
+- **For #72–76, trace increasing and decreasing intervals from left to right.** Use the x-coordinates to describe each interval. For the cubic, write both coordinates when you label a turning point. [Khan Academy · Increasing and decreasing intervals](https://www.khanacademy.org/math/algebra/algebra-functions/v/increasing-decreasing-positive-and-negative-intervals)
 - Class references · [3.2 Absolute-value graphs](normalized/unit-3.md#lesson-32), [3.3 Transformations](normalized/unit-3.md#lesson-33), [3.4–3.6 Quadratic graphs](normalized/unit-3.md#lesson-34), [5.3 Polynomial graphs](normalized/unit-5.md#lesson-53). Try P35–P40.
 
 ## Graphing absolute-value inequalities
@@ -146,5 +150,6 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 - **For #84, start at 0:17.** The given number is the output. Watch how setting the linear rule equal to that output lets you solve for the input. [Mathispower4u · Finding the input of a linear function](https://www.youtube.com/watch?v=81dH0PddPcY&t=17s)
 - **For #86, read the product example.** Multiply the whole rules at the same input and distribute each term across the other polynomial. [Khan Academy · Multiplying and dividing functions](https://www.khanacademy.org/math/math-1-2-3/math3/math3-manipulating-func/a/multiplying-and-dividing-functions)
 - **For #87, read the quotient example.** Put the functions in the stated order, and exclude every zero of the original denominator before simplifying. [Khan Academy · Domain of a quotient of functions](https://www.khanacademy.org/math/math-1-2-3/math3/math3-manipulating-func/a/multiplying-and-dividing-functions)
+- **For #89, watch the same input go into both functions in a sum.** On the guide, evaluate each output at −2, then add the two values. [Khan Academy · Adding functions](https://www.khanacademy.org/v/sum-of-functions)
 - **For #88 and #90, watch which function takes the first input in the worked example.** [Khan Academy · Intro to composing functions](https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86%3Afunctions/x2f8bb11595b61c86%3Acomposing-functions/v/function-composition)
 - Class references · [2.1 Relations and functions](normalized/unit-2.md#lesson-21), [Unit 5 guide, topic 6](normalized/unit-5.md#unit-5-guide). Try P42–P45.

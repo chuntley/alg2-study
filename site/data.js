@@ -469,12 +469,12 @@ window.studyData = {
         "P13"
       ],
       "explanations": [
-        "Questions 28–35 ask for every set that applies after simplification. For this course, count natural numbers from 1 unless your teacher specifies otherwise. Whole numbers add 0, integers include negative whole numbers, and rationals are ratios of integers with nonzero denominator. Irrational numbers are real. All reals are complex, and numbers with a nonzero imaginary component are nonreal complex.",
+        "Questions 28–35 ask for every set that applies after simplification. In the class diagram, the natural numbers start at 1. Adding zero gives the whole numbers. The integers also include −1, −2, −3, and so on. A rational number can be written as a ratio of integers with a nonzero denominator. Irrational numbers are real. All reals are complex, and numbers with a nonzero imaginary component are nonreal complex.",
         "Questions 36–39 ask what changed from one side to the other. Distribution multiplies into a sum or difference, commutation swaps order, additive inverses sum to zero, and multiplicative inverses multiply to one for nonzero values."
       ],
       "videos": [
         {
-          "cue": "At 0:30, watch how the sets nest. At 4:12, skip to worked examples.",
+          "cue": "For #28–35, start at 0:30 to see how the real-number sets nest. At 4:12, skip to worked examples.",
           "links": [
             {
               "name": "Understand The Math · Classification structure",
@@ -487,7 +487,7 @@ window.studyData = {
           ]
         },
         {
-          "cue": "Use the examples to tell a change in order from distribution.",
+          "cue": "For #36–39, use the examples to tell a change in order from distribution.",
           "links": [
             {
               "name": "XoaX · Properties of the real numbers",
@@ -597,6 +597,15 @@ window.studyData = {
             {
               "name": "The Organic Chemistry Tutor · Cubes",
               "url": "https://www.youtube.com/watch?v=mXvt9OumKH8&t=1429s"
+            }
+          ]
+        },
+        {
+          "cue": "For #46, watch the middle term split. After removing the GCF, use the factoring X to find two numbers with product ac and sum b. Follow how those numbers create two groups with the same binomial factor.",
+          "links": [
+            {
+              "name": "Khan Academy · Intro to grouping",
+              "url": "https://www.khanacademy.org/math/algebra-home/alg-polynomials/alg-factoring-quadratics-2/v/factor-by-grouping-and-factoring-completely"
             }
           ]
         },
@@ -965,11 +974,20 @@ window.studyData = {
           ]
         },
         {
-          "cue": "For #64–65, watch for the connection between the exponent on a factor and the graph at that zero.",
+          "cue": "For #64, watch for the connection between the exponent on a factor and the graph at that zero.",
           "links": [
             {
               "name": "Khan Academy · Multiplicity of zeros",
               "url": "https://www.khanacademy.org/math/algebra-2-essentials/xaaae95a5ff080389%3Apolynomial-graphs/xaaae95a5ff080389%3Amultiplicity-of-zeros-of-polynomials/v/polynomial-zero-multiplicity"
+            }
+          ]
+        },
+        {
+          "cue": "For #65, watch each zero become a factor. Use the multiplicity as its exponent. The guide asks for one possible polynomial, so you can choose a leading coefficient of 1.",
+          "links": [
+            {
+              "name": "Mathispower4u · Building a polynomial from its zeros",
+              "url": "https://www.youtube.com/watch?v=zqx8oAZVP5I"
             }
           ]
         }
@@ -1031,6 +1049,15 @@ window.studyData = {
             {
               "name": "City Tech · Solving radical equations video guide",
               "url": "https://openlab.citytech.cuny.edu/math1275videolibrary/solving-equations-with-rational-exponents-and-radicals/"
+            }
+          ]
+        },
+        {
+          "cue": "For #67, watch the cube root disappear when both sides are cubed. Keep the entire radicand together. After solving for the variable, substitute it into the original cube root.",
+          "links": [
+            {
+              "name": "Khan Academy · Solving cube-root equations",
+              "url": "https://www.khanacademy.org/math/algebra2/radical-equations-and-functions/solve-cube-root-equations/v/solving-radical-equations-2"
             }
           ]
         }
@@ -1150,6 +1177,15 @@ window.studyData = {
             {
               "name": "Khan Academy · Graphing absolute-value functions",
               "url": "https://www.khanacademy.org/math/algebra/x2f4f7d/graphing-absolute-value-functions/v/graphing-absolute-value-functions"
+            }
+          ]
+        },
+        {
+          "cue": "For #72–76, trace increasing and decreasing intervals from left to right. Use the x-coordinates to describe each interval. For the cubic, write both coordinates when you label a turning point.",
+          "links": [
+            {
+              "name": "Khan Academy · Increasing and decreasing intervals",
+              "url": "https://www.khanacademy.org/math/algebra/algebra-functions/v/increasing-decreasing-positive-and-negative-intervals"
             }
           ]
         }
@@ -1326,6 +1362,15 @@ window.studyData = {
             {
               "name": "Khan Academy · Domain of a quotient of functions",
               "url": "https://www.khanacademy.org/math/math-1-2-3/math3/math3-manipulating-func/a/multiplying-and-dividing-functions"
+            }
+          ]
+        },
+        {
+          "cue": "For #89, watch the same input go into both functions in a sum. On the guide, evaluate each output at −2, then add the two values.",
+          "links": [
+            {
+              "name": "Khan Academy · Adding functions",
+              "url": "https://www.khanacademy.org/v/sum-of-functions"
             }
           ]
         },
