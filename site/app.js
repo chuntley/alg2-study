@@ -400,11 +400,8 @@ function renderRoute() {
   elements["topic-list"].setAttribute("aria-label", review ? "Concept lessons" : "Study guide topics");
   elements.lesson.classList.toggle("concept-review", review);
   elements.lesson.setAttribute("aria-label", review ? "Current concept lesson" : "Current question");
-  if (previousView !== activeView || reviewRoute) {
-    elements["topic-controls"].classList.remove("open");
-    elements["topic-toggle"].setAttribute("aria-expanded", "false");
-    elements["topic-toggle"].setAttribute("aria-label", "Show topics");
-  }
+  elements["topic-toggle"].querySelector("span").textContent = review ? "Lessons" : "Topics";
+  setTopicsOpen(false);
   for (const link of document.querySelectorAll("[data-view]")) {
     if (link.dataset.view === activeView) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -429,12 +426,7 @@ function renderRoute() {
     }
     renderStudy();
     if (next) {
-      if (focusQuestion) {
-        moveFocus("problem-title");
-        elements["topic-controls"].classList.remove("open");
-        elements["topic-toggle"].setAttribute("aria-expanded", "false");
-        elements["topic-toggle"].setAttribute("aria-label", "Show study guide topics");
-      }
+      if (focusQuestion) moveFocus("problem-title");
       elements.lesson.scrollIntoView({ block: "start" });
     }
   }
@@ -450,10 +442,22 @@ function newPractice() {
   answerVisible = false;
 }
 
+function setTopicsOpen(open) {
+  const button = elements["topic-toggle"];
+  const label = activeView === "review" ? "lessons" : "topics";
+  elements["topic-controls"].classList.toggle("open", open);
+  button.setAttribute("aria-expanded", String(open));
+  button.setAttribute("aria-label", (open ? "Hide " : "Browse ") + label);
+  button.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu");
+}
 elements["topic-toggle"].addEventListener("click", () => {
-  const open = elements["topic-controls"].classList.toggle("open");
-  elements["topic-toggle"].setAttribute("aria-expanded", String(open));
-  elements["topic-toggle"].setAttribute("aria-label", open ? "Hide topics" : "Show topics");
+  setTopicsOpen(elements["topic-toggle"].getAttribute("aria-expanded") !== "true");
+});
+elements["topic-controls"].addEventListener("keydown", event => {
+  if (event.key === "Escape" && elements["topic-toggle"].offsetWidth) {
+    setTopicsOpen(false);
+    elements["topic-toggle"].focus();
+  }
 });
 elements["question-query"].addEventListener("input", () => {
   if (activeView === "review") window.conceptReview.navigation();

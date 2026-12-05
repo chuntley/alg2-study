@@ -1,8 +1,6 @@
 .guide-warmup { font-size: .96rem; line-height: 1.5; }
-.guide-warmup > summary { font-weight: 650; }
 .guide-warmup p { max-width: 68ch; }
 .guide-warmup .warmup-check { margin: .75rem 0; }
-.guide-warmup .warmup-check > summary { color: var(--mint); }
 .guide-warmup .warmup-rules { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1.25rem; row-gap: .4rem; margin: .65rem 0; }
 .guide-warmup .warmup-rules dt { color: var(--muted); }
 .guide-warmup .warmup-rules dd { margin: 0; color: var(--text); }

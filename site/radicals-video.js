@@ -163,6 +163,14 @@ window.whiteboardVideo = (() => {
     buttons.forEach((button, i) => button.addEventListener("click", () => {
       video.currentTime = chapters[i].start;
       video.play().catch(() => video.focus());
+      // On a phone the chapter list and the board can be multiple screens apart.
+      if (window.matchMedia("(max-width: 820px), (max-width: 940px) and (max-height: 520px)").matches) {
+        const frame = video.getBoundingClientRect();
+        if (frame.top < 0 || frame.bottom > window.innerHeight) {
+          video.focus({preventScroll: true});
+          video.scrollIntoView({block: "center"});
+        }
+      }
     }));
     video.addEventListener("timeupdate", markChapter);
     if (review?.startChapter > 0 && chapters[review.startChapter]) {

@@ -135,16 +135,6 @@
   margin-top: .9rem;
 }
 
-.whiteboard-question .written-walkthrough > summary {
-  min-height: 44px;
-  padding-block: .7rem;
-  line-height: 1.35;
-}
-
-.whiteboard-question .written-walkthrough[open] > summary {
-  color: var(--text);
-}
-
 .whiteboard-question .voice-transcript p {
   max-width: 70ch;
 }
@@ -185,14 +175,6 @@
 
 .guide-solutions .whiteboard-lesson > .more-guidance {
   margin: 0 0 clamp(.9rem, 1.7vw, 1.25rem);
-  padding-inline: .75rem;
-  border: 1px solid var(--lesson-rule);
-  border-radius: 9px;
-  background: var(--lesson-rail);
-}
-
-.guide-solutions .more-guidance > summary {
-  width: 100%;
 }
 
 .guide-solutions .more-guidance > p {
@@ -324,7 +306,7 @@
 }
 
 .lesson-q1 .slide-jumps button {
-  min-width: 40px;
+  min-width: 44px;
   min-height: 44px;
   border-color: var(--lesson-rule);
 }
@@ -413,6 +395,16 @@
     object-fit: contain;
     object-position: center top;
     background: #151b20;
+  }
+}
+
+@media (max-width: 940px) and (max-height: 520px) and (orientation: landscape) {
+  .whiteboard-lesson .lesson-fullscreen-player:not(.lesson-fullscreen-active) > video:not(:fullscreen) {
+    height: min(56.25vw, calc(100svh - 4.5rem));
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    background: var(--ground);
   }
 }
 
