@@ -70,7 +70,7 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 ## Polynomial division
 
-**Question 48** models long division. Align by degree, multiply by the whole divisor, subtract the whole product, and bring down the next term. **Question 49** models synthetic division. Use `c` from the divisor `x − c` and write a zero for the missing cubic coefficient. The guide accepts either method. Rebuild as `dividend = divisor × quotient + remainder`.
+**Question 48** models long division. Align by degree, multiply by the whole divisor, subtract the whole product, and bring down the next term. **Question 49** models synthetic division. Use `c` from the divisor `x − c` and write a zero for the missing cubic coefficient. You can use either method. Rebuild as `dividend = divisor × quotient + remainder`.
 
 - **For #48, watch the first subtraction.** The instructor divides a cubic by x + 2. Pause after the first quotient term, multiply it by both terms of the divisor, and line up the powers before subtracting. [Khan Academy · Long division by a linear expression](https://www.youtube.com/watch?v=G2VBRwXq1q4)
 - **For #49, watch which sign goes outside the synthetic division setup.** [Khan Academy · Intro to synthetic division](https://www.khanacademy.org/math/algebra-home/alg-polynomials/alg-synthetic-division-of-polynomials/v/intro-to-polynomial-synthetic-division-precalculus-khan-academy)

@@ -162,7 +162,7 @@ These problems use new numbers and the same methods as the assigned [study guide
 
 ## Transformations and graph features
 
-- **P35 · Warmup, #70–71** Sketch the six parent functions from the guide. Describe all transformations of `y = −3√(x + 4) + 2` and `y = (1/2)(x − 3)² + 1`.
+- **P35 · Warmup, #70–71** Sketch the linear, absolute-value, quadratic, cubic, square-root and cube-root parent functions. Describe all transformations of `y = −3√(x + 4) + 2` and `y = (1/2)(x − 3)² + 1`.
 - **P36 · #72** Sketch `y = (x + 2)² − 5`. Give domain, range, vertex, end behavior and monotonic intervals.
 - **P37 · #73** Sketch `y = −2|x − 1| + 4`. Give the vertex, domain, range, end behavior, and intervals where the function increases or decreases.
 - **P38 · #74** Use a sketch or Desmos to identify the relative maximum and minimum, domain, range, end behavior, and intervals of increase and decrease for `y = x³ − 3x² + 4`.

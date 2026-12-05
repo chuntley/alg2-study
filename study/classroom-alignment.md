@@ -32,7 +32,7 @@ Every assigned question was opened in a browser at phone and desktop widths. The
 
 ## The concept Review
 
-The 13 Review lessons cover 34 skills. They link to 40 selected study-guide questions and include 13 additional problems with worked answer checks. Each lesson has an **Examples from class** section. Across the lessons, 45 labeled links open 44 distinct pages of original material. A student can find the factoring X on page 5 of the factoring brochure, the long-division columns in lesson 5.6, the synthetic-division setup in lesson 5.7, or the boundary tables on page 2 of lesson 3.2.
+The 13 Review lessons cover 34 skills. They link to 40 selected study-guide questions and include 13 additional problems with worked answer checks. The authoring references cover 44 distinct pages of original material. They include the factoring X on page 5 of the factoring brochure, the long-division columns in lesson 5.6, the synthetic-division setup in lesson 5.7, or the boundary tables on page 2 of lesson 3.2.
 
 Two topics needed particular care when interpreting the scans. Lesson 5.1 and its quiz practice exponent rules with integer exponents. The Review applies those rules to the fractional exponents the mid-year guide assigns. Lesson 6.1 practices root arithmetic, and the mid-year guide explicitly asks students to solve radical equations and check their answers. The Review supplies the intermediate reasoning and shows why a candidate introduced by squaring can fail in the original equation.
 

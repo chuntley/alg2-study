@@ -45,7 +45,7 @@ window.guideWarmup = (() => {
 
   const items = {
     2: {
-      title: "Powers of i", page: 2, source: "lesson-4.4", classPage: 1, label: "4.4 Pure Imaginary Numbers, p. 1",
+      title: "Powers of i",
       hint: "Start with the definition of i. Multiply your answer by i to fill the next blank.",
       reveal: "Check the four powers",
       answer: () => `<dl class="warmup-rules">
@@ -56,7 +56,7 @@ window.guideWarmup = (() => {
         </dl><p>Multiply by i once more and you’re back at i. For a larger power, remove groups of four. For example, i¹⁴ = (i⁴)³ · i² = −1.</p>`,
     },
     4: {
-      title: "Special factoring patterns", page: 3, source: "lesson-5.2", classPage: 1, label: "5.2 Factoring Polynomials, p. 1",
+      title: "Special factoring patterns",
       hint: "Write the factors for a² − b², a³ + b³, and a³ − b³. Leave space for a three-term factor in each cube pattern.",
       reveal: "Check the three identities",
       answer: () => `<dl class="warmup-rules">
@@ -66,7 +66,7 @@ window.guideWarmup = (() => {
         </dl><p>In both cube patterns, copy the original sign into the short factor. Reverse it for the middle term in the long factor. The last term is always +b². For x³ + 8, the bases are x and 2, so the factors are (x + 2)(x² − 2x + 4).</p>`,
     },
     7: {
-      title: "The discriminant", page: 5, source: "unit-4-guide-v2", classPage: 4, label: "Unit 4 guide, p. 4, quadratic formula",
+      title: "The discriminant",
       hint: "Start from ax² + bx + c = 0. Which part of the quadratic formula sits under the square-root sign?",
       reveal: "Check the formula and root types",
       answer: () => `<p class="warmup-formula">d = b² − 4ac</p>
@@ -79,7 +79,7 @@ window.guideWarmup = (() => {
         </dl><p>For x² − 2x − 1 = 0, d = (−2)² − 4(1)(−1) = 8. Eight is positive and lies between 4 and 9, so the two roots are real and irrational.</p>`,
     },
     10: {
-      title: "Six parent graphs", page: 8, source: "lesson-3.3", classPage: 1, label: "3.3 Identifying Transformations, p. 1",
+      title: "Six parent graphs",
       hint: "Draw six pairs of axes and write one equation above each. Mark (0, 0) first, then use another point to set each shape.",
       reveal: "Compare the six sketches",
       answer: () => `<p>Each tick is one unit. Follow the arrows from the marked points to see how the graph continues.</p>
@@ -94,8 +94,6 @@ window.guideWarmup = (() => {
     return `<details class="warmup guide-warmup"><summary>Warm-up · ${item.title}</summary>
       <p>${escapedPrompt}</p><p>${item.hint}</p>
       <details class="warmup-check"><summary>${item.reveal}</summary>${item.answer()}</details>
-      <p class="warmup-references">${sourceCitation("final-guide", "Study guide, p. " + item.page, item.page)}
-      ${sourceCitation(item.source, item.label, item.classPage)}</p>
     </details>`;
   };
 })();

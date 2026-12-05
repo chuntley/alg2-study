@@ -38,10 +38,6 @@ svg.icon { display: inline-block; width: 1.15em; height: 1.15em; flex: none; fil
 .brand-symbol { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: var(--mint-ink); background: var(--mint); font: italic 1.65rem/1 var(--math); }
 .brand-divider { color: #82919a; padding: 0 3px; }
 .brand-detail { color: var(--muted); font-weight: 600; }
-.top-links { display: flex; align-items: stretch; gap: 20px; align-self: stretch; }
-.top-links a { display: flex; align-items: center; gap: 7px; position: relative; text-decoration: none; color: var(--muted); font-weight: 640; font-size: .9rem; white-space: nowrap; }
-.top-links a:hover, .top-links a[aria-current] { color: var(--mint); }
-.top-links a[aria-current]::after { content: ""; height: 2px; position: absolute; bottom: -1px; inset-inline: 0; background: var(--mint); }
 main { scroll-margin-top: 100px; max-width: 1380px; margin-inline: auto; padding: 30px; }
 .button { width: fit-content; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--text); min-height: 42px; padding: 8px 13px; display: inline-flex; gap: 8px; align-items: center; justify-content: center; font: 680 .875rem/1.25 var(--font); text-decoration: none; text-align: left; transition: background-color .15s, border-color .15s; }
 .button:hover:not(:disabled), .icon-button:hover { background: var(--raised); border-color: #78908b; }
@@ -86,7 +82,6 @@ main { scroll-margin-top: 100px; max-width: 1380px; margin-inline: auto; padding
 .problem { background: var(--paper); color: var(--paper-ink); border-radius: var(--radius); padding: 23px; display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 106px; }
 .problem-head { display: flex; align-items: baseline; justify-content: space-between; gap: 7px 14px; flex-wrap: wrap; }
 .problem-head h3, .help h3 { font-size: 1.15rem; }
-.problem-head a, .problem-source { color: var(--paper-muted); font-size: .77rem; display: inline-flex; align-items: center; gap: 4px; }
 .question-note { color: var(--paper-muted); font-size: .87rem; margin-top: 12px; }
 .equation { min-height: 80px; padding: 13px 0 17px; font: 1.65rem/1.38 var(--math); overflow-wrap: anywhere; text-wrap: pretty; }
 .equation.expression { font-size: 2rem; }
@@ -106,20 +101,7 @@ main { scroll-margin-top: 100px; max-width: 1380px; margin-inline: auto; padding
 .help-links li + li { border-top: 1px solid var(--line); margin-top: 9px; padding-top: 9px; }
 .help-links a { color: var(--mint); display: inline-flex; align-items: baseline; gap: 5px; margin: 3px 8px 0 0; font-weight: 650; }
 .pager { display: flex; gap: 12px; justify-content: space-between; margin-top: 14px; }
-.secondary-view { max-width: 960px; margin: 15px auto 0; }
-.secondary-view h1 { font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -.03em; }
-.secondary-view > p { color: var(--muted); margin: 9px 0 22px; max-width: 68ch; }
-.secondary-view h2 { font-size: 1.35rem; margin: 22px 0 11px; }
 .section-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.source-search { max-width: 480px; margin: 0 0 14px; }
-.source-search input { font-size: 1rem; }
-.source-count { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
-.source-entry { padding: 11px 0; border-bottom: 1px solid var(--line); }
-.source-entry summary { padding: 3px 0; cursor: pointer; font-weight: 690; }
-.source-entry .source-title { margin: 3px 0; font-size: 1rem; }
-.source-entry small { display: block; color: var(--muted); padding-left: 17px; }
-.source-body { padding: 9px 0 3px 18px; }
-article.source-entry > :is(small, .source-body) { padding-left: 0; }
 .reference-links { font-size: .85rem; margin-top: 10px; color: var(--muted); }
 .reference-links a { color: var(--mint); display: inline-block; margin-right: 10px; }
 .empty { color: var(--muted); font-size: .875rem; padding: 8px; }
@@ -136,7 +118,6 @@ article.source-entry > :is(small, .source-body) { padding-left: 0; }
 }
 @media (max-width: 620px) {
   .topbar { display: grid; padding: 10px 16px 0; gap: 3px; }
-  .top-links { min-height: 42px; gap: 22px; }
   main { padding: 13px 13px 23px; }
   .layout { grid-template-columns: minmax(0,1fr); gap: 15px; }
   .topic-pane { padding: 9px 10px; }

@@ -1,13 +1,11 @@
 "use strict";
 
-const { topics, sources, guide, hasOriginals } = window.studyData;
-const originalGuide = hasOriginals ? guide : "";
+const { topics } = window.studyData;
 const questions = topics.flatMap((topic) => topic.questions);
 const questionById = new Map(questions.map((question) => [question.id, question]));
-const sourceById = new Map(sources.map((source) => [source.id, source]));
 const elements = Object.fromEntries([
-  "study-layout", "lesson", "topic-list", "topic-controls", "topic-toggle",
-  "question-search", "question-query", "progress-summary", "secondary-view", "footer-guide", "status",
+  "lesson", "topic-list", "topic-controls", "topic-toggle", "question-search", "question-query",
+  "progress-summary", "status",
 ].map((id) => [id, document.getElementById(id)]));
 const storageKey = "algebra2-review-v1";
 const defaultState = { last: 1, reviewed: [], scratch: {}, notes: "" };
@@ -130,15 +128,6 @@ function icon(name) {
 function external(href, label) {
   return `<a href="${scrub(href)}" target="_blank" rel="noopener noreferrer">${scrub(label)} ${icon("external")}</a>`;
 }
-function sourceCitation(id, label, page) {
-  const source = sourceById.get(id);
-  if (hasOriginals && source?.original) {
-    return external(source.original + (page ? "#page=" + page : ""), label);
-  }
-  if (!source) return scrub(label);
-  const citation = "#source-" + id + (page ? "?page=" + page : "");
-  return `<a href="${scrub(citation)}">${scrub(label)}</a>`;
-}
 function topicFor(id) {
   return topics.find((topic) => topic.questions.some((question) => question.id === id));
 }
@@ -247,16 +236,9 @@ function moreGuidance(topic, firstMove, specificGuidance) {
   const hint = specificGuidance ? firstMoves[current.id] : getHint(topic);
   const guidance = specificGuidance ?? (practiceItem ? [practiceMoves.get(current.id).next] : relevantExplanations(topic));
   const paragraphs = [...new Set([hint, ...guidance])].filter(text => text && text !== firstMove);
-  const referenceLinks = topic.references.map((ref) => {
-    const id = ref.url.split("#")[1];
-    const source = sources.find((item) => item.id.replaceAll(".", "") === id);
-    if (source) return `<a href="#source-${source.id}">${scrub(ref.name)}</a>`;
-    return hasOriginals || /^https?:\/\//.test(ref.url) ? external(ref.url, ref.name) : scrub(ref.name);
-  }).join("");
   return `<details class="written-walkthrough more-guidance">
     <summary>More guidance</summary>
     ${paragraphs.map(text => `<p>${scrub(text)}</p>`).join("")}
-    <div class="reference-links">${referenceLinks}</div>
   </details>`;
 }
 
@@ -266,8 +248,6 @@ function renderHelp(topic) {
   const original = !practiceItem && example.original;
   let content;
   if (helpMode === "understand" && guideLesson) {
-    const [sourceId, page] = guideLesson.reference;
-    const source = sourceById.get(sourceId);
     const guidance = moreGuidance(topic, guideLesson.intro, [guideLesson.steps[0][1]]);
     const board = window.whiteboardVideo.has(current.id)
       ? window.whiteboardVideo.render(current.id, guidance)
@@ -287,24 +267,19 @@ function renderHelp(topic) {
       78: "A solid downward-opening V with vertex (0, 5), with the area above the boundary shaded.",
     };
     const graph = graphDescriptions[current.id];
-    const classLabel = guideLesson.referenceLabel || (sourceId === "lesson-6.1" ? "Practice the root arithmetic" : "Class reference");
     content = `${board}
       <details class="written-walkthrough">
         <summary>Read the written solution for question ${current.id}</summary>
         ${renderSteps(guideLesson.steps, guidePointTables[current.id])}
         ${graph ? `<figure class="guide-plot"><img src="site/media/guide-${current.id}-graph.png" alt="${scrub(graph)}"></figure>` : ""}
-      </details>
-      <p class="reference-links radical-reference">${sourceCitation(sourceId, classLabel + " · " + source.title.trim() + ", p. " + page, page)}</p>`;
+      </details>`;
   } else if (helpMode === "understand" && original) {
-    const { source, page, label } = original.reference;
-    const pattern = original.patternReference;
     content = `${window.whiteboardVideo.render(current.id, moreGuidance(topic, undefined, original.guidance))}
       <details class="written-walkthrough">
         <summary>${scrub(original.title)}</summary>
         ${renderSteps(original.steps, original.pointTable)}
         ${current.id === 77 ? '<figure class="guide-plot"><img src="site/media/inequality-77-graph.png" alt="A dashed V with vertex (4, −1). At each x, the shading lies below the dashed boundary and includes the origin. The point (4, 0) is outside the shaded area."></figure>' : ""}
-      </details>
-      <p class="reference-links radical-reference">${sourceCitation(source, label, page)} ${pattern ? sourceCitation(pattern.source, pattern.label, pattern.page) : ""}</p>`;
+      </details>`;
   } else if (helpMode === "understand") {
     const firstMove = practiceItem ? practiceMoves.get(current.id).first : (firstMoves[current.id] || example.transfer);
     content = `<div class="question-explainer">
@@ -325,8 +300,7 @@ function renderHelp(topic) {
           <summary>Read a similar worked example · √(432x⁹)</summary>
           ${workedExample(example)}
         </details>
-        <p class="reference-links radical-reference">${sourceCitation("lesson-6.1", "Class practice · Lesson 6.1, p. 1, #8 and #14", 1)} ${sourceCitation("rational-equations-activity", "See square factors taken out · Operations With Radicals, p. 2, #1", 2)}</p>
-        <div class="reference-links radical-reference">
+        <div class="reference-links">
           ${external("https://openstax.org/books/elementary-algebra-2e/pages/9-2-simplify-square-roots#fs-id1169596377846", "See the number and variable steps together · OpenStax, Example 9.16")}
           ${external("https://www.purplemath.com/modules/radicals.htm", "See how pairs come out of a square root · Purplemath")}
         </div>`
@@ -365,16 +339,8 @@ function renderStudy() {
   const qNote = current.id === 87 && !practiceItem ? "Printed as the second #85 in the worksheet." : "";
   const context = currentContext(topic);
   const directions = practiceItem ? "" : current.id === 1 ? "Simplify each expression." : current.directions;
-  const guideLink = originalGuide
-    ? `<a class="button page-link" href="${scrub(originalGuide)}" target="_blank" rel="noopener noreferrer">${icon("book")} Study guide PDF ${icon("external")}</a>`
-    : `<a class="button page-link" href="#source-final-guide">${icon("book")} Study guide source</a>`;
-  const pageCitation = originalGuide
-    ? external(originalGuide + "#page=" + current.page, "PDF page " + current.page)
-    : `<span class="problem-source">Study guide, p. ${current.page}</span>`;
   elements.lesson.innerHTML = `
-    <div class="lesson-top"><h2 id="lesson-title" tabindex="-1">${scrub(topic.title)}</h2>
-      ${guideLink}
-    </div>
+    <div class="lesson-top"><h2 id="lesson-title" tabindex="-1">${scrub(topic.title)}</h2></div>
     <nav class="question-list" aria-label="Questions in this lesson">${topic.questions.map((question) =>
       `<a class="question-chip ${state.reviewed.includes(question.id) ? "done" : ""}" href="#question-${question.id}"
           ${current.id === question.id ? 'aria-current="page"' : ""}
@@ -385,7 +351,6 @@ function renderStudy() {
       <article class="problem">
         <div class="problem-head">
           <h3 id="problem-title" tabindex="-1">${currentTitle}</h3>
-          ${practiceItem ? "" : pageCitation}
         </div>
         ${context ? `<p class="question-note">${scrub(context)}</p>` : ""}
         ${directions ? `<p class="question-note">${scrub(directions)}</p>` : ""}
@@ -413,71 +378,19 @@ function renderStudy() {
   window.whiteboardVideo.mount(current.id);
 }
 
-function normalizeSourceSearch(value) {
-  return value.toLowerCase().replace(/[-_\s]+/g, " ").trim();
-}
-
-function sourceEntry(source, search, selected, page) {
-  const metadata = normalizeSourceSearch([source.title, source.role, source.id, source.extent].join(" "));
-  const metadataMatch = search.split(" ").every((term) => metadata.includes(term));
-  const index = source.pages ?? [];
-  if (!metadataMatch && !(hasOriginals && index.some((parts) => normalizeSourceSearch(parts.join(" ")).includes(search)))) return "";
-  const entryId = "source-entry-" + scrub(source.id);
-  const description = `<small>${scrub(source.role)} · ${scrub(source.extent)}${page ? " · Cited page " + page : ""}</small>`;
-  if (hasOriginals && source.original) {
-    return `<details class="source-entry" id="${entryId}" ${selected ? "open" : ""}>
-      <summary>${scrub(source.title)}</summary>
-      ${description}
-      <div class="source-body">${sourceCitation(source.id, page ? "Open original, p. " + page : "Open original", page)}</div>
-    </details>`;
-  }
-  return `<article class="source-entry" id="${entryId}">
-    <h2 class="source-title" tabindex="-1">${scrub(source.title)}</h2>
-    ${description}
-    ${source.id === "final-guide" ? '<div class="source-body"><a href="#study">Open the study guide</a></div>' : ""}
-  </article>`;
-}
-
-function renderSourceResults(search, selected = "", page) {
-  const query = normalizeSourceSearch(search);
-  const matches = sources.map((source) => {
-    const isSelected = selected === source.id;
-    return sourceEntry(source, query, isSelected, isSelected ? page : undefined);
-  }).filter(Boolean);
-  document.getElementById("source-count").textContent = matches.length + (matches.length === 1 ? " source" : " sources");
-  document.getElementById("source-results").innerHTML = matches.join("") || '<p class="empty">Try a lesson number or a different keyword.</p>';
-}
-
-function renderSources(selected, page) {
-  const intro = hasOriginals
-    ? "Search by title or content, then open the original document."
-    : 'Search course materials by title or lesson number. The <a href="#study">study guide</a> includes all assigned questions. Original class files are available in the full local copy.';
-  elements["secondary-view"].innerHTML = `
-    <h1 id="view-title" tabindex="-1">Course sources</h1>
-    <p>${intro}</p>
-    <div class="search-box source-search">
-      ${icon("search")}<input type="search" id="source-query" aria-label="Search course sources" placeholder="${hasOriginals ? "Search course materials" : "Find a title or lesson number"}" value="${scrub(selected || "")}">
-    </div>
-    <div id="source-count" class="source-count" aria-live="polite"></div>
-    <div id="source-results"></div>`;
-  renderSourceResults(selected || "", selected, page);
-  if (selected) document.getElementById("source-entry-" + selected)?.querySelector("summary, .source-title").focus();
-}
-
 function renderRoute() {
   elements.lesson.querySelector("video")?.pause();
   window.radicalsSlides.stop();
-  const route = location.hash.slice(1) || "review";
+  let route = location.hash.slice(1) || "review";
+  if (/^(?:sources(?:\?|$)|source-)/.test(route)) {
+    route = "review";
+    history.replaceState(history.state, "", "#review");
+  }
   const id = Number(/^question-(\d+)$/.exec(route)?.[1]);
   const next = questionById.get(id);
-  const [path, query] = route.split("?", 2);
-  const sourceRoute = path.startsWith("source-");
-  const source = sourceRoute ? sourceById.get(path.slice(7)) : undefined;
-  const citedPage = Number(new URLSearchParams(query).get("page"));
-  const sourcePage = Number.isSafeInteger(citedPage) && citedPage > 0 && citedPage <= Number.parseInt(source?.extent, 10) ? citedPage : undefined;
   const reviewRoute = /^review(?:-(\d+))?$/.exec(route);
   const previousView = activeView;
-  activeView = route === "sources" || sourceRoute ? "sources" : reviewRoute ? "review" : "study";
+  activeView = reviewRoute ? "review" : "study";
   const review = activeView === "review";
   if (previousView !== activeView || reviewRoute?.[1]) elements["question-query"].value = "";
   document.getElementById("index-heading").textContent = review ? "Concept lessons" : "Question topics";
@@ -493,13 +406,10 @@ function renderRoute() {
     elements["topic-toggle"].setAttribute("aria-label", "Show topics");
   }
   for (const link of document.querySelectorAll("[data-view]")) {
-    if (link.dataset.view === activeView || (link.dataset.view === "workspace" && activeView !== "sources")) link.setAttribute("aria-current", "page");
+    if (link.dataset.view === activeView) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  elements["study-layout"].hidden = activeView === "sources";
-  elements["secondary-view"].hidden = activeView !== "sources";
-  if (activeView === "sources") renderSources(source?.id, sourcePage);
-  else if (review) {
+  if (review) {
     elements.lesson.classList.remove("whiteboard-question", "lesson-q1", "guide-solutions");
     window.conceptReview.render(Number(reviewRoute[1]));
     if (focusQuestion) {
@@ -528,7 +438,6 @@ function renderRoute() {
       elements.lesson.scrollIntoView({ block: "start" });
     }
   }
-  if (focusQuestion && activeView === "sources" && !source) moveFocus("view-title");
   focusQuestion = false;
 }
 
@@ -555,11 +464,6 @@ elements["question-search"].addEventListener("submit", (event) => {
   elements["topic-list"].querySelector("a")?.click();
 });
 
-document.addEventListener("input", (event) => {
-  const { id, value } = event.target;
-  if (id === "source-query") renderSourceResults(value);
-});
-
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0) {
@@ -574,7 +478,7 @@ document.addEventListener("click", (event) => {
       if (href === location.hash) {
         event.preventDefault();
         renderRoute();
-      } else if (href === "#study" || href === "#sources" || href.startsWith("#source-")) {
+      } else if (href === "#study") {
         window.scrollTo(0, 0);
       }
     }
@@ -614,11 +518,4 @@ document.addEventListener("click", (event) => {
 });
 
 window.addEventListener("hashchange", renderRoute);
-const footerGuide = elements["footer-guide"];
-footerGuide.href = originalGuide || "#study";
-if (!originalGuide) {
-  footerGuide.removeAttribute("target");
-  footerGuide.removeAttribute("rel");
-  footerGuide.textContent = "Open study guide";
-}
 renderRoute();

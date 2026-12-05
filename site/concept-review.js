@@ -66,12 +66,11 @@ window.conceptReview = (() => {
       </header>
       <p class="concept-intro">${scrub(lesson.intro)}</p>
       <div class="concept-tools">
-        <label>Pick a concept
-          <select data-review-concept><option value="">Start at a specific skill</option>
-            ${lesson.concepts.map(([, title, step]) => `<option value="${step}">${scrub(title)}</option>`).join("")}
-          </select>
-        </label>
+        <h2 id="concept-choices-title">${lesson.concepts.length > 1 ? "Jump to a concept" : "Concept in this lesson"}</h2>
         <button type="button" data-review-videos>${icon("play")} Videos to watch</button>
+        <div class="concept-choices" role="group" aria-labelledby="concept-choices-title">
+          ${lesson.concepts.map(([, title, step]) => `<button type="button" data-review-concept="${step}">${scrub(title)}</button>`).join("")}
+        </div>
       </div>
       <section class="whiteboard-lesson concept-theater" aria-labelledby="review-title">
         <div class="concept-film">
@@ -88,13 +87,6 @@ window.conceptReview = (() => {
       <section class="concept-notebook" aria-label="Lesson notes">
         <details><summary>Read the worked steps</summary>
           ${renderSteps(lesson.steps)}
-        </details>
-        <details class="concept-reference"><summary>${hasOriginals ? "Examples from class" : "Class references"}</summary>
-          ${lesson.classNote ? `<p>${scrub(lesson.classNote)}</p>` : ""}
-          <ul>${lesson.references.map(([source, page, label]) => {
-            const original = sourceById.get(source);
-            return `<li>${sourceCitation(source, label, page)}<small>${scrub(original.title)} · p. ${page}</small></li>`;
-          }).join("")}</ul>
         </details>
       </section>
       <section class="review-practice" aria-labelledby="review-practice-title">
@@ -123,11 +115,20 @@ window.conceptReview = (() => {
       save();
       navigation();
     });
-    elements.lesson.querySelector("[data-review-concept]").addEventListener("change", event => {
-      const step = event.currentTarget.value;
-      if (step !== "") elements.lesson.querySelector(`[data-video-chapter="${step}"]`).click();
-      event.currentTarget.value = "";
-    });
+    const choices = [...elements.lesson.querySelectorAll("[data-review-concept]")];
+    function markConcept(chapter) {
+      const currentChoice = choices.findLast(button => Number(button.dataset.reviewConcept) <= chapter) || choices[0];
+      for (const button of choices) {
+        if (button === currentChoice) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      }
+    }
+    for (const button of choices) {
+      button.addEventListener("click", () => {
+        elements.lesson.querySelector(`[data-video-chapter="${button.dataset.reviewConcept}"]`).click();
+      });
+    }
+    markConcept(positions[lesson.id]);
     elements.lesson.querySelector("[data-review-videos]").addEventListener("click", () => {
       const heading = document.getElementById("review-watch-title");
       heading.focus({preventScroll: true});
@@ -137,6 +138,7 @@ window.conceptReview = (() => {
     window.whiteboardVideo.mount(null, {chapters, startChapter: positions[lesson.id], onChapter(index) {
       if (elements.lesson.querySelector("video") !== video || positions[lesson.id] === index) return;
       positions[lesson.id] = index;
+      markConcept(index);
       save();
     }});
   }

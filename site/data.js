@@ -8,49 +8,41 @@ window.studyData = {
         {
           "id": 1,
           "text": "√(243a²⁵)",
-          "page": 1,
           "directions": "Simplify the expression."
         },
         {
           "id": 2,
           "text": "∛(−18p⁹) · ∛(4p⁵)",
-          "page": 1,
           "directions": "Simplify the expression."
         },
         {
           "id": 3,
           "text": "⁴√(32a¹³b⁵) / ⁴√(2a²b)",
-          "page": 1,
           "directions": "Simplify the expression."
         },
         {
           "id": 4,
           "text": "3√72 − 2√8 + 2√20",
-          "page": 1,
           "directions": "Simplify the expression."
         },
         {
           "id": 5,
           "text": "√2(√2 − 6√10)",
-          "page": 1,
           "directions": "Simplify the expression."
         },
         {
           "id": 6,
           "text": "6/√12",
-          "page": 1,
           "directions": "Simplify the expression."
         },
         {
           "id": 7,
           "text": "(√2 − 2√3)/√8",
-          "page": 1,
           "directions": "Simplify the expression."
         },
         {
           "id": 8,
           "text": "(2 + √3)/(5 − √3)",
-          "page": 1,
           "directions": "Simplify the expression."
         }
       ],
@@ -111,16 +103,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "Lesson 6.1, nth roots",
-          "url": "study/normalized/unit-6.md#lesson-61"
-        },
-        {
-          "name": "Operations With Radicals, worked pages 2–4",
-          "url": "study/normalized/unit-6.md#rational-equations-activity"
-        }
-      ],
       "warmup": "",
       "context": ""
     },
@@ -131,55 +113,46 @@ window.studyData = {
         {
           "id": 9,
           "text": "Write 150^(1/2) in radical form and simplify.",
-          "page": 1,
           "directions": ""
         },
         {
           "id": 10,
           "text": "Write (−32)^(1/3) in radical form and simplify.",
-          "page": 1,
           "directions": ""
         },
         {
           "id": 11,
           "text": "Write x^(11/4)y^(5/4) in radical form and simplify.",
-          "page": 1,
           "directions": ""
         },
         {
           "id": 12,
           "text": "Write ∛64 in exponential form.",
-          "page": 1,
           "directions": ""
         },
         {
           "id": 13,
           "text": "Write √((xy)⁵) in exponential form.",
-          "page": 1,
           "directions": ""
         },
         {
           "id": 14,
           "text": "Write ⁴√(10r⁷s¹²) in exponential form.",
-          "page": 1,
           "directions": ""
         },
         {
           "id": 15,
           "text": "Simplify n^(7/2) · n in simplest radical form.",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 16,
           "text": "Simplify k^(15/4)/k^(1/2) in simplest radical form.",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 17,
           "text": "Simplify (8^(4/3))^(−1/2) in simplest radical form.",
-          "page": 2,
           "directions": ""
         }
       ],
@@ -211,16 +184,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "6.1, root arithmetic",
-          "url": "study/normalized/unit-6.md#lesson-61"
-        },
-        {
-          "name": "5.1, exponent rules",
-          "url": "study/normalized/unit-5.md#lesson-51"
-        }
-      ],
       "warmup": "",
       "context": ""
     },
@@ -231,61 +194,51 @@ window.studyData = {
         {
           "id": 18,
           "text": "√(−81)",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 19,
           "text": "2√(−14) · √8",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 20,
           "text": "18i⁴⁹",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 21,
           "text": "(i³√5)² · 2i",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 22,
           "text": "(4 − 7i) − (5 + 2i)",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 23,
           "text": "(9 + 2i)(4 − i)",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 24,
           "text": "(6 − 2i)²",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 25,
           "text": "15/(6i)",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 26,
           "text": "(1 − 5i)/(2i)",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
           "id": 27,
           "text": "(3 − 3i)/(7 − i)",
-          "page": 2,
           "directions": "Simplify the expression. Give complex results in standard form."
         }
       ],
@@ -309,7 +262,7 @@ window.studyData = {
           ]
         },
         {
-          "cue": "Watch for replacing the product of two imaginary terms using `i² = −1`.",
+          "cue": "Watch for replacing the product of two imaginary terms using i² = −1.",
           "links": [
             {
               "name": "Khan Academy · Multiplying complex numbers",
@@ -331,20 +284,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "4.4 Powers of i",
-          "url": "study/normalized/unit-4.md#lesson-44"
-        },
-        {
-          "name": "4.5 Complex operations",
-          "url": "study/normalized/unit-4.md#lesson-45"
-        },
-        {
-          "name": "4.6 Complex division",
-          "url": "study/normalized/unit-4.md#lesson-46"
-        }
-      ],
       "warmup": "Recall i, i², i³, and i⁴.",
       "context": ""
     },
@@ -355,73 +294,61 @@ window.studyData = {
         {
           "id": 28,
           "text": "List every number set that contains (√64)/5 after simplifying.",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 29,
           "text": "Simplify and list every number set that contains √(−36).",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 30,
           "text": "Simplify and list every number set that contains √3 − √3.",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 31,
           "text": "Simplify and list every number set that contains |1 − 4²|.",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 32,
           "text": "List every number set that contains 2 + 5i.",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 33,
           "text": "List every number set that contains √15.",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 34,
           "text": "Simplify and list every number set that contains −√(45/5).",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 35,
           "text": "Simplify and list every number set that contains −8i · 5i.",
-          "page": 2,
           "directions": ""
         },
         {
           "id": 36,
           "text": "Name the property in √5(8 − √3) = 8√5 − √3 · √5.",
-          "page": 3,
           "directions": ""
         },
         {
           "id": 37,
           "text": "Name the property in 2m³ + (−2m³) = 0.",
-          "page": 3,
           "directions": ""
         },
         {
           "id": 38,
           "text": "Name the property in −9 · (2 + 3i) = (2 + 3i) · (−9).",
-          "page": 3,
           "directions": ""
         },
         {
           "id": 39,
           "text": "Name the property in (x/5)(5/x) = 1, with x ≠ 0 so the fractions are defined.",
-          "page": 3,
           "directions": ""
         }
       ],
@@ -457,12 +384,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "1.1 Real numbers and properties",
-          "url": "study/normalized/unit-1.md#lesson-11"
-        }
-      ],
       "warmup": "",
       "context": ""
     },
@@ -473,49 +394,41 @@ window.studyData = {
         {
           "id": 40,
           "text": "36x² − 64y²",
-          "page": 3,
           "directions": "Factor completely."
         },
         {
           "id": 41,
           "text": "m³ + 64",
-          "page": 3,
           "directions": "Factor completely."
         },
         {
           "id": 42,
           "text": "81k⁴ − 3k",
-          "page": 3,
           "directions": "Factor completely."
         },
         {
           "id": 43,
           "text": "2xy⁵ + 250xy²",
-          "page": 3,
           "directions": "Factor completely."
         },
         {
           "id": 44,
           "text": "p³ − 10p² + 25p",
-          "page": 3,
           "directions": "Factor completely."
         },
         {
           "id": 45,
           "text": "x⁴ − 11x² + 28",
-          "page": 3,
           "directions": "Factor completely."
         },
         {
           "id": 46,
           "text": "4x³ + 18x² − 10x",
-          "page": 3,
           "directions": "Factor completely."
         },
         {
           "id": 47,
           "text": "9x³ − 63x² − x + 7",
-          "page": 3,
           "directions": "Factor completely."
         }
       ],
@@ -531,7 +444,7 @@ window.studyData = {
       ],
       "videos": [
         {
-          "cue": "For #40–44, review the",
+          "cue": "For #40–44, review the difference of squares and sum of cubes. Watch how the square or cube roots become the terms in the factors.",
           "links": [
             {
               "name": "difference of squares",
@@ -561,16 +474,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "5.2 Factoring polynomials",
-          "url": "study/normalized/unit-5.md#lesson-52"
-        },
-        {
-          "name": "Factoring brochure",
-          "url": "study/normalized/unit-5.md#factoring-brochure"
-        }
-      ],
       "warmup": "Write the difference of squares, sum of cubes, and difference of cubes formulas.",
       "context": ""
     },
@@ -581,13 +484,11 @@ window.studyData = {
         {
           "id": 48,
           "text": "(a³ + 6a² + 2a − 20) ÷ (a + 2)",
-          "page": 4,
           "directions": "Find the quotient by long or synthetic division. Keep any remainder."
         },
         {
           "id": 49,
           "text": "(x⁴ − 64x² − 7x + 61) ÷ (x − 8)",
-          "page": 4,
           "directions": "Find the quotient by long or synthetic division. Keep any remainder."
         }
       ],
@@ -596,7 +497,7 @@ window.studyData = {
         "P20"
       ],
       "explanations": [
-        "Question 48 models long division. Align by degree, multiply by the whole divisor, subtract the whole product, and bring down the next term. Question 49 models synthetic division. Use c from the divisor x − c and write a zero for the missing cubic coefficient. The guide accepts either method. Rebuild as dividend = divisor × quotient + remainder."
+        "Question 48 models long division. Align by degree, multiply by the whole divisor, subtract the whole product, and bring down the next term. Question 49 models synthetic division. Use c from the divisor x − c and write a zero for the missing cubic coefficient. You can use either method. Rebuild as dividend = divisor × quotient + remainder."
       ],
       "videos": [
         {
@@ -627,16 +528,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "5.6 Long division",
-          "url": "study/normalized/unit-5.md#lesson-56"
-        },
-        {
-          "name": "5.7 Synthetic division",
-          "url": "study/normalized/unit-5.md#lesson-57"
-        }
-      ],
       "warmup": "",
       "context": ""
     },
@@ -647,25 +538,21 @@ window.studyData = {
         {
           "id": 50,
           "text": "Solve and check |4m + 5| = 9.",
-          "page": 4,
           "directions": ""
         },
         {
           "id": 51,
           "text": "Solve and check −5|7 − x| + 6 = −14.",
-          "page": 4,
           "directions": ""
         },
         {
           "id": 52,
           "text": "Solve |x − 2| ≤ 3, graph on a number line, and write interval notation.",
-          "page": 5,
           "directions": ""
         },
         {
           "id": 53,
           "text": "Solve −2|2x − 1| < −14, graph on a number line, and write interval notation.",
-          "page": 5,
           "directions": ""
         }
       ],
@@ -697,20 +584,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "1.4 Equations",
-          "url": "study/normalized/unit-1.md#lesson-14"
-        },
-        {
-          "name": "1.5 Compound inequalities",
-          "url": "study/normalized/unit-1.md#lesson-15"
-        },
-        {
-          "name": "1.6 Absolute value",
-          "url": "study/normalized/unit-1.md#lesson-16"
-        }
-      ],
       "warmup": "",
       "context": ""
     },
@@ -721,49 +594,41 @@ window.studyData = {
         {
           "id": 54,
           "text": "Give the discriminant and the number and type of roots of x² − 7x + 15 = 0.",
-          "page": 5,
           "directions": ""
         },
         {
           "id": 55,
           "text": "Give the discriminant and the number and type of roots of 2x² − 72 = 0.",
-          "page": 5,
           "directions": ""
         },
         {
           "id": 56,
           "text": "Give the discriminant and the number and type of roots of −x² + 9x + 23 = 0.",
-          "page": 5,
           "directions": ""
         },
         {
           "id": 57,
           "text": "Solve 2x² − 18 = 78.",
-          "page": 5,
           "directions": "Choose an appropriate method. Simplify all irrational and complex solutions."
         },
         {
           "id": 58,
           "text": "Solve x² − 16x + 73 = 0.",
-          "page": 5,
           "directions": "Choose an appropriate method. Simplify all irrational and complex solutions."
         },
         {
           "id": 59,
           "text": "Solve 9x² − 18x = 11.",
-          "page": 6,
           "directions": "Choose an appropriate method. Simplify all irrational and complex solutions."
         },
         {
           "id": 60,
           "text": "Solve 2x² − 10x − 26 = x − 5.",
-          "page": 6,
           "directions": "Choose an appropriate method. Simplify all irrational and complex solutions."
         },
         {
           "id": 61,
           "text": "Write a quadratic with roots −7 and 1 in standard and factored forms.",
-          "page": 6,
           "directions": ""
         }
       ],
@@ -797,24 +662,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "4.2 Factoring",
-          "url": "study/normalized/unit-4.md#lesson-42"
-        },
-        {
-          "name": "4.3 Square roots",
-          "url": "study/normalized/unit-4.md#lesson-43"
-        },
-        {
-          "name": "4.7 Completing the square",
-          "url": "study/normalized/unit-4.md#lesson-47"
-        },
-        {
-          "name": "Unit 4 guide, topics 7–8",
-          "url": "study/normalized/unit-4.md#unit-4-guide-v2"
-        }
-      ],
       "warmup": "Write the discriminant formula and describe what its sign tells you.",
       "context": ""
     },
@@ -825,25 +672,21 @@ window.studyData = {
         {
           "id": 62,
           "text": "Solve x³ − 27 = 0. Simplify every irrational or complex solution.",
-          "page": 6,
           "directions": ""
         },
         {
           "id": 63,
           "text": "Solve 2x³ − 5x² + 18x − 45 = 0. Simplify every irrational or complex solution.",
-          "page": 6,
           "directions": ""
         },
         {
           "id": 64,
           "text": "For f(x) = −2x(3x + 2)⁷(x − 1)², give each zero, its multiplicity, and how the graph behaves there.",
-          "page": 7,
           "directions": ""
         },
         {
           "id": 65,
           "text": "Write a polynomial in standard form with zero −4 of multiplicity 2 and zero 3 of multiplicity 1.",
-          "page": 7,
           "directions": ""
         }
       ],
@@ -884,16 +727,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "5.4 Zeros and multiplicity",
-          "url": "study/normalized/unit-5.md#lesson-54"
-        },
-        {
-          "name": "5.5 Solving polynomials",
-          "url": "study/normalized/unit-5.md#lesson-55"
-        }
-      ],
       "warmup": "",
       "context": ""
     },
@@ -904,25 +737,21 @@ window.studyData = {
         {
           "id": 66,
           "text": "√(8x − 7) + 10 = 15",
-          "page": 7,
           "directions": "Solve the equation and check each candidate in the original."
         },
         {
           "id": 67,
           "text": "∛(2x + 12) = 4",
-          "page": 7,
           "directions": "Solve the equation and check each candidate in the original."
         },
         {
           "id": 68,
           "text": "√(−7 − 4m) = √(2m + 11)",
-          "page": 7,
           "directions": "Solve the equation and check each candidate in the original."
         },
         {
           "id": 69,
           "text": "√(56 − a) = a",
-          "page": 7,
           "directions": "Solve the equation and check each candidate in the original."
         }
       ],
@@ -959,12 +788,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "6.1 Nth root",
-          "url": "study/normalized/unit-6.md#lesson-61"
-        }
-      ],
       "warmup": "",
       "context": ""
     },
@@ -975,43 +798,36 @@ window.studyData = {
         {
           "id": 70,
           "text": "Identify the family and transformations of f(x) = −2√(x − 9).",
-          "page": 8,
           "directions": ""
         },
         {
           "id": 71,
           "text": "Identify the family and transformations of f(x) = (1/3)(x + 7)² − 2.",
-          "page": 8,
           "directions": ""
         },
         {
           "id": 72,
           "text": "Graph f(x) = (x − 5)² − 3 and give its domain, range, vertex, end behavior in both directions, and increasing and decreasing intervals.",
-          "page": 8,
           "directions": ""
         },
         {
           "id": 73,
           "text": "Graph f(x) = −2|x + 3| − 1 and give its domain, range, vertex, end behavior in both directions, and increasing and decreasing intervals.",
-          "page": 8,
           "directions": ""
         },
         {
           "id": 74,
           "text": "Graph f(x) = x³ − 9x² + 24x − 16 and give its domain, range, relative maximum and minimum, end behavior in both directions, and increasing and decreasing intervals.",
-          "page": 9,
           "directions": ""
         },
         {
           "id": 75,
           "text": "Graph f(x) = (1/2)√x + 4 and give its domain, range, endpoint, end behavior, and increasing and decreasing intervals.",
-          "page": 9,
           "directions": ""
         },
         {
           "id": 76,
           "text": "Graph f(x) = −∛(x + 3) − 6 and give its domain, range, end behavior, and increasing and decreasing intervals. Does it have an endpoint or turning point? Locate its center.",
-          "page": 9,
           "directions": ""
         }
       ],
@@ -1056,24 +872,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "3.2 Absolute-value graphs",
-          "url": "study/normalized/unit-3.md#lesson-32"
-        },
-        {
-          "name": "3.3 Transformations",
-          "url": "study/normalized/unit-3.md#lesson-33"
-        },
-        {
-          "name": "3.4–3.6 Quadratic graphs",
-          "url": "study/normalized/unit-3.md#lesson-34"
-        },
-        {
-          "name": "5.3 Polynomial graphs",
-          "url": "study/normalized/unit-5.md#lesson-53"
-        }
-      ],
       "warmup": "Sketch the linear, absolute-value, quadratic, cubic, square-root, and cube-root parent functions.",
       "context": ""
     },
@@ -1084,13 +882,11 @@ window.studyData = {
         {
           "id": 77,
           "text": "f(x) < |x − 4| − 1",
-          "page": 10,
           "directions": "Graph the inequality."
         },
         {
           "id": 78,
           "text": "f(x) ≥ −(1/2)|x| + 5",
-          "page": 10,
           "directions": "Graph the inequality."
         }
       ],
@@ -1115,16 +911,6 @@ window.studyData = {
           ]
         }
       ],
-      "references": [
-        {
-          "name": "2.7 Inequalities and shading",
-          "url": "study/normalized/unit-2.md#lesson-27"
-        },
-        {
-          "name": "3.2 Absolute-value boundaries",
-          "url": "study/normalized/unit-3.md#lesson-32"
-        }
-      ],
       "warmup": "",
       "context": ""
     },
@@ -1135,49 +921,41 @@ window.studyData = {
         {
           "id": 83,
           "text": "Evaluate f(7) − 2.",
-          "page": 11,
           "directions": ""
         },
         {
           "id": 84,
           "text": "Find x if g(x) = −23.",
-          "page": 11,
           "directions": ""
         },
         {
           "id": 85,
           "text": "Find (f − g)(x).",
-          "page": 11,
           "directions": ""
         },
         {
           "id": 86,
           "text": "Find (f · h)(x).",
-          "page": 11,
           "directions": ""
         },
         {
           "id": 87,
           "text": "Find (g/f)(x) and track values excluded by the denominator.",
-          "page": 11,
           "directions": ""
         },
         {
           "id": 88,
           "text": "Find (h ∘ g)(x).",
-          "page": 11,
           "directions": ""
         },
         {
           "id": 89,
           "text": "Evaluate (f + h)(−2).",
-          "page": 12,
           "directions": ""
         },
         {
           "id": 90,
           "text": "Evaluate g(f(8)).",
-          "page": 12,
           "directions": ""
         }
       ],
@@ -1226,16 +1004,6 @@ window.studyData = {
               "url": "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86%3Afunctions/x2f8bb11595b61c86%3Acomposing-functions/v/function-composition"
             }
           ]
-        }
-      ],
-      "references": [
-        {
-          "name": "2.1 Relations and functions",
-          "url": "study/normalized/unit-2.md#lesson-21"
-        },
-        {
-          "name": "Unit 5 guide, topic 6",
-          "url": "study/normalized/unit-5.md#unit-5-guide"
         }
       ],
       "warmup": "",
@@ -1556,7 +1324,7 @@ window.studyData = {
         70,
         71
       ],
-      "prompt": "Sketch the six parent functions from the guide. Describe all transformations of y = −3√(x + 4) + 2 and y = (1/2)(x − 3)² + 1.",
+      "prompt": "Sketch the linear, absolute-value, quadratic, cubic, square-root and cube-root parent functions. Describe all transformations of y = −3√(x + 4) + 2 and y = (1/2)(x − 3)² + 1.",
       "answer": "The parents are x, |x|, x², x³, √x, ∛x. The square root shifts left 4 and up 2, stretches vertically by 3 and reflects across the x-axis before the shifts. The quadratic shifts right 3 and up 1 after a vertical compression by 1/2."
     },
     {
@@ -1644,569 +1412,5 @@ window.studyData = {
       "prompt": "Find (h ∘ g)(x) and g(f(3)).",
       "answer": "Feed g(x) into h to get 3 − (x + 2)² = −x² − 4x − 1. For the numeric composition, f(3) = 5 and g(5) = 7."
     }
-  ],
-  "sources": [
-    {
-      "id": "final-guide",
-      "title": "Algebra 2 Mid-Year Study Guide",
-      "role": "Assigned question source",
-      "extent": "12 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "final-scope",
-      "title": "Algebra 2 Mid-Year Test & Study Guide",
-      "role": "Assignment instructions",
-      "extent": "Text document",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "final-tips",
-      "title": "Algebra 2 Semester 1 Final_ Study Guide & Notes Sheet Tips",
-      "role": "Exam format and notes tips",
-      "extent": "1 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-1.1",
-      "title": "1.1 Real Numbers and Properties",
-      "role": "Lesson",
-      "extent": "1 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-1.1-v2",
-      "title": "1.1 Real Numbers and Properties",
-      "role": "Lesson",
-      "extent": "1 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-1.2",
-      "title": "1.2 Expressions and Operations",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-1.3",
-      "title": "1.3 Solving Equations",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-1.4",
-      "title": "1.4 Absolute Value Equations",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-1.5",
-      "title": "1.5 Compound Inequality",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-1.6",
-      "title": "1.6 Absolute Value",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-1.1",
-      "title": "Quiz 1.1",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-1.2",
-      "title": "Quiz 1.2",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-1.2-corrections",
-      "title": "Quiz Corrections 1.2",
-      "role": "Quiz corrections",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-1-exam",
-      "title": "Unit 1 Exam",
-      "role": "Exam",
-      "extent": "5 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-1-guide",
-      "title": "Unit 1 Study Guide",
-      "role": "Study Guide",
-      "extent": "4 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-2.1",
-      "title": "2.1 Relations and Functions Review",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-2.2",
-      "title": "2.2 Linear Functions Day 1",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-2.3",
-      "title": "2.3 Linear Functions Day 2",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-2.4",
-      "title": "2.4 Solving by Graphing",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-2.5",
-      "title": "2.5 Systems_ Elimination",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-2.6",
-      "title": "2.6 Extra Credit_ Linear Program Three Variables Systems",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-2.7",
-      "title": "2.7 Linear Inequalities and Systems",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-2.1",
-      "title": "Quiz 2.1",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-2.2",
-      "title": "Quiz 2.2",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-2.3",
-      "title": "Quiz 2.3 #12 is EC",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-2-exam",
-      "title": "Unit 2 EXAM #26 is EC",
-      "role": "Exam",
-      "extent": "6 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-2-guide",
-      "title": "Unit 2 Study Guide",
-      "role": "Study Guide",
-      "extent": "6 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-2-guide-v2",
-      "title": "Unit 2 Study Guide",
-      "role": "Study Guide",
-      "extent": "6 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-3.1",
-      "title": "3.1 Piecewise Functions",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-3.2",
-      "title": "3.2 Graphing Absolute Value",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-3.3",
-      "title": "3.3 Identifying Transformations",
-      "role": "Lesson",
-      "extent": "1 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-3.4",
-      "title": "3.4 Vertex Form",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-3.5",
-      "title": "3.5 Graphing Quadratics",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-3.6",
-      "title": "3.6 Quadratics Vertex Form",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-3.7",
-      "title": "3.7 Converting to Vertex Form",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-3.1",
-      "title": "Quiz 3.1",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-3.2",
-      "title": "Quiz 3.2",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-3.2-v2",
-      "title": "Quiz 3.2",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-3-exam",
-      "title": "Unit 3 EXAM stop after 23",
-      "role": "Exam",
-      "extent": "4 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-3-guide",
-      "title": "Unit 3 Study Guide skip topic 6",
-      "role": "Study Guide",
-      "extent": "6 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-4.1",
-      "title": "4.1 Solving Quadratics by Graphing",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-4.2",
-      "title": "4.2 Solving Quadratics by Factoring",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-4.3",
-      "title": "4.3 Solving Quadratics by Square Roots",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-4.4",
-      "title": "4.4  Pure Imaginary Number, Powers of i",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-4.5",
-      "title": "4.5 Complex Numbers & Operations with Complex Numbers",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-4.6",
-      "title": "4.6 Dividing Complex Numbers",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-4.7",
-      "title": "4.7 Solving Quadratics by Completing the Square",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "complex-numbers-activity",
-      "title": "Complex number operations activity",
-      "role": "Class activity",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-4.2",
-      "title": "Quiz 4.2",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-4-exam",
-      "title": "Unit 4 Exam #1-23",
-      "role": "Exam",
-      "extent": "4 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-4-guide",
-      "title": "Unit 4 Study Guide stop after 32",
-      "role": "Study Guide",
-      "extent": "3 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-4-guide-v2",
-      "title": "Unit 4 Study Guide stop after 32",
-      "role": "Study Guide",
-      "extent": "4 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "factoring-brochure",
-      "title": "Factoring Brochure- Turn In In-Person and online",
-      "role": "Class activity",
-      "extent": "8 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.1",
-      "title": "5.1 Monomials and Polynomials Review",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.2",
-      "title": "5.2 Factoring Polynomials",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.2-work",
-      "title": "5.2 Factoring Polynomials — blank DOCX",
-      "role": "Downloaded template",
-      "extent": "Empty",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.3",
-      "title": "5.3 Graphing Polynomials",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.4",
-      "title": "5.4 Zeros and Multiplicity",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.5",
-      "title": "5.5 Solving Polynomials",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.6",
-      "title": "5.6 Polynomial Long Division",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.7",
-      "title": "5.7 Synthetic Division",
-      "role": "Lesson",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-5.8",
-      "title": "Extra Credit 5.8 Remainder Theorem",
-      "role": "Lesson",
-      "extent": "1 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-5.1",
-      "title": "Quiz 5.1",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-5.2",
-      "title": "Quiz 5.2",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "quiz-5.3",
-      "title": "Quiz 5.3 #7-8 EC",
-      "role": "Quiz",
-      "extent": "2 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-5-exam",
-      "title": "Unit 5 Exam skip 32",
-      "role": "Exam",
-      "extent": "6 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "unit-5-guide",
-      "title": "Unit 5 Study Guide Skip topic 7",
-      "role": "Study Guide",
-      "extent": "6 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "lesson-6.1",
-      "title": "6.1 Nth Root",
-      "role": "Lesson",
-      "extent": "1 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "rational-equations-activity",
-      "title": "Operations With Radicals (filed as Rational Equations Color by Number)",
-      "role": "Class activity",
-      "extent": "5 pp.",
-      "original": "",
-      "pages": []
-    },
-    {
-      "id": "classroom-handbook",
-      "title": "Math Classroom Handbook",
-      "role": "Classroom reference",
-      "extent": "Text document",
-      "original": "",
-      "pages": []
-    }
-  ],
-  "guide": "",
-  "hasOriginals": false
+  ]
 };

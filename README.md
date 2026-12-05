@@ -2,11 +2,11 @@
 
 Visit the [Algebra II tutor on GitHub Pages](https://chuntley.github.io/alg2-study/), or open [index.html](index.html) directly from this folder for offline study.
 
-Start in **Review** for 13 concept lessons covering 34 skills. Pick a skill to jump into its narrated whiteboard, read the worked steps, or use **Videos to watch** for an external explanation. **Class references** identifies the assignment and page to look up. In the full local workspace, **Examples from class** opens those pages directly. Each lesson has fresh practice and links to selected study-guide questions. Use **Full screen** on an animation to enlarge it. Review remembers your lesson and chapter in this browser.
+Start in **Review** for 13 concept lessons covering 34 skills. Choose a visible skill above the whiteboard to jump to its first teaching step, read the worked steps, or use **Videos to watch** for an external explanation. Each lesson has fresh practice and links to selected study-guide questions. Use **Full screen** on an animation to enlarge it. Review remembers your lesson and chapter in this browser.
 
-Choose **Study guide** in the left navigation to browse all assigned questions or search by question number. The **Get unstuck** panel offers hints, worked examples, class materials, and links to relevant video segments. **Try a similar problem** generates another question with the same skill and keeps the answer check hidden until requested. Reviewed questions and the last question are saved in the browser used to open the site.
+Choose **Study guide** in the left navigation to browse all assigned questions or search by question number. The **Get unstuck** panel offers hints, worked examples and links to relevant video segments. **Try a similar problem** generates another question with the same skill and keeps the answer check hidden until requested. Reviewed questions and the last question are saved in the browser used to open the site.
 
-**Assigned material** is questions 1–78 and 83–90, plus the short recall prompts in those sections. The function division problem printed as a second #85 appears as #87. The public Sources tab lists the 70 course materials. In the full local workspace, it also searches their extracted text and opens the original files.
+**Assigned material** is questions 1–78 and 83–90, plus the short recall prompts in those sections. The function division problem printed as a second #85 appears as #87.
 
 The study content, practice generator, and narrated whiteboard videos run locally. External video links need an internet connection. The tutor uses written hints and math templates. Browser saves are tied to where you open the site, so use the same browser and address each session.
 

@@ -6,4 +6,4 @@ The website is a quiet evening study desk. Graphite surrounds an off-white quest
 - Worksheet surface `#f2f2e9` with ink `#202c2c`. Avenir Next and local sans-serif fallbacks for the interface, math serif for expressions, tabular figures for ranges and counts.
 - Desktop keeps topic index, active question and help visible together. Mobile stacks the worksheet and help and collapses the topic index under its own button.
 - Question numbers are navigation. A reviewed marker reports the student's own decision. Hint, worked example and video buttons change the adjacent help without changing questions.
-- The Sources screen links to the original documents and supports searching their contents.
+- Show the concepts in each Review lesson above the whiteboard. Mark the concept that corresponds to the current chapter.

@@ -7,7 +7,6 @@
 .guide-warmup .warmup-rules dt { color: var(--muted); }
 .guide-warmup .warmup-rules dd { margin: 0; color: var(--text); }
 .guide-warmup .warmup-formula { font: 1.25rem var(--math); color: var(--text); }
-.guide-warmup .warmup-references { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .86rem; }
 .warmup-graphs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .8rem 1.4rem; margin-block: .75rem; }
 .warmup-graph { margin: 0; border-top: 1px solid var(--line); padding-top: .5rem; }
 .warmup-graph figcaption { display: flex; justify-content: space-between; gap: .3rem; color: var(--text); }
