@@ -12,7 +12,7 @@ window.walkthroughs = (() => {
     "The bar of the square root covers the entire product 432x⁹. The 9 counts copies of x multiplied together. Simplify means rewrite the same value with fewer factors under the bar. The expression is real for x ≥ 0, since an odd power of a negative x would put a negative number under the square root.", [
       ["Separate a square number", "You do not have to spot 144 immediately. Break 432 into 16 and 27. Then break 27 into 9 and 3. Because 16 and 9 are both squares, their product is a square. That leaves 3 inside.", "432 = 16 · 27 = 16 · 9 · 3", "= 144 · 3"],
       ["Separate an even power", "A square root cuts the exponent of a perfect square in half. Split 9 into 8 + 1, so you can take the square root of x⁸ and leave one x inside.", "x⁹ = x⁸ · x = (x⁴)² · x"],
-      ["Pull out the square factors", "Take the square root of 144 and x⁸. The remaining product 3x stays under the radical.", "√(432x⁹) = √(144x⁸ · 3x)", "= 12x⁴√(3x)"],
+      ["Pull out the square factors", "Take the square root of 144 and x⁸. The remaining product 3x stays under the radical.", "√(432x⁹) = √(144x⁸ · 3x)", "= 12x⁴ · √(3x)"],
       ["Check by putting the factors back", "Square the outside factor, then multiply by the radicand. You should recover the original expression inside the root.", "(12x⁴)² · 3x = 432x⁹"],
     ], "For the guide question, find a perfect-square factor of 243 and split a²⁵ into a²⁴ · a.");
 
@@ -89,7 +89,7 @@ window.walkthroughs = (() => {
 
   add([15, 16, 17], "Choose the exponent rule from the operation", "Simplify n^(5/2) · n², k^(13/4)/k^(1/2), and (27^(2/3))^(−1/2). Use n ≥ 0 and k > 0.",
     "Decide whether you are multiplying powers, dividing powers, or raising a power to another power. Each has a different rule. A negative exponent tells you to take a reciprocal.", [
-      ["Add when multiplying the same base", "Zero is allowed for n because both factors are defined there. Rewrite 2 as 4/2. Then separate the whole power from the remaining square root.", "n^(5/2) · n² = n^(9/2) = n⁴√n"],
+      ["Add when multiplying the same base", "Zero is allowed for n because both factors are defined there. Rewrite 2 as 4/2. Then separate the whole power from the remaining square root.", "n^(5/2) · n² = n^(9/2) = n⁴ · √n"],
       ["Subtract when dividing the same base", "The denominator is the square root of k, so k must be positive. Use fourths for both exponents. The result 11/4 equals 2 + 3/4.", "k^(13/4)/k^(1/2) = k^(13/4 − 2/4) = k^(11/4)", "= k² · ⁴√(k³)"],
       ["Multiply for a power of a power", "Multiply 2/3 by −1/2 to get −1/3. The minus makes a reciprocal, and the cube root of 27 is 3.", "(27^(2/3))^(−1/2) = 27^(−1/3)", "= 1/∛27 = 1/3"],
     ], "Name the operation in your guide expression before touching the fractions. That tells you how to combine the exponents.");
@@ -108,11 +108,11 @@ window.walkthroughs = (() => {
       ["Multiply the outside coefficients", "Multiply the original 2 by the new 2 from the radical. Keep i outside the root and leave 15 under it.", "2i(2√15) = 4i√15"],
     ], "Pull out i before combining any radicands. Then look for a perfect square in their positive product.");
 
-  add([20, 21], "Use the repeating powers of i", "Simplify 7i⁶³ and (i³√3)² · 2i.",
+  add([20, 21], "Use the repeating powers of i", "Simplify 7i⁶³ and (i³ · √3)² · 2i.",
     "The exponent applies to i just like a power of a variable, but i² equals −1. Because i⁴ = 1, each new group of four factors of i contributes 1. The powers repeat in groups of four.", [
       ["Make pairs of i factors", "Group 62 of the 63 factors into 31 pairs. Each pair gives −1. An odd number of negative factors gives −1, and one unpaired i remains.", "7i⁶³ = 7(i²)³¹i = 7(−1)³¹i = −7i"],
       ["Use the remainder for a big exponent", "63 is 4 × 15 + 3. The first 60 factors of i form 15 groups of four. Each group equals 1, leaving three factors whose product is i³.", "7i⁶³ = 7(i⁴)¹⁵i³ = 7(−i) = −7i"],
-      ["Apply an outside square to both factors", "For the second expression, square i³ and √3. Since i⁶ = −1, the squared product is −3.", "(i³√3)² · 2i = i⁶ · 3 · 2i = −6i"],
+      ["Apply an outside square to both factors", "For the second expression, square i³ and √3. Since i⁶ = −1, the squared product is −3.", "(i³ · √3)² · 2i = i⁶ · 3 · 2i = −6i"],
     ], "Group pairs into i² = −1. Two pairs give i⁴ = 1, a shortcut for large powers. If there is an outside exponent, apply it to every factor inside.");
 
   add([22], "Subtract complex numbers", "Simplify (2 − 5i) − (4 + 3i).",
@@ -270,7 +270,7 @@ window.walkthroughs = (() => {
       ["Get the bars alone", "Subtract 4 from both sides, then divide both sides by −3.", "−3|2x − 1| = −15", "|2x − 1| = 5"],
       ["Write the two inside equations", "Both +5 and −5 have absolute value 5.", "2x − 1 = 5         or         2x − 1 = −5"],
       ["Solve both", "Add 1 to each side of each equation and divide by 2.", "2x = 6 → x = 3", "2x = −4 → x = −2"],
-      ["Check in the original", "At 3 the bars contain 5, and at −2 they contain −5. Either way the original left side is −3·5 + 4 = −11.", "Solutions: x = −2 or x = 3"],
+      ["Check in the original", "At 3 the bars contain 5, and at −2 they contain −5. Evaluate the entire left side for each input.", "x = 3: −3|2(3) − 1| + 4 = −3|5| + 4 = −11", "x = −2: −3|2(−2) − 1| + 4 = −3|−5| + 4 = −11", "Solutions: x = −2 or x = 3"],
     ], "Get the absolute-value expression by itself. Then write both possible values of the inside.");
 
   add([52], "Solve an absolute-value inequality that stays between", "Solve |x + 4| ≤ 6. Graph the answer and write interval notation.",
@@ -292,7 +292,7 @@ window.walkthroughs = (() => {
     "The discriminant is the expression under the square root in the quadratic formula. This question asks for its value and the kind of roots it predicts. You can classify the roots without finding the roots themselves.", [
       ["Identify a, b, and c", "Use standard form ax² + bx + c = 0. A missing x term has coefficient zero.", "x² + 2x + 5 = 0 → a = 1, b = 2, c = 5", "3x² − 12 = 0 → a = 3, b = 0, c = −12"],
       ["Calculate b² − 4ac", "Substitute signed values. Use parentheses around negative coefficients so their signs are easy to see.", "2² − 4(1)(5) = 4 − 20 = −16", "0² − 4(3)(−12) = 144"],
-      ["Classify the results", "A negative discriminant gives two nonreal complex roots. A positive perfect square gives two rational roots with integer coefficients. A positive non-square gives two irrational roots, and zero gives a repeated real root.", "−16 → two nonreal complex roots", "144 = 12² → two rational roots"],
+      ["Classify the results", "Both quadratics have integer coefficients. A negative discriminant gives two nonreal complex roots. A positive perfect-square discriminant gives two distinct rational roots, while a positive nonsquare gives two distinct irrational roots. Zero gives one repeated rational root.", "−16 → two nonreal complex roots", "144 = 12² → two rational roots"],
     ], "Write a, b and c explicitly and keep their signs. Decide the root type only after computing the discriminant.");
 
   add([56], "Classify roots with a positive nonsquare discriminant", "Find the discriminant of −2x² + 3x + 4 = 0 and describe the roots.",
@@ -509,7 +509,7 @@ window.walkthroughs = (() => {
     "Read g/f in order. Put the rule for g on top and the rule for f on the bottom. Find every input that makes the denominator zero.", [
       ["Write numerator over denominator", "Substitute the expression for each function in the order shown.", "(g/f)(x) = (x + 2)/(x² + 3x − 4)"],
       ["Find all denominator zeros", "The numbers 4 and −1 multiply to −4 and add to 3. Factor the denominator, then set each factor equal to zero.", "x² + 3x − 4 = (x + 4)(x − 1)", "Excluded inputs: x = −4 and x = 1"],
-      ["Check for a shared factor", "The numerator x + 2 differs from both denominator factors, so leave the factors in place. A shared x term on its own cannot be canceled.", "(x + 2)/((x + 4)(x − 1))", "Restrictions: x ≠ −4, 1"],
+      ["Check for a shared factor", "The numerator x + 2 differs from both denominator factors, so leave the factors in place. A shared x term on its own cannot be canceled.", "(x + 2)/((x + 4)(x − 1))", "Restrictions: x ≠ −4 and x ≠ 1"],
     ], "Write the guide quotient as a fraction and find the original denominator zeros before simplifying.");
 
   add([88, 90], "Compose functions by working inside out", "Let f(x) = x² + 3x − 4, g(x) = x + 2, and h(x) = 3 − 2x². Find (h ∘ g)(x) and g(f(3)).",

@@ -68,7 +68,7 @@ main { scroll-margin-top: 100px; max-width: 1380px; margin-inline: auto; padding
 .progress-track span { display: block; height: 100%; background: var(--mint); }
 .lesson { min-width: 0; scroll-margin-top: 86px; }
 .lesson-top { display: flex; align-items: start; justify-content: space-between; gap: 12px 20px; margin-bottom: 15px; flex-wrap: wrap; }
-.lesson-top h2 { font-size: 1.95rem; letter-spacing: -.024em; }
+.lesson-top h1 { font-size: 1.95rem; letter-spacing: -.024em; }
 .page-link { color: var(--muted); min-height: 34px; font-size: .79rem; }
 .question-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .question-chip { min-width: 35px; min-height: 34px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); padding: 4px 9px; border-radius: 7px; text-decoration: none; font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -97,10 +97,9 @@ details[open] > summary::after { transform: rotate(225deg); margin-top: .24rem; 
 .study-work { display: grid; gap: 16px; }
 .problem { background: var(--paper); color: var(--paper-ink); border-radius: var(--radius); padding: 23px; display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 106px; }
 .problem-head { display: flex; align-items: baseline; justify-content: space-between; gap: 7px 14px; flex-wrap: wrap; }
-.problem-head h3, .help h3 { font-size: 1.15rem; }
+.problem-head h2, .help h3 { font-size: 1.15rem; }
 .question-note { color: var(--paper-muted); font-size: .87rem; margin-top: 12px; }
 .equation { min-height: 80px; padding: 13px 0 17px; font: 1.65rem/1.38 var(--math); overflow-wrap: anywhere; text-wrap: pretty; }
-.equation.expression { font-size: 2rem; }
 .work-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
 .problem :focus-visible { outline-color: #42674e; }
 .help { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 19px; min-width: 0; }
@@ -113,9 +112,9 @@ details[open] > summary::after { transform: rotate(225deg); margin-top: .24rem; 
 .help-pane { padding-top: 18px; font-size: 1rem; }
 .help-pane p + p { margin-top: 8px; }
 .help-pane p { color: #d5e0de; overflow-wrap: anywhere; max-width: 70ch; }
-.help-links { list-style: none; padding: 0; margin: 0; }
+.help-links { list-style: none; padding: 0; margin: .65rem 0 0; }
 .help-links li + li { border-top: 1px solid var(--line); margin-top: 9px; padding-top: 9px; }
-.help-links a { color: var(--mint); display: inline-flex; align-items: baseline; gap: 5px; margin: 3px 8px 0 0; font-weight: 650; }
+.help-links a { min-height: 32px; color: var(--mint); display: inline-flex; align-items: baseline; gap: 5px; margin: 3px 8px 0 0; font-weight: 650; }
 .pager { display: flex; gap: 12px; justify-content: space-between; margin-top: 14px; }
 .section-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .reference-links { font-size: .85rem; margin-top: 10px; color: var(--muted); }
@@ -151,16 +150,15 @@ details[open] > summary::after { transform: rotate(225deg); margin-top: .24rem; 
   .progress-track { flex: 1; margin: 0; }
   .lesson, .problem { scroll-margin-top: 12px; }
   .pager, .help-tabs { flex-wrap: wrap; }
-  .concept-header h1, .lesson-top h2, .whiteboard-chapters button { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+  .concept-header h1, .lesson-top h1, .whiteboard-chapters button { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
   .work-table { max-width: 100%; overflow-wrap: anywhere; }
 }
 @media (max-width: 620px) {
   .lesson-top { gap: 6px; margin-bottom: 9px; }
-  .lesson-top h2 { font-size: 1.6rem; }
+  .lesson-top h1 { font-size: 1.6rem; }
   .question-list { gap: 4px; }
-  .problem-head h3 { font-size: 1.09rem; }
+  .problem-head h2 { font-size: 1.09rem; }
   .equation { font-size: 1.45rem; }
-  .equation.expression { font-size: 1.75rem; }
   .site-footer { margin-top: 0; padding: 13px; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
@@ -442,3 +440,8 @@ details[open] > summary::after { transform: rotate(225deg); margin-top: .24rem; 
   .slide-jumps button, .question-chip { min-width: 44px; min-height: 44px; }
   #whiteboard-title, #radical-deck-title, #review-watch-title { scroll-margin-top: 12px; }
 }
+
+
+.topic-parent { display: block; margin-top: .15rem; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.skill-review-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--mint); font-weight: 650; }
+.help-links p { font-size: .96rem; font-weight: 500; }

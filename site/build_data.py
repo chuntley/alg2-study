@@ -53,12 +53,17 @@ for index, ((title, lesson), (question_title, question_text), (_, practice_text)
     questions = []
     for number, body in re.findall(r"^\| (\d+) \| (.*?) \|$", question_text, re.M):
         value = int(number)
-        questions.append({
+        question = {
             "id": value,
             "text": plain(body),
             "directions": ("Choose an appropriate method. Simplify all irrational and complex solutions."
                            if 57 <= value <= 60 else DIRECTIONS.get(index, "")),
-        })
+        }
+        # Odd spans contain the math the author marked in the Markdown prompt.
+        spans = html.unescape(re.sub(r"</?code>", "`", body)).split("`")
+        if len(spans) > 1 and any(spans[::2]) and "".join(spans) == question["text"]:
+            question["spans"] = spans
+        questions.append(question)
     practice = []
     for key, refs, prompt in re.findall(r"^- \*\*(P\d+) · (.*?)\*\* (.+)$", practice_text, re.M):
         answer = re.search(rf"^- \*\*{key}\*\* (.+)$", practice_text, re.M)

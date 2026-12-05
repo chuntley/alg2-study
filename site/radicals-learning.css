@@ -9,7 +9,7 @@
   padding: clamp(16px, 2.1vw, 27px);
 }
 
-.whiteboard-question .problem-head h3 {
+.whiteboard-question .problem-head h2 {
   font-size: 1.27rem;
 }
 
@@ -18,6 +18,12 @@
   padding-block: 10px 15px;
   font-size: clamp(1.6rem, 2.3vw, 2.12rem);
 }
+
+.problem .equation.written-prompt {
+  max-width: 65ch;
+  font: 500 clamp(1.06rem, 1.45vw, 1.23rem)/1.55 var(--font);
+}
+.prompt-math { font: 500 1.25em/1.35 var(--math); }
 
 .whiteboard-question .problem .button[data-action="open-whiteboard"] {
   background: #214739;

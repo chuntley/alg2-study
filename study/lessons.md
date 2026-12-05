@@ -22,20 +22,20 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 ## Radicals
 
-**Questions 1–3** use perfect square, cube or fourth-power factors. Split an exponent into a multiple of the index and a remainder. With even roots, keep the principal root nonnegative and honor the original real domain. For example, `√(x²) = |x|` unless the context guarantees `x ≥ 0`. For a quotient, account for the denominator before canceling.
+**Questions 1–3** use perfect square, cube or fourth-power factors. Split an exponent into a multiple of the root index and a remainder. For an even root, require a nonnegative radicand, and require a positive radicand if the root is in a denominator. Keep the principal root nonnegative. In particular, `√(x²) = |x|`. For multiplication and division, combine matching root indices on the original domain.
 
 **Questions 4–5** require simplifying to like radicals before combining, or distributing before simplifying. **Questions 6–8** use a matching radical for a single-term denominator and a conjugate for a two-term denominator. A conjugate works because the middle terms cancel.
 
-- **For #1, start at 0:41.** Watch how 18 of the 19 factors of x make a perfect square. Follow the single x left inside, then try the same split with 25 factors on your page. [Mathispower4u · Simplifying radicals with large exponents](https://www.youtube.com/watch?v=SOBK2rhj4Sc&t=41s)
+- **For #1, start at 0:41.** Watch how 18 of the 19 factors of x make a perfect square. Follow the single x left inside, then identify the largest even part of the exponent in your problem. [Mathispower4u · Simplifying radicals with large exponents](https://www.youtube.com/watch?v=SOBK2rhj4Sc&t=41s)
 - **For #3, watch how two square roots of the same index become one quotient under the root.** Use the same rule after checking the denominator of your fourth-root quotient. [Khan Academy · Simplifying radical expressions with two variables](https://www.khanacademy.org/v/multiply-and-simplify-a-radical-expression-2)
-- **The first two fourth roots already match. Watch the instructor subtract their coefficients, then simplify the remaining radicals.** [Khan Academy · Simplifying radical expressions by subtraction](https://www.khanacademy.org/v/subtracting-and-simplifying-radicals)
+- **For #4, watch how the instructor subtracts the coefficients of two matching fourth roots.** Then simplify your square roots and see which terms are alike. [Khan Academy · Simplifying radical expressions by subtraction](https://www.khanacademy.org/v/subtracting-and-simplifying-radicals)
 - **For #6–7, watch how multiplying by a matching square root clears a one-term denominator.** [Khan Academy · Rationalizing the denominator](https://www.khanacademy.org/math/algebra-home/alg-exp-and-log/miscellaneous-radicals/v/rationalizing-denominators-of-expressions)
 - **For #8, start at 0:16.** When the denominator is 3 + √7, the instructor multiplies above and below by 3 − √7. Watch the opposite middle terms cancel in the denominator. [Mathispower4u · Using a conjugate](https://www.youtube.com/watch?v=vINRIRgeKqU&t=16s)
 - Class references · [Lesson 6.1, nth roots](normalized/unit-6.md#lesson-61), [Operations With Radicals, worked pages 2–4](normalized/unit-6.md#rational-equations-activity). Try P01–P04.
 
 ## Rational exponents
 
-**Questions 9–14** switch between radical and exponential notation. The denominator of the exponent is the root index and the numerator is the power. An odd index permits a negative radicand in the reals. **Questions 15–17** use same-base exponent rules. Add for multiplication, subtract for division, and multiply for a power raised to a power. A negative exponent means take the reciprocal.
+**Questions 9–14** switch between radical and exponential notation. The denominator of the exponent is the root index and the numerator is the power. Keep parentheses around a whole product if the radical bar covered it. For a real root, an odd index permits a negative input, while an even index requires a nonnegative input. **Questions 15–17** use same-base exponent rules. Add for multiplication, subtract for division, and multiply for a power raised to a power. A negative exponent means take the reciprocal and requires a nonzero base.
 
 - **Watch for the conversion from a root index to the denominator of an exponent.** [Khan Academy · Rewriting roots as rational exponents](https://en.khanacademy.org/math/college-algebra/xa5dd2923c88e7aa8%3Aexponents-and-radicals/xa5dd2923c88e7aa8%3Arational-exponents/v/rewriting-roots-as-rational-exponents)
 - **Use the mixed example when the expression has both roots and fractional powers.** [Khan Academy · Simplifying mixed radical and exponential expressions](https://www.khanacademy.org/v/fractional-exponent-expressions-2)
@@ -43,7 +43,7 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 ## Complex numbers
 
-**Questions 18–21** use `√(−a) = i√a` for positive `a` and group pairs of i factors into `i² = −1`. Two pairs give `i⁴ = 1`, explaining the four-power cycle `i, −1, −i, 1`. Convert negative radicands before multiplying. **Questions 22–24** use distribution and separate real and imaginary parts. For a squared binomial include the middle term. **Questions 25–27** require a real denominator and the form `a + bi`.
+**Questions 18–21** use `√(−a) = i√a` for positive `a` and group pairs of i factors into `i² = −1`. Two pairs give `i⁴ = 1`, explaining the four-power cycle `i, −1, −i, 1`. Convert each negative square root before multiplying. **Questions 22–24** use distribution and separate real and imaginary parts. For a squared binomial, multiply both copies and include the middle products. **Questions 25–27** require a real denominator and the form `a + bi`.
 
 - **Watch for reducing a large exponent mod 4.** [Khan Academy · Powers of the imaginary unit](https://www.khanacademy.org/math/math-1-2-3/algebra2/introduction-to-complex-numbers-algebra-2/v/calculating-i-raised-to-arbitrary-exponents)
 - **Watch for replacing the product of two imaginary terms using `i² = −1`.** [Khan Academy · Multiplying complex numbers](https://www.khanacademy.org/math/math2/xe2ae2386aa2e13d6%3Acomplex/xe2ae2386aa2e13d6%3Acomplex-mul/v/multiplying-complex-numbers)
@@ -62,15 +62,17 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 ## Factoring
 
-**Questions 40–44** use a greatest common factor first, then difference of squares, cubes, or a perfect-square trinomial. **Questions 45–47** use substitution for quadratic form, the `ac` method for a nonmonic trinomial, or grouping with a matching binomial. Check the resulting factors again for a difference of squares or another pattern.
+**Questions 40–44** check for a greatest common factor first, then use the difference of squares, a cube pattern, or a perfect-square trinomial. **Questions 45–47** use substitution for quadratic form, the `ac` method for a nonmonic trinomial, or grouping with a matching binomial. After substituting back in #45, keep factoring over the integers until every remaining factor is irreducible over the integers.
 
-- **For #40–44**, review the [difference of squares](https://www.khanacademy.org/math/engageny-alg2/alg2-1/alg2-1b-factorization/v/factoring-difference-of-squares) and [sum of cubes](https://www.youtube.com/watch?v=Touv2APcBRw). Watch how the square or cube roots become the terms in the factors.
+- **For #40, identify the two squares after removing the common factor.** [Khan Academy · Difference of squares](https://www.khanacademy.org/math/engageny-alg2/alg2-1/alg2-1b-factorization/v/factoring-difference-of-squares)
+- **For #41 and #43, see where the cube bases go and which middle term gets a minus sign.** [Khan Academy · Sum of cubes](https://www.youtube.com/watch?v=Touv2APcBRw)
+- **For #44, watch how the first and last terms are squares and how the middle term confirms the repeated factor.** [Khan Academy · Factoring perfect squares](https://www.khanacademy.org/math/get-ready-for-algebra-ii/x6e4201668896ef07%3Aget-ready-for-polynomial-operations-and-complex-numbers/x6e4201668896ef07%3Afactoring-quadratics-with-perfect-squares/v/factoring-perfect-square-trinomials)
 - **For #45, watch the substitution chapter at 18:15. For #41–43, jump to cubes at 23:49. For #47, jump to grouping at 26:47.** [Substitution](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1095s) · [Cubes](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1429s) · [Grouping](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1607s) · The Organic Chemistry Tutor
 - Class references · [5.2 Factoring polynomials](normalized/unit-5.md#lesson-52), [Factoring brochure](normalized/unit-5.md#factoring-brochure). Try P14–P18.
 
 ## Polynomial division
 
-**Question 48** models long division. Align by degree, multiply by the whole divisor, subtract the whole product, and bring down the next term. **Question 49** models synthetic division. Use `c` from the divisor `x − c` and write a zero for the missing cubic coefficient. You can use either method. Rebuild as `dividend = divisor × quotient + remainder`.
+**Question 48** models long division. Align by degree, multiply by the whole divisor, subtract the whole product, and bring down the next term. **Question 49** models synthetic division. Use the number that makes the divisor zero and write a zero for the missing cubic coefficient. You can use either method. Rebuild as `dividend = divisor × quotient + remainder`.
 
 - **For #48, watch the first subtraction.** The instructor divides a cubic by x + 2. Pause after the first quotient term, multiply it by both terms of the divisor, and line up the powers before subtracting. [Khan Academy · Long division by a linear expression](https://www.youtube.com/watch?v=G2VBRwXq1q4)
 - **For #49, watch which sign goes outside the synthetic division setup.** [Khan Academy · Intro to synthetic division](https://www.khanacademy.org/math/algebra-home/alg-polynomials/alg-synthetic-division-of-polynomials/v/intro-to-polynomial-synthetic-division-precalculus-khan-academy)
@@ -81,7 +83,7 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 **Questions 50–51** require isolating the absolute value, then considering both signs of the inside expression. **Questions 52–53** ask for a graph and interval notation. For a positive cutoff, less than means between the endpoints and greater than means outside them. In #53, dividing by a negative flips the inequality before you choose which case applies. Use brackets for included endpoints, parentheses for excluded endpoints and infinity, and a union for two disjoint rays.
 
-- **For #50, pause when the instructor solves |x − 5| = 10.** Find the two cases where the inside equals 10 or −10. On your paper, write the two possible values of 4m + 5 in the same way. [Khan Academy · Intro to absolute value equations and graphs](https://www.khanacademy.org/math/algebra/solving-linear-equations-and-inequalities/v/absolute-value-equations)
+- **For #50–51, pause when the instructor solves |x − 5| = 10.** The inside equals either 10 or −10. Apply the same idea after the bars are alone in your equation. [Khan Academy · Intro to absolute value equations and graphs](https://www.khanacademy.org/math/algebra/solving-linear-equations-and-inequalities/v/absolute-value-equations)
 - **Watch for why the number-line solution is an interval in one case and two rays in another.** [Khan Academy · Intro to absolute value inequalities](https://www.khanacademy.org/math/algebra/linear_inequalities/compound_absolute_value_inequali/v/absolute-value-inequalities)
 - Class references · [1.4 Equations](normalized/unit-1.md#lesson-14), [1.5 Compound inequalities](normalized/unit-1.md#lesson-15), [1.6 Absolute value](normalized/unit-1.md#lesson-16). Try P21–P23.
 
@@ -91,16 +93,19 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 **Questions 57–60** choose a method. Isolate a squared term when possible, check for quick factoring, complete the square if it gives a clean expression, or use the quadratic formula. Keep both signs when solving a square equation and simplify radicals exactly. **Question 61** turns roots `r₁` and `r₂` into factors `(x − r₁)(x − r₂)`.
 
-- **Watch for how the discriminant predicts the root type before solving.** [Khan Academy · Discriminant for types of solutions](https://www.khanacademy.org/v/discriminant-for-types-of-solutions-for-a-quadratic?topic=quadtratics)
+- **For #54–56, watch how the discriminant predicts the root type before solving.** [Khan Academy · Discriminant for types of solutions](https://www.khanacademy.org/v/discriminant-for-types-of-solutions-for-a-quadratic?topic=quadtratics)
+- **For #57, notice how isolating x² reveals two possible inputs.** Write both signs when you take the square root. [Khan Academy · Solving quadratics by taking square roots](https://www.khanacademy.org/math/math2/math2-quadratics/v/simple-quadratic-equation)
 - **For #58–59, watch for adding the square of half the linear coefficient once the leading coefficient is 1.** [Khan Academy · Completing the square](https://www.khanacademy.org/v/solving-quadratic-equations-by-completing-the-square)
+- **For #60, use the zero-product rule after moving the terms and factoring.** Watch how each factor gives its own equation. [Khan Academy · The zero-product property](https://www.khanacademy.org/math/math2/math2-quadratics/math2-factored-form/v/zero-product-property)
+- **For #61, watch each zero become a factor in the cubic example.** Build your quadratic with two linear factors and choose a leading coefficient of 1, then multiply to get standard form. [Mathispower4u · Building a polynomial from its zeros](https://www.youtube.com/watch?v=zqx8oAZVP5I)
 - Class references · [4.2 Factoring](normalized/unit-4.md#lesson-42), [4.3 Square roots](normalized/unit-4.md#lesson-43), [4.7 Completing the square](normalized/unit-4.md#lesson-47), [Unit 4 guide, topics 7–8](normalized/unit-4.md#unit-4-guide-v2). Try P24–P27.
 
 ## Polynomial equations and zeros
 
-**Questions 62–63** factor a cubic, set each factor equal to zero, then solve the leftover quadratic even if its roots are complex. In #62 use the difference of cubes to find all three roots. In #63 group the four terms to find a common binomial. **Question 64** connects exponent parity to crossing (odd) or touching and turning (even). **Question 65** reverses the process. A zero `r` of multiplicity `m` gives a factor `(x − r)^m`. Expand for standard form.
+**Questions 62–63** factor a cubic, set each factor equal to zero, then solve the leftover quadratic even if its roots are complex. Identify both cube bases in #62 and find a common binomial by grouping in #63. **Question 64** connects multiplicity to behavior at a zero. Odd multiplicity crosses, with a flatter crossing when the exponent exceeds one. Even multiplicity touches and turns. **Question 65** reverses the process. A zero `r` of multiplicity `m` gives a factor `(x − r)^m`. Expand for standard form.
 
-- **For #62, watch how the two cube bases go into the short factor and the three terms of the longer factor.** Then use x and 3 as your bases. [Khan Academy · Factoring difference of cubes](https://www.khanacademy.org/math/algebra2/polynomial-functions/modal/v/difference-of-cubes-factoring)
-- **For a grouping setup, watch the example beginning at 26:47. Then turn each factor into an equation.** [The Organic Chemistry Tutor · Factoring by grouping](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1607s)
+- **For #62, watch how the two cube bases go into the short factor and the three terms of the longer factor.** Identify the two bases in your problem before using the pattern. [Khan Academy · Factoring difference of cubes](https://www.khanacademy.org/math/algebra2/polynomial-functions/modal/v/difference-of-cubes-factoring)
+- **For #63, watch the grouping example beginning at 26:47.** Then turn each factor into an equation. [The Organic Chemistry Tutor · Factoring by grouping](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1607s)
 - **For #64–65, watch for the connection between the exponent on a factor and the graph at that zero.** [Khan Academy · Multiplicity of zeros](https://www.khanacademy.org/math/algebra-2-essentials/xaaae95a5ff080389%3Apolynomial-graphs/xaaae95a5ff080389%3Amultiplicity-of-zeros-of-polynomials/v/polynomial-zero-multiplicity)
 - Class references · [5.4 Zeros and multiplicity](normalized/unit-5.md#lesson-54), [5.5 Solving polynomials](normalized/unit-5.md#lesson-55). Try P28–P30.
 
@@ -116,7 +121,7 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 **Warmup and questions 70–71** identify the parent function, then describe left/right and up/down shifts, vertical scale and reflection. For `a·f(x − h) + k`, scale the parent’s outputs by `|a|`, reflect across the x-axis if `a < 0`, then shift by `(h,k)`.
 
-**Questions 72–76** mark a vertex, endpoint, center, or relative extrema. Read domain across the x-axis, range across the y-axis, and increasing/decreasing as x moves left to right. For the cubic in #74, use Desmos to locate both turns, then label the intervals by their x-values. For the square root in #75, graph only inputs allowed by the radicand.
+**Questions 72–76** mark a vertex, endpoint, center, or relative extrema. Read domain across the x-axis, range across the y-axis, and increasing and decreasing intervals as x moves left to right. For the cubic in #74, use Desmos to locate both turns and label the intervals by their x-values. For the square root in #75, graph only inputs allowed by the radicand. The cube root in #76 continues on both sides of its center and has no endpoint or turning point.
 
 - **For #70–71, watch how an inside change moves a graph horizontally while an outside change moves it vertically.** [Khan Academy · Identifying function transformations](https://www.khanacademy.org/math/algebra-home/alg-functions/alg-stretching-functions/v/shifting-and-reflecting-functions)
 - **For #75, jump to the square-root chapter at 20:45.** [The Organic Chemistry Tutor · Parent functions](https://www.youtube.com/watch?v=Qt6X5KNbZ5c&t=1245s)
@@ -134,8 +139,9 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 **Questions 83–84** distinguish evaluating an output from solving for an input. **Questions 85–87 and 89** combine the two outputs at the same input. Use parentheses when subtracting or multiplying entire expressions. In a quotient, exclude zeros of the original denominator even if a factor cancels. **Questions 88 and 90** use the inside function first, then feed its output into the outside function.
 
-- **For #83, start at 0:14.** Watch the instructor put the same input, 2, into both places where x occurs in a quadratic. Try that with 7 before subtracting 2 on your page. [Mathispower4u · Evaluating a quadratic function](https://www.youtube.com/watch?v=y_huYIAOeYs&t=14s)
+- **For #83, start at 0:14.** Watch the instructor put the same input, 2, into both places where x occurs. Evaluate your given input first, then apply the subtraction outside the function. [Mathispower4u · Evaluating a quadratic function](https://www.youtube.com/watch?v=y_huYIAOeYs&t=14s)
 - **For #84, start at 0:17.** The given number is the output. Watch how setting the linear rule equal to that output lets you solve for the input. [Mathispower4u · Finding the input of a linear function](https://www.youtube.com/watch?v=81dH0PddPcY&t=17s)
-- **For #86–87, read the product and quotient examples.** Watch which rule goes in the numerator. On your guide, also exclude every input that makes the denominator zero. [Khan Academy · Multiplying and dividing functions](https://www.khanacademy.org/math/math-1-2-3/math3/math3-manipulating-func/a/multiplying-and-dividing-functions)
+- **For #86, read the product example.** Multiply the whole rules at the same input and distribute each term across the other polynomial. [Khan Academy · Multiplying and dividing functions](https://www.khanacademy.org/math/math-1-2-3/math3/math3-manipulating-func/a/multiplying-and-dividing-functions)
+- **For #87, read the quotient example.** Put the functions in the stated order, and exclude every zero of the original denominator before simplifying. [Khan Academy · Domain of a quotient of functions](https://www.khanacademy.org/math/math-1-2-3/math3/math3-manipulating-func/a/multiplying-and-dividing-functions)
 - **For #88 and #90, watch which function takes the first input in the worked example.** [Khan Academy · Intro to composing functions](https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86%3Afunctions/x2f8bb11595b61c86%3Acomposing-functions/v/function-composition)
 - Class references · [2.1 Relations and functions](normalized/unit-2.md#lesson-21), [Unit 5 guide, topic 6](normalized/unit-5.md#unit-5-guide). Try P42–P45.

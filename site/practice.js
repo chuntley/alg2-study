@@ -27,16 +27,16 @@ window.makePractice = function makePractice(question) {
 
   if (question === 1) return result(
     `Simplify √(${n * n * prime}x⁷), assuming x ≥ 0.`,
-    `Take out √(${n * n}x⁶). The result is ${n}x³√(${prime}x).`
+    `Take out √(${n * n}x⁶). The result is ${n}x³ · √(${prime}x).`
   );
   if (question === 2) return result(
     `Simplify ∛(−${n * n}p⁵) · ∛(${n * prime}p⁶).`,
-    `The combined radicand is −${n ** 3 * prime}p¹¹. Pull out the perfect cube to get −${n}p³∛(${prime}p²).`
+    `The combined radicand is −${n ** 3 * prime}p¹¹. Pull out the perfect cube to get −${n}p³ · ∛(${prime}p²).`
   );
   if (question === 3) {
     const base = n + 1;
-    return result(`Simplify ⁴√(${2 * base ** 4}a¹³b⁵) / ⁴√(2a²b), assuming a,b > 0.`,
-      `Divide the radicands first. The result is ⁴√(${base ** 4}a¹¹b⁴) = ${base}a²b · ⁴√(a³).`);
+    return result(`Simplify ⁴√(${2 * base ** 4}a¹³b⁵) / ⁴√(2a²b). Where is the original quotient defined over the reals?`,
+      `The radicand in the denominator must be positive, so a ≠ 0 and b > 0. The numerator then requires a > 0. On this domain divide the radicands to get ⁴√(${base ** 4}a¹¹b⁴) = ${base}a²b · ⁴√(a³).`);
   }
   if (question === 4) return result(
     `Simplify 2√${m * m * prime} − √${n * n * prime} + 3√${k * k * otherPrime}.`,
@@ -90,7 +90,7 @@ window.makePractice = function makePractice(question) {
     const multiplierPower = k % 2 === 0 && n !== 3 ? 1 : k;
     const quotientPower = n === 3 ? 9 : n;
     const expressions = {
-      15: [`x^(${2 * n + 1}/2) · ${multiplierPower === 1 ? "x" : "x^" + multiplierPower}`, `x^${n + multiplierPower}√x`],
+      15: [`x^(${2 * n + 1}/2) · ${multiplierPower === 1 ? "x" : "x^" + multiplierPower}`, `x^${n + multiplierPower} · √x`],
       16: [`x^(${4 * quotientPower + 3}/4) / x^(1/2)`, `x^${quotientPower} · ⁴√x`],
       17: [`(${n ** 3}^(2/3))^(−1/2)`, `1/${n}`],
     };
@@ -104,7 +104,7 @@ window.makePractice = function makePractice(question) {
       18: [`√(−${n * n})`, `${n}i`],
       19: [`2√(−${n * n * prime}) · √${otherPrime}`, `${2 * n}i√${prime * otherPrime}`],
       20: [`${m}i^${power}`, powers[power % 4]],
-      21: [`(i³√${prime})² · ${m}i`, `−${m * prime}i`],
+      21: [`(i³ · √${prime})² · ${m}i`, `−${m * prime}i`],
     };
     const [expression, answer] = items[question];
     const reason = {
@@ -163,12 +163,14 @@ window.makePractice = function makePractice(question) {
   }
   if (question <= 47) {
     const cube = n === 4 ? 9 : n;
+    const squareBase = 2 * n + 1;
+    const cubeBase = k === 3 ? 6 : k;
     const repeated = n === 5 ? 9 : n;
     const nonsquare = m * m + 1;
     const expressions = [
-      [`2x² − ${2 * n * n}y²`, `2(x − ${n}y)(x + ${n}y)`],
+      [`8x² − ${2 * squareBase * squareBase}y²`, `2(2x − ${squareBase}y)(2x + ${squareBase}y)`],
       [`x³ + ${cube ** 3}`, `(x + ${cube})(x² − ${cube}x + ${cube * cube})`],
-      [`2x⁴ − ${2 * n ** 3}x`, `2x(x − ${n})(x² + ${n}x + ${n * n})`],
+      [`${2 * cubeBase ** 3}x⁴ − 2x`, `2x(${cubeBase}x − 1)(${cubeBase * cubeBase}x² + ${cubeBase}x + 1)`],
       [`3xy⁵ + ${3 * n ** 3}xy²`, `3xy²(y + ${n})(y² − ${n}y + ${n * n})`],
       [`x³ − ${2 * repeated}x² + ${repeated * repeated}x`, `x(x − ${repeated})²`],
       [`x⁴ − ${n * n + nonsquare}x² + ${n * n * nonsquare}`, `(x − ${n})(x + ${n})(x² − ${nonsquare})`],
@@ -177,9 +179,9 @@ window.makePractice = function makePractice(question) {
     ];
     const [expression, answer] = expressions[question - 40];
     const reasoning = [
-      `Take out 2. The difference inside is x² − (${n}y)², so use the sum and difference of the two bases.`,
+      `Take out 2. The difference inside is (2x)² − (${squareBase}y)², so use the sum and difference of the two bases.`,
       `Recognize x³ + ${cube}³. For a sum of cubes the short factor adds the bases and the long factor has a negative middle term.`,
-      `Take out 2x. The remaining difference is x³ − ${n}³, so its short factor is x − ${n}.`,
+      `Take out 2x. The remaining difference is (${cubeBase}x)³ − 1³, so its short factor is ${cubeBase}x − 1.`,
       `Take out 3xy². You now have y³ + ${n}³ inside the parentheses. Use the sum-of-cubes pattern.`,
       `Take out x. In the trinomial, the last term is ${repeated}² and the middle term is −2 · ${repeated} · x. It equals (x − ${repeated})².`,
       `Let u = x². The numbers −${n * n} and −${nonsquare} multiply to ${n * n * nonsquare} and add to −${n * n + nonsquare}. Substitute x² back, then factor x² − ${n * n} as a difference of squares.`,
@@ -262,20 +264,26 @@ window.makePractice = function makePractice(question) {
     `Solve 3x³ − ${m}x² + ${3 * n * n}x − ${m * n * n} = 0, including nonreal roots.`,
     `Group to get (3x − ${m})(x² + ${n * n}). The roots are ${fraction(m, 3)} and ±${n}i.`
   );
-  if (question === 64) return result(
-    `Give the zeros, multiplicities, and graph behavior of −x(x − ${n})²(x + ${m})³.`,
-    `The graph crosses at 0 (multiplicity 1), touches and turns at ${n} (2), and crosses while flattening at −${m} (3).`
-  );
+  if (question === 64) {
+    const intercept = 2 * m + 1;
+    const zero = fraction(-intercept, 2);
+    return result(`Give the zeros, multiplicities, and graph behavior of −x(x − ${n})²(2x + ${intercept})³.`,
+      `Set each factor equal to zero. The graph crosses at 0 (multiplicity 1), touches and turns at ${n} (multiplicity 2), and crosses while flattening at ${zero} (multiplicity 3).`);
+  }
   if (question === 65) {
     return result(`Write a monic polynomial in standard form with zero −${n} of multiplicity 2 and zero ${m} of multiplicity 1.`,
       `Expand (x + ${n})²(x − ${m}) to get f(x) = x³${signed(2 * n - m, "x²")}${signed(n * n - 2 * n * m, "x")}${signed(-n * n * m)}.`);
   }
   if (question === 66) return result(`Solve and check √(2x${signed(n * n - 2 * k)}) + 3 = ${n + 3}.`, `Isolate the square root and square. x = ${k}, giving √${n * n} + 3 = ${n + 3}.`);
   if (question === 67) return result(`Solve and check ∛(2x + ${n ** 3 + 2 * k}) = ${n}.`, `Cube both sides. x = −${k}, giving ∛${n ** 3} = ${n}.`);
-  if (question === 68) return result(`Solve and check √(${m + 2 * n} − 2x) = √(x + ${m - n}).`, `Equate the radicands and solve for x. At x = ${n}, both sides equal √${m}.`);
+  if (question === 68) return result(
+    `Solve and check √(${m + 2 * n} − 2x) = √(x + ${m - n}).`,
+    `Both radicands must be nonnegative, so ${n - m} ≤ x ≤ ${fraction(m + 2 * n, 2)}. Squaring gives ${m + 2 * n} − 2x = x + ${m - n}. At x = ${n}, both original sides equal √${m}.`
+  );
   if (question === 69) {
     const root = n === 7 ? 9 : n;
-    return result(`Solve and check √(${root * (root + 1)} − x) = x.`, `Squaring gives ${root} and −${root + 1}. At the negative candidate, the square root is positive while x is negative. Only x = ${root} works.`);
+    return result(`Solve and check √(${root * (root + 1)} − x) = x.`,
+      `A solution must have 0 ≤ x ≤ ${root * (root + 1)}. Squaring gives candidates ${root} and −${root + 1}. At x = ${root}, the left side is √${root * root} = ${root}. At the negative candidate, the original sides are ${root + 1} and −${root + 1}. Only ${root} works.`);
   }
   if (question <= 71) return question === 70
     ? result(`Describe the parent family and transformations of y = −${k}√(x − ${n}).`, `Square root. Stretch output by ${k}, reflect across the x-axis, shift right ${n}.`)
@@ -285,15 +293,15 @@ window.makePractice = function makePractice(question) {
     : result(`Graph y = −2|x + ${n}| + ${m}. Give its vertex, domain, range, end behavior and monotonic intervals.`, `Vertex (−${n}, ${m}). Plot (−${n + 1}, ${m - 2}) and (${1 - n}, ${m - 2}). Domain (−∞, ∞), range (−∞, ${m}]. Both ends fall. Increasing on (−∞, −${n}), decreasing on (−${n}, ∞).`);
   if (question === 74) return result(
     `Graph y = x³ − ${3 * n}x² + ${3 * n * n - 3}x${signed(3 * n + m - n ** 3)}. Find its extrema, domain, range, end behavior and monotonic intervals.`,
-    `Relative maximum (${n - 1}, ${m + 2}) and minimum (${n + 1}, ${m - 2}). Domain and range (−∞, ∞). Left end falls and right end rises. Decreasing on (${n - 1}, ${n + 1}), increasing on (−∞, ${n - 1}) and (${n + 1}, ∞).`
+    `Relative maximum (${n - 1}, ${m + 2}) and minimum (${n + 1}, ${m - 2}). Plot (${n}, ${m}) between them. Domain and range (−∞, ∞). Left end falls and right end rises. Decreasing on (${n - 1}, ${n + 1}), increasing on (−∞, ${n - 1}) ∪ (${n + 1}, ∞).`
   );
   if (question === 75) return result(
     `Graph y = (1/${k})√(x − ${n}) + ${m}. Find its endpoint, domain, range, end behavior and monotonic intervals.`,
-    `Endpoint (${n}, ${m}). A second point is (${n + k * k}, ${m + 1}). Domain [${n}, ∞), range [${m}, ∞). Increasing on [${n}, ∞), with no decreasing interval. The right end rises. The domain starts at x = ${n}.`
+    `Endpoint (${n}, ${m}). At x = ${n + 1}, the height is ${m} + 1/${k}. Domain [${n}, ∞), range [${m}, ∞). Increasing on [${n}, ∞), with no decreasing interval. The right end rises. There is no left tail toward negative infinity.`
   );
   if (question === 76) return result(
-    `Graph y = −∛(x + ${n}) + ${m}. Find its center, domain, range, end behavior and monotonic intervals.`,
-    `Center (−${n}, ${m}). Plot (−${n + 1}, ${m + 1}) and (${1 - n}, ${m - 1}). Domain and range (−∞, ∞). It decreases on (−∞, ∞) and has no increasing interval. The left end rises and the right end falls.`
+    `Graph y = −∛(x + ${n}) + ${m}. Find its center, domain, range, end behavior and monotonic intervals. Does it have an endpoint or turning point?`,
+    `Center (−${n}, ${m}). Plot (−${n + 1}, ${m + 1}) and (${1 - n}, ${m - 1}). The curve has no endpoint or turning point. Domain and range (−∞, ∞). It decreases on (−∞, ∞) and has no increasing interval. The left end rises and the right end falls.`
   );
   if (question <= 78) return question === 77
     ? result(`Graph y < |x − ${n}| − ${m}. Describe the boundary and shading.`, `Draw an upright, dashed V with vertex (${n}, −${m}). The arms pass through (${n - 1}, ${1 - m}) and (${n + 1}, ${1 - m}). Shade below the V.`)

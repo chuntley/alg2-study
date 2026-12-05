@@ -67,12 +67,12 @@ window.guideWarmup = (() => {
     },
     7: {
       title: "The discriminant",
-      hint: "Start from ax² + bx + c = 0. Which part of the quadratic formula sits under the square-root sign?",
+      hint: "Start from ax² + bx + c = 0, where a ≠ 0. Which part of the quadratic formula sits under the square-root sign?",
       reveal: "Check the formula and root types",
       answer: () => `<p class="warmup-formula">d = b² − 4ac</p>
-        <p>For the integer coefficients on the guide, read the sign first. If d is positive, also check whether it is a perfect square.</p>
+        <p>For a quadratic with integer coefficients, read the sign first. If d is positive, also check whether it is a perfect square.</p>
         <dl class="warmup-rules">
-        <dt>d &lt; 0</dt><dd>Two nonreal complex roots (the guide calls these imaginary roots).</dd>
+        <dt>d &lt; 0</dt><dd>Two distinct nonreal complex roots.</dd>
         <dt>d = 0</dt><dd>One distinct rational root, repeated twice.</dd>
         <dt>d &gt; 0, perfect square</dt><dd>Two distinct rational roots.</dd>
         <dt>d &gt; 0, not a perfect square</dt><dd>Two distinct irrational roots.</dd>

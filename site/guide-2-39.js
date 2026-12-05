@@ -128,8 +128,8 @@ Object.assign(window.guideLessons, {
     reference: ["lesson-5.1", 1],
     steps: [
       ["Add exponents of the same base", "Both factors have base n. The second factor has exponent one, which is two-halves. Add seven-halves and two-halves to get nine-halves.", "n^(7/2) · n¹", "= n^(7/2 + 2/2) = n^(9/2)"],
-      ["Separate the whole power", "Nine-halves is four plus one-half. Pull out the four whole copies of n and read one-half as a square root of the remaining n.", "9/2 = 4 + 1/2", "n^(9/2) = n⁴√n"],
-      ["Check in exponential form", "The original square-root exponent requires n to be nonnegative. In the result, four plus the one-half from the square root adds back to nine-halves.", "n⁴√n, n ≥ 0", "4 + 1/2 = 9/2"],
+      ["Separate the whole power", "Nine-halves is four plus one-half. Pull out the four whole copies of n and read one-half as a square root of the remaining n.", "9/2 = 4 + 1/2", "n^(9/2) = n⁴ · √n"],
+      ["Check in exponential form", "The original square-root exponent requires n to be nonnegative. In the result, four plus the one-half from the square root adds back to nine-halves.", "n⁴ · √n, n ≥ 0", "4 + 1/2 = 9/2"],
     ],
   },
   16: {
@@ -184,7 +184,7 @@ Object.assign(window.guideLessons, {
     intro: "Apply the outside square to both factors. Then combine all the powers of i before replacing i² with −1.",
     reference: ["lesson-4.4", 1],
     steps: [
-      ["Square both factors", "Apply the square to i cubed and to the square root of five. Multiply the exponents three and two for i, and square the radical to get five. Keep the outside two i.", "(i³√5)² · 2i = (i³)²(√5)² · 2i", "= i⁶ · 5 · 2i"],
+      ["Square both factors", "Apply the square to i cubed and to the square root of five. Multiply the exponents three and two for i, and square the radical to get five. Keep the outside two i.", "(i³ · √5)² · 2i = (i³)² · (√5)² · 2i", "= i⁶ · 5 · 2i"],
       ["Combine the powers of i", "Five times two is ten. The outside i adds one to the exponent six. Seven copies of i make three pairs and one extra i.", "i⁶ · 5 · 2i = 10i⁷", "10i⁷ = 10(i²)³ · i"],
       ["Replace the pairs with negative one", "Each i squared is negative one. An odd number of these pairs gives a negative product. The coefficient ten becomes negative ten, and one i remains.", "10(i²)³ · i = 10(−1)³ · i", "= −10i"],
     ],

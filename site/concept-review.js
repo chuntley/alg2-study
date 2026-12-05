@@ -23,14 +23,52 @@ window.conceptReview = (() => {
     } catch {}
   }
 
+  // Each row points guide questions to the first useful chapter for that task.
+  const guideChapters = [
+    [1, 1, [1]], [1, 3, [2, 3]], [1, 4, [4]], [1, 5, [5]], [1, 6, [6, 7]], [1, 7, [8]],
+    [2, 0, [9, 10]], [2, 2, [11]], [2, 1, [12, 13, 14]], [2, 3, [15, 16]], [2, 4, [17]],
+    [3, 1, [18, 19, 20, 21]], [3, 2, [22]], [3, 3, [23]], [3, 4, [24]], [3, 5, [25, 26, 27]],
+    [4, 0, [28, 31, 33, 34]], [4, 1, [30, 35]], [4, 2, [29, 32]], [4, 3, [36, 38]], [4, 4, [37, 39]],
+    [5, 0, [40, 42, 43]], [5, 2, [41]], [5, 3, [44]], [5, 5, [45]], [5, 4, [46]], [5, 6, [47, 63]],
+    [6, 0, [48]], [6, 3, [49]],
+    [7, 0, [50, 51]], [7, 3, [52]], [7, 4, [53]],
+    [8, 0, [54, 55, 56]], [8, 1, [57]], [8, 2, [58, 59]], [8, 6, [60]],
+    [9, 2, [61, 65]], [9, 4, [62]], [9, 0, [64]],
+    [10, 0, [66]], [10, 2, [67]], [10, 3, [68]], [10, 5, [69]],
+    [11, 2, [70, 71]], [11, 4, [72, 73, 75, 76]], [11, 5, [74]],
+    [12, 0, [77]], [12, 4, [78]],
+    [13, 0, [83]], [13, 1, [84]], [13, 2, [85, 89]], [13, 3, [86]], [13, 4, [87]], [13, 5, [88, 90]],
+  ];
+  function chapterChoices(lesson) {
+    return [...lesson.concepts.map(([, title, step]) => [title, step]), ...(lesson.relatedConcepts || [])]
+      .sort((a, b) => a[1] - b[1]);
+  }
+  function chapterHref(lesson, step) {
+    return "#review-" + lesson.id + "?step=" + (step + 1);
+  }
+  function skillLink(question) {
+    const [id, step] = guideChapters.find(([, , questions]) => questions.includes(question));
+    const lesson = lessons.find(item => item.id === id);
+    return `<a class="skill-review-link" href="${chapterHref(lesson, step)}">Review the skill · ${scrub(lesson.steps[step][0])} ${icon("arrow")}</a>`;
+  }
+
   function navigation() {
     const search = elements["question-query"].value.trim().toLowerCase();
-    const shown = lessons.filter(lesson => [lesson.title, ...lesson.concepts.map(c => c[1]), ...lesson.steps.map(s => s[0])]
-      .some(text => text.toLowerCase().includes(search)));
-    elements["topic-list"].innerHTML = shown.map(lesson =>
-      `<a class="topic-link" href="#review-${lesson.id}" ${current === lesson ? 'aria-current="page"' : ""}>
-        <span>${scrub(lesson.title)}</span>${completed.has(lesson.id) ? '<span aria-label="reviewed">' + icon("check") + "</span>" : ""}
-      </a>`).join("") || '<p class="empty">No matching lesson. Try a skill like factoring.</p>';
+    const shown = lessons.flatMap(lesson => {
+      if (!search || lesson.title.toLowerCase().includes(search)) {
+        return [`<a class="topic-link" href="#review-${lesson.id}" ${current === lesson ? 'aria-current="page"' : ""}>
+          <span>${scrub(lesson.title)}</span>${completed.has(lesson.id) ? '<span aria-label="reviewed">' + icon("check") + "</span>" : ""}
+        </a>`];
+      }
+      const candidates = [...chapterChoices(lesson), ...lesson.steps.map(([title], step) => [title, step])];
+      const matches = new Map();
+      for (const [title, step] of candidates) {
+        if (title.toLowerCase().includes(search) && !matches.has(step)) matches.set(step, title);
+      }
+      return [...matches].map(([step, title]) =>
+        `<a class="topic-link" href="${chapterHref(lesson, step)}"><span>${scrub(title)}<small class="topic-parent">${scrub(lesson.title)}</small></span></a>`);
+    });
+    elements["topic-list"].innerHTML = shown.join("") || '<p class="empty">No matching lesson. Try a skill like factoring.</p>';
     elements["progress-summary"].innerHTML = `<div class="progress-track" aria-hidden="true"><span style="width:${100 * completed.size / lessons.length}%"></span></div>
       <span>${completed.size} of ${lessons.length} lessons reviewed</span>`;
   }
@@ -49,9 +87,12 @@ window.conceptReview = (() => {
     return Math.floor(seconds/60) + ":" + String(Math.floor(seconds%60)).padStart(2, "0");
   }
 
-  function render(requested) {
+  function render(requested, requestedStep) {
     current = lessons.find(item => item.id === requested) || current;
     const lesson = current;
+    const specificStep = requested === lesson.id && Number.isInteger(requestedStep) && !!lesson.steps[requestedStep];
+    if (specificStep) positions[lesson.id] = requestedStep;
+    const choicesForLesson = chapterChoices(lesson);
     const recording = window.reviewRecordings[lesson.id];
     const chapters = recording.chapters;
     const next = lessons[lessons.indexOf(lesson) + 1];
@@ -66,10 +107,10 @@ window.conceptReview = (() => {
       </header>
       <p class="concept-intro">${scrub(lesson.intro)}</p>
       <div class="concept-tools">
-        <h2 id="concept-choices-title">${lesson.concepts.length > 1 ? "Jump to a concept" : "Concept in this lesson"}</h2>
+        <h2 id="concept-choices-title">${choicesForLesson.length > 1 ? "Jump to a concept" : "Concept in this lesson"}</h2>
         <button type="button" data-review-videos>${icon("play")} Videos to watch</button>
         <div class="concept-choices" role="group" aria-labelledby="concept-choices-title">
-          ${lesson.concepts.map(([, title, step]) => `<button type="button" data-review-concept="${step}">${scrub(title)}</button>`).join("")}
+          ${choicesForLesson.map(([title, step]) => `<button type="button" data-review-concept="${step}">${scrub(title)}</button>`).join("")}
         </div>
       </div>
       <section class="whiteboard-lesson concept-theater" aria-labelledby="review-title">
@@ -138,10 +179,11 @@ window.conceptReview = (() => {
     window.whiteboardVideo.mount(null, {chapters, startChapter: positions[lesson.id], onChapter(index) {
       if (elements.lesson.querySelector("video") !== video || positions[lesson.id] === index) return;
       positions[lesson.id] = index;
+      if (specificStep) history.replaceState(history.state, "", chapterHref(lesson, index));
       markConcept(index);
       save();
     }});
   }
 
-  return {navigation, render};
+  return {navigation, render, skillLink};
 })();

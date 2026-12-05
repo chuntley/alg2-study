@@ -75,6 +75,7 @@
     title: "Polynomial zeros",
     intro: "At a zero the output is zero. Write one equation for each factor and keep its exponent beside the zero it gives you.",
     concepts: [[24, "Read zeros, multiplicities and graph behavior", 0], [25, "Build and expand a polynomial from its zeros", 2]],
+    relatedConcepts: [["Solve a polynomial by factoring", 4]],
     questions: [64, 65, 62],
     references: [
       ["lesson-5.4", 1, "Crossing, bouncing and fractional zeros, #2"],

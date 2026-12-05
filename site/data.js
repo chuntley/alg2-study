@@ -53,12 +53,12 @@ window.studyData = {
         "P04"
       ],
       "explanations": [
-        "Questions 1–3 use perfect square, cube or fourth-power factors. Split an exponent into a multiple of the index and a remainder. With even roots, keep the principal root nonnegative and honor the original real domain. For example, √(x²) = |x| unless the context guarantees x ≥ 0. For a quotient, account for the denominator before canceling.",
+        "Questions 1–3 use perfect square, cube or fourth-power factors. Split an exponent into a multiple of the root index and a remainder. For an even root, require a nonnegative radicand, and require a positive radicand if the root is in a denominator. Keep the principal root nonnegative. In particular, √(x²) = |x|. For multiplication and division, combine matching root indices on the original domain.",
         "Questions 4–5 require simplifying to like radicals before combining, or distributing before simplifying. Questions 6–8 use a matching radical for a single-term denominator and a conjugate for a two-term denominator. A conjugate works because the middle terms cancel."
       ],
       "videos": [
         {
-          "cue": "For #1, start at 0:41. Watch how 18 of the 19 factors of x make a perfect square. Follow the single x left inside, then try the same split with 25 factors on your page.",
+          "cue": "For #1, start at 0:41. Watch how 18 of the 19 factors of x make a perfect square. Follow the single x left inside, then identify the largest even part of the exponent in your problem.",
           "links": [
             {
               "name": "Mathispower4u · Simplifying radicals with large exponents",
@@ -76,7 +76,7 @@ window.studyData = {
           ]
         },
         {
-          "cue": "The first two fourth roots already match. Watch the instructor subtract their coefficients, then simplify the remaining radicals.",
+          "cue": "For #4, watch how the instructor subtracts the coefficients of two matching fourth roots. Then simplify your square roots and see which terms are alike.",
           "links": [
             {
               "name": "Khan Academy · Simplifying radical expressions by subtraction",
@@ -113,47 +113,92 @@ window.studyData = {
         {
           "id": 9,
           "text": "Write 150^(1/2) in radical form and simplify.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Write ",
+            "150^(1/2)",
+            " in radical form and simplify."
+          ]
         },
         {
           "id": 10,
           "text": "Write (−32)^(1/3) in radical form and simplify.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Write ",
+            "(−32)^(1/3)",
+            " in radical form and simplify."
+          ]
         },
         {
           "id": 11,
           "text": "Write x^(11/4)y^(5/4) in radical form and simplify.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Write ",
+            "x^(11/4)y^(5/4)",
+            " in radical form and simplify."
+          ]
         },
         {
           "id": 12,
           "text": "Write ∛64 in exponential form.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Write ",
+            "∛64",
+            " in exponential form."
+          ]
         },
         {
           "id": 13,
           "text": "Write √((xy)⁵) in exponential form.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Write ",
+            "√((xy)⁵)",
+            " in exponential form."
+          ]
         },
         {
           "id": 14,
           "text": "Write ⁴√(10r⁷s¹²) in exponential form.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Write ",
+            "⁴√(10r⁷s¹²)",
+            " in exponential form."
+          ]
         },
         {
           "id": 15,
           "text": "Simplify n^(7/2) · n in simplest radical form.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Simplify ",
+            "n^(7/2) · n",
+            " in simplest radical form."
+          ]
         },
         {
           "id": 16,
           "text": "Simplify k^(15/4)/k^(1/2) in simplest radical form.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Simplify ",
+            "k^(15/4)/k^(1/2)",
+            " in simplest radical form."
+          ]
         },
         {
           "id": 17,
           "text": "Simplify (8^(4/3))^(−1/2) in simplest radical form.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Simplify ",
+            "(8^(4/3))^(−1/2)",
+            " in simplest radical form."
+          ]
         }
       ],
       "practice": [
@@ -162,7 +207,7 @@ window.studyData = {
         "P07"
       ],
       "explanations": [
-        "Questions 9–14 switch between radical and exponential notation. The denominator of the exponent is the root index and the numerator is the power. An odd index permits a negative radicand in the reals. Questions 15–17 use same-base exponent rules. Add for multiplication, subtract for division, and multiply for a power raised to a power. A negative exponent means take the reciprocal."
+        "Questions 9–14 switch between radical and exponential notation. The denominator of the exponent is the root index and the numerator is the power. Keep parentheses around a whole product if the radical bar covered it. For a real root, an odd index permits a negative input, while an even index requires a nonnegative input. Questions 15–17 use same-base exponent rules. Add for multiplication, subtract for division, and multiply for a power raised to a power. A negative exponent means take the reciprocal and requires a nonzero base."
       ],
       "videos": [
         {
@@ -208,7 +253,7 @@ window.studyData = {
         },
         {
           "id": 21,
-          "text": "(i³√5)² · 2i",
+          "text": "(i³ · √5)² · 2i",
           "directions": "Simplify the expression. Give complex results in standard form."
         },
         {
@@ -249,7 +294,7 @@ window.studyData = {
         "P11"
       ],
       "explanations": [
-        "Questions 18–21 use √(−a) = i√a for positive a and group pairs of i factors into i² = −1. Two pairs give i⁴ = 1, explaining the four-power cycle i, −1, −i, 1. Convert negative radicands before multiplying. Questions 22–24 use distribution and separate real and imaginary parts. For a squared binomial include the middle term. Questions 25–27 require a real denominator and the form a + bi."
+        "Questions 18–21 use √(−a) = i√a for positive a and group pairs of i factors into i² = −1. Two pairs give i⁴ = 1, explaining the four-power cycle i, −1, −i, 1. Convert each negative square root before multiplying. Questions 22–24 use distribution and separate real and imaginary parts. For a squared binomial, multiply both copies and include the middle products. Questions 25–27 require a real denominator and the form a + bi."
       ],
       "videos": [
         {
@@ -294,62 +339,124 @@ window.studyData = {
         {
           "id": 28,
           "text": "List every number set that contains (√64)/5 after simplifying.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "List every number set that contains ",
+            "(√64)/5",
+            " after simplifying."
+          ]
         },
         {
           "id": 29,
           "text": "Simplify and list every number set that contains √(−36).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Simplify and list every number set that contains ",
+            "√(−36)",
+            "."
+          ]
         },
         {
           "id": 30,
           "text": "Simplify and list every number set that contains √3 − √3.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Simplify and list every number set that contains ",
+            "√3 − √3",
+            "."
+          ]
         },
         {
           "id": 31,
           "text": "Simplify and list every number set that contains |1 − 4²|.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Simplify and list every number set that contains ",
+            "|1 − 4²|",
+            "."
+          ]
         },
         {
           "id": 32,
           "text": "List every number set that contains 2 + 5i.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "List every number set that contains ",
+            "2 + 5i",
+            "."
+          ]
         },
         {
           "id": 33,
           "text": "List every number set that contains √15.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "List every number set that contains ",
+            "√15",
+            "."
+          ]
         },
         {
           "id": 34,
           "text": "Simplify and list every number set that contains −√(45/5).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Simplify and list every number set that contains ",
+            "−√(45/5)",
+            "."
+          ]
         },
         {
           "id": 35,
           "text": "Simplify and list every number set that contains −8i · 5i.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Simplify and list every number set that contains ",
+            "−8i · 5i",
+            "."
+          ]
         },
         {
           "id": 36,
           "text": "Name the property in √5(8 − √3) = 8√5 − √3 · √5.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Name the property in ",
+            "√5(8 − √3) = 8√5 − √3 · √5",
+            "."
+          ]
         },
         {
           "id": 37,
           "text": "Name the property in 2m³ + (−2m³) = 0.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Name the property in ",
+            "2m³ + (−2m³) = 0",
+            "."
+          ]
         },
         {
           "id": 38,
           "text": "Name the property in −9 · (2 + 3i) = (2 + 3i) · (−9).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Name the property in ",
+            "−9 · (2 + 3i) = (2 + 3i) · (−9)",
+            "."
+          ]
         },
         {
           "id": 39,
           "text": "Name the property in (x/5)(5/x) = 1, with x ≠ 0 so the fractions are defined.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Name the property in ",
+            "(x/5)(5/x) = 1",
+            ", with ",
+            "x ≠ 0",
+            " so the fractions are defined."
+          ]
         }
       ],
       "practice": [
@@ -440,19 +547,33 @@ window.studyData = {
         "P18"
       ],
       "explanations": [
-        "Questions 40–44 use a greatest common factor first, then difference of squares, cubes, or a perfect-square trinomial. Questions 45–47 use substitution for quadratic form, the ac method for a nonmonic trinomial, or grouping with a matching binomial. Check the resulting factors again for a difference of squares or another pattern."
+        "Questions 40–44 check for a greatest common factor first, then use the difference of squares, a cube pattern, or a perfect-square trinomial. Questions 45–47 use substitution for quadratic form, the ac method for a nonmonic trinomial, or grouping with a matching binomial. After substituting back in #45, keep factoring over the integers until every remaining factor is irreducible over the integers."
       ],
       "videos": [
         {
-          "cue": "For #40–44, review the difference of squares and sum of cubes. Watch how the square or cube roots become the terms in the factors.",
+          "cue": "For #40, identify the two squares after removing the common factor.",
           "links": [
             {
-              "name": "difference of squares",
+              "name": "Khan Academy · Difference of squares",
               "url": "https://www.khanacademy.org/math/engageny-alg2/alg2-1/alg2-1b-factorization/v/factoring-difference-of-squares"
-            },
+            }
+          ]
+        },
+        {
+          "cue": "For #41 and #43, see where the cube bases go and which middle term gets a minus sign.",
+          "links": [
             {
-              "name": "sum of cubes",
+              "name": "Khan Academy · Sum of cubes",
               "url": "https://www.youtube.com/watch?v=Touv2APcBRw"
+            }
+          ]
+        },
+        {
+          "cue": "For #44, watch how the first and last terms are squares and how the middle term confirms the repeated factor.",
+          "links": [
+            {
+              "name": "Khan Academy · Factoring perfect squares",
+              "url": "https://www.khanacademy.org/math/get-ready-for-algebra-ii/x6e4201668896ef07%3Aget-ready-for-polynomial-operations-and-complex-numbers/x6e4201668896ef07%3Afactoring-quadratics-with-perfect-squares/v/factoring-perfect-square-trinomials"
             }
           ]
         },
@@ -497,7 +618,7 @@ window.studyData = {
         "P20"
       ],
       "explanations": [
-        "Question 48 models long division. Align by degree, multiply by the whole divisor, subtract the whole product, and bring down the next term. Question 49 models synthetic division. Use c from the divisor x − c and write a zero for the missing cubic coefficient. You can use either method. Rebuild as dividend = divisor × quotient + remainder."
+        "Question 48 models long division. Align by degree, multiply by the whole divisor, subtract the whole product, and bring down the next term. Question 49 models synthetic division. Use the number that makes the divisor zero and write a zero for the missing cubic coefficient. You can use either method. Rebuild as dividend = divisor × quotient + remainder."
       ],
       "videos": [
         {
@@ -538,22 +659,42 @@ window.studyData = {
         {
           "id": 50,
           "text": "Solve and check |4m + 5| = 9.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Solve and check ",
+            "|4m + 5| = 9",
+            "."
+          ]
         },
         {
           "id": 51,
           "text": "Solve and check −5|7 − x| + 6 = −14.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Solve and check ",
+            "−5|7 − x| + 6 = −14",
+            "."
+          ]
         },
         {
           "id": 52,
           "text": "Solve |x − 2| ≤ 3, graph on a number line, and write interval notation.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Solve ",
+            "|x − 2| ≤ 3",
+            ", graph on a number line, and write interval notation."
+          ]
         },
         {
           "id": 53,
           "text": "Solve −2|2x − 1| < −14, graph on a number line, and write interval notation.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Solve ",
+            "−2|2x − 1| < −14",
+            ", graph on a number line, and write interval notation."
+          ]
         }
       ],
       "practice": [
@@ -566,7 +707,7 @@ window.studyData = {
       ],
       "videos": [
         {
-          "cue": "For #50, pause when the instructor solves |x − 5| = 10. Find the two cases where the inside equals 10 or −10. On your paper, write the two possible values of 4m + 5 in the same way.",
+          "cue": "For #50–51, pause when the instructor solves |x − 5| = 10. The inside equals either 10 or −10. Apply the same idea after the bars are alone in your equation.",
           "links": [
             {
               "name": "Khan Academy · Intro to absolute value equations and graphs",
@@ -594,42 +735,84 @@ window.studyData = {
         {
           "id": 54,
           "text": "Give the discriminant and the number and type of roots of x² − 7x + 15 = 0.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Give the discriminant and the number and type of roots of ",
+            "x² − 7x + 15 = 0",
+            "."
+          ]
         },
         {
           "id": 55,
           "text": "Give the discriminant and the number and type of roots of 2x² − 72 = 0.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Give the discriminant and the number and type of roots of ",
+            "2x² − 72 = 0",
+            "."
+          ]
         },
         {
           "id": 56,
           "text": "Give the discriminant and the number and type of roots of −x² + 9x + 23 = 0.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Give the discriminant and the number and type of roots of ",
+            "−x² + 9x + 23 = 0",
+            "."
+          ]
         },
         {
           "id": 57,
           "text": "Solve 2x² − 18 = 78.",
-          "directions": "Choose an appropriate method. Simplify all irrational and complex solutions."
+          "directions": "Choose an appropriate method. Simplify all irrational and complex solutions.",
+          "spans": [
+            "Solve ",
+            "2x² − 18 = 78",
+            "."
+          ]
         },
         {
           "id": 58,
           "text": "Solve x² − 16x + 73 = 0.",
-          "directions": "Choose an appropriate method. Simplify all irrational and complex solutions."
+          "directions": "Choose an appropriate method. Simplify all irrational and complex solutions.",
+          "spans": [
+            "Solve ",
+            "x² − 16x + 73 = 0",
+            "."
+          ]
         },
         {
           "id": 59,
           "text": "Solve 9x² − 18x = 11.",
-          "directions": "Choose an appropriate method. Simplify all irrational and complex solutions."
+          "directions": "Choose an appropriate method. Simplify all irrational and complex solutions.",
+          "spans": [
+            "Solve ",
+            "9x² − 18x = 11",
+            "."
+          ]
         },
         {
           "id": 60,
           "text": "Solve 2x² − 10x − 26 = x − 5.",
-          "directions": "Choose an appropriate method. Simplify all irrational and complex solutions."
+          "directions": "Choose an appropriate method. Simplify all irrational and complex solutions.",
+          "spans": [
+            "Solve ",
+            "2x² − 10x − 26 = x − 5",
+            "."
+          ]
         },
         {
           "id": 61,
           "text": "Write a quadratic with roots −7 and 1 in standard and factored forms.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Write a quadratic with roots ",
+            "−7",
+            " and ",
+            "1",
+            " in standard and factored forms."
+          ]
         }
       ],
       "practice": [
@@ -644,11 +827,20 @@ window.studyData = {
       ],
       "videos": [
         {
-          "cue": "Watch for how the discriminant predicts the root type before solving.",
+          "cue": "For #54–56, watch how the discriminant predicts the root type before solving.",
           "links": [
             {
               "name": "Khan Academy · Discriminant for types of solutions",
               "url": "https://www.khanacademy.org/v/discriminant-for-types-of-solutions-for-a-quadratic?topic=quadtratics"
+            }
+          ]
+        },
+        {
+          "cue": "For #57, notice how isolating x² reveals two possible inputs. Write both signs when you take the square root.",
+          "links": [
+            {
+              "name": "Khan Academy · Solving quadratics by taking square roots",
+              "url": "https://www.khanacademy.org/math/math2/math2-quadratics/v/simple-quadratic-equation"
             }
           ]
         },
@@ -658,6 +850,24 @@ window.studyData = {
             {
               "name": "Khan Academy · Completing the square",
               "url": "https://www.khanacademy.org/v/solving-quadratic-equations-by-completing-the-square"
+            }
+          ]
+        },
+        {
+          "cue": "For #60, use the zero-product rule after moving the terms and factoring. Watch how each factor gives its own equation.",
+          "links": [
+            {
+              "name": "Khan Academy · The zero-product property",
+              "url": "https://www.khanacademy.org/math/math2/math2-quadratics/math2-factored-form/v/zero-product-property"
+            }
+          ]
+        },
+        {
+          "cue": "For #61, watch each zero become a factor in the cubic example. Build your quadratic with two linear factors and choose a leading coefficient of 1, then multiply to get standard form.",
+          "links": [
+            {
+              "name": "Mathispower4u · Building a polynomial from its zeros",
+              "url": "https://www.youtube.com/watch?v=zqx8oAZVP5I"
             }
           ]
         }
@@ -672,22 +882,44 @@ window.studyData = {
         {
           "id": 62,
           "text": "Solve x³ − 27 = 0. Simplify every irrational or complex solution.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Solve ",
+            "x³ − 27 = 0",
+            ". Simplify every irrational or complex solution."
+          ]
         },
         {
           "id": 63,
           "text": "Solve 2x³ − 5x² + 18x − 45 = 0. Simplify every irrational or complex solution.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Solve ",
+            "2x³ − 5x² + 18x − 45 = 0",
+            ". Simplify every irrational or complex solution."
+          ]
         },
         {
           "id": 64,
           "text": "For f(x) = −2x(3x + 2)⁷(x − 1)², give each zero, its multiplicity, and how the graph behaves there.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "For ",
+            "f(x) = −2x(3x + 2)⁷(x − 1)²",
+            ", give each zero, its multiplicity, and how the graph behaves there."
+          ]
         },
         {
           "id": 65,
           "text": "Write a polynomial in standard form with zero −4 of multiplicity 2 and zero 3 of multiplicity 1.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Write a polynomial in standard form with zero ",
+            "−4",
+            " of multiplicity 2 and zero ",
+            "3",
+            " of multiplicity 1."
+          ]
         }
       ],
       "practice": [
@@ -696,11 +928,11 @@ window.studyData = {
         "P30"
       ],
       "explanations": [
-        "Questions 62–63 factor a cubic, set each factor equal to zero, then solve the leftover quadratic even if its roots are complex. In #62 use the difference of cubes to find all three roots. In #63 group the four terms to find a common binomial. Question 64 connects exponent parity to crossing (odd) or touching and turning (even). Question 65 reverses the process. A zero r of multiplicity m gives a factor (x − r)^m. Expand for standard form."
+        "Questions 62–63 factor a cubic, set each factor equal to zero, then solve the leftover quadratic even if its roots are complex. Identify both cube bases in #62 and find a common binomial by grouping in #63. Question 64 connects multiplicity to behavior at a zero. Odd multiplicity crosses, with a flatter crossing when the exponent exceeds one. Even multiplicity touches and turns. Question 65 reverses the process. A zero r of multiplicity m gives a factor (x − r)^m. Expand for standard form."
       ],
       "videos": [
         {
-          "cue": "For #62, watch how the two cube bases go into the short factor and the three terms of the longer factor. Then use x and 3 as your bases.",
+          "cue": "For #62, watch how the two cube bases go into the short factor and the three terms of the longer factor. Identify the two bases in your problem before using the pattern.",
           "links": [
             {
               "name": "Khan Academy · Factoring difference of cubes",
@@ -709,7 +941,7 @@ window.studyData = {
           ]
         },
         {
-          "cue": "For a grouping setup, watch the example beginning at 26:47. Then turn each factor into an equation.",
+          "cue": "For #63, watch the grouping example beginning at 26:47. Then turn each factor into an equation.",
           "links": [
             {
               "name": "The Organic Chemistry Tutor · Factoring by grouping",
@@ -798,37 +1030,72 @@ window.studyData = {
         {
           "id": 70,
           "text": "Identify the family and transformations of f(x) = −2√(x − 9).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Identify the family and transformations of ",
+            "f(x) = −2√(x − 9)",
+            "."
+          ]
         },
         {
           "id": 71,
           "text": "Identify the family and transformations of f(x) = (1/3)(x + 7)² − 2.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Identify the family and transformations of ",
+            "f(x) = (1/3)(x + 7)² − 2",
+            "."
+          ]
         },
         {
           "id": 72,
           "text": "Graph f(x) = (x − 5)² − 3 and give its domain, range, vertex, end behavior in both directions, and increasing and decreasing intervals.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Graph ",
+            "f(x) = (x − 5)² − 3",
+            " and give its domain, range, vertex, end behavior in both directions, and increasing and decreasing intervals."
+          ]
         },
         {
           "id": 73,
           "text": "Graph f(x) = −2|x + 3| − 1 and give its domain, range, vertex, end behavior in both directions, and increasing and decreasing intervals.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Graph ",
+            "f(x) = −2|x + 3| − 1",
+            " and give its domain, range, vertex, end behavior in both directions, and increasing and decreasing intervals."
+          ]
         },
         {
           "id": 74,
           "text": "Graph f(x) = x³ − 9x² + 24x − 16 and give its domain, range, relative maximum and minimum, end behavior in both directions, and increasing and decreasing intervals.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Graph ",
+            "f(x) = x³ − 9x² + 24x − 16",
+            " and give its domain, range, relative maximum and minimum, end behavior in both directions, and increasing and decreasing intervals."
+          ]
         },
         {
           "id": 75,
           "text": "Graph f(x) = (1/2)√x + 4 and give its domain, range, endpoint, end behavior, and increasing and decreasing intervals.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Graph ",
+            "f(x) = (1/2)√x + 4",
+            " and give its domain, range, endpoint, end behavior, and increasing and decreasing intervals."
+          ]
         },
         {
           "id": 76,
           "text": "Graph f(x) = −∛(x + 3) − 6 and give its domain, range, end behavior, and increasing and decreasing intervals. Does it have an endpoint or turning point? Locate its center.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Graph ",
+            "f(x) = −∛(x + 3) − 6",
+            " and give its domain, range, end behavior, and increasing and decreasing intervals. Does it have an endpoint or turning point? Locate its center."
+          ]
         }
       ],
       "practice": [
@@ -841,7 +1108,7 @@ window.studyData = {
       ],
       "explanations": [
         "Warmup and questions 70–71 identify the parent function, then describe left/right and up/down shifts, vertical scale and reflection. For a·f(x − h) + k, scale the parent’s outputs by |a|, reflect across the x-axis if a < 0, then shift by (h,k).",
-        "Questions 72–76 mark a vertex, endpoint, center, or relative extrema. Read domain across the x-axis, range across the y-axis, and increasing/decreasing as x moves left to right. For the cubic in #74, use Desmos to locate both turns, then label the intervals by their x-values. For the square root in #75, graph only inputs allowed by the radicand."
+        "Questions 72–76 mark a vertex, endpoint, center, or relative extrema. Read domain across the x-axis, range across the y-axis, and increasing and decreasing intervals as x moves left to right. For the cubic in #74, use Desmos to locate both turns and label the intervals by their x-values. For the square root in #75, graph only inputs allowed by the radicand. The cube root in #76 continues on both sides of its center and has no endpoint or turning point."
       ],
       "videos": [
         {
@@ -921,42 +1188,84 @@ window.studyData = {
         {
           "id": 83,
           "text": "Evaluate f(7) − 2.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Evaluate ",
+            "f(7) − 2",
+            "."
+          ]
         },
         {
           "id": 84,
           "text": "Find x if g(x) = −23.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Find ",
+            "x",
+            " if ",
+            "g(x) = −23",
+            "."
+          ]
         },
         {
           "id": 85,
           "text": "Find (f − g)(x).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Find ",
+            "(f − g)(x)",
+            "."
+          ]
         },
         {
           "id": 86,
           "text": "Find (f · h)(x).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Find ",
+            "(f · h)(x)",
+            "."
+          ]
         },
         {
           "id": 87,
           "text": "Find (g/f)(x) and track values excluded by the denominator.",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Find ",
+            "(g/f)(x)",
+            " and track values excluded by the denominator."
+          ]
         },
         {
           "id": 88,
           "text": "Find (h ∘ g)(x).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Find ",
+            "(h ∘ g)(x)",
+            "."
+          ]
         },
         {
           "id": 89,
           "text": "Evaluate (f + h)(−2).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Evaluate ",
+            "(f + h)(−2)",
+            "."
+          ]
         },
         {
           "id": 90,
           "text": "Evaluate g(f(8)).",
-          "directions": ""
+          "directions": "",
+          "spans": [
+            "Evaluate ",
+            "g(f(8))",
+            "."
+          ]
         }
       ],
       "practice": [
@@ -970,7 +1279,7 @@ window.studyData = {
       ],
       "videos": [
         {
-          "cue": "For #83, start at 0:14. Watch the instructor put the same input, 2, into both places where x occurs in a quadratic. Try that with 7 before subtracting 2 on your page.",
+          "cue": "For #83, start at 0:14. Watch the instructor put the same input, 2, into both places where x occurs. Evaluate your given input first, then apply the subtraction outside the function.",
           "links": [
             {
               "name": "Mathispower4u · Evaluating a quadratic function",
@@ -988,10 +1297,19 @@ window.studyData = {
           ]
         },
         {
-          "cue": "For #86–87, read the product and quotient examples. Watch which rule goes in the numerator. On your guide, also exclude every input that makes the denominator zero.",
+          "cue": "For #86, read the product example. Multiply the whole rules at the same input and distribute each term across the other polynomial.",
           "links": [
             {
               "name": "Khan Academy · Multiplying and dividing functions",
+              "url": "https://www.khanacademy.org/math/math-1-2-3/math3/math3-manipulating-func/a/multiplying-and-dividing-functions"
+            }
+          ]
+        },
+        {
+          "cue": "For #87, read the quotient example. Put the functions in the stated order, and exclude every zero of the original denominator before simplifying.",
+          "links": [
+            {
+              "name": "Khan Academy · Domain of a quotient of functions",
               "url": "https://www.khanacademy.org/math/math-1-2-3/math3/math3-manipulating-func/a/multiplying-and-dividing-functions"
             }
           ]
@@ -1017,7 +1335,7 @@ window.studyData = {
         1
       ],
       "prompt": "Simplify √(432x⁹), assuming x ≥ 0.",
-      "answer": "Split off 144x⁸. The result is 12x⁴√(3x)."
+      "answer": "Split off 144x⁸. The result is 12x⁴ · √(3x)."
     },
     {
       "id": "P02",
@@ -1025,8 +1343,8 @@ window.studyData = {
         2,
         3
       ],
-      "prompt": "Simplify both ∛(−12p⁴) · ∛(6p³) and ⁴√(48a¹¹b⁵)/⁴√(3a²b), assuming a,b > 0 for the quotient.",
-      "answer": "The cube-root product has radicand −72p⁷ = (−2p²)³ · 9p, giving −2p²∛(9p). For the quotient, divide the radicands to get 16a⁹b⁴ = (2a²b)⁴ · a. The positive variables give 2a²b·⁴√a."
+      "prompt": "Simplify both ∛(−12p⁴) · ∛(6p³) and ⁴√(48a¹¹b⁵)/⁴√(3a²b). State where the original quotient is defined over the reals.",
+      "answer": "The cube-root product has radicand −72p⁷ = (−2p²)³ · 9p, giving −2p² · ∛(9p). The quotient needs 3a²b > 0, so a ≠ 0 and b > 0. Its numerator then requires a > 0. Divide the radicands to get 16a⁹b⁴ = (2a²b)⁴ · a, giving 2a²b · ⁴√a on that domain."
     },
     {
       "id": "P03",
@@ -1034,8 +1352,8 @@ window.studyData = {
         4,
         5
       ],
-      "prompt": "Simplify 2√50 − √8 + 3√18 and √3(√3 − 2√6).",
-      "answer": "The terms become 10√2 − 2√2 + 9√2 = 17√2. In the product, distribute first to get 3 − 2√18 = 3 − 6√2."
+      "prompt": "Simplify 2√50 − √8 + 3√27 and √3(√3 − 2√6).",
+      "answer": "The terms become 10√2 − 2√2 + 9√3 = 8√2 + 9√3. In the product, distribute first to get 3 − 2√18 = 3 − 6√2."
     },
     {
       "id": "P04",
@@ -1044,8 +1362,8 @@ window.studyData = {
         7,
         8
       ],
-      "prompt": "Rationalize both 10/√20 and (1 + √2)/(3 − √2).",
-      "answer": "The first becomes 10/(2√5) = √5. Use the conjugate 3 + √2 for the second. The denominator becomes 7, so the second result is (5 + 4√2)/7."
+      "prompt": "Rationalize 10/√20, (√3 − 6√5)/√12, and (1 + √2)/(3 − √2).",
+      "answer": "The first becomes 5/√5 = √5. For the second, simplify √12 to 2√3, then multiply both numerator terms by √3 to get (3 − 6√15)/6 = (1 − 2√15)/2. In the third, multiply by the conjugate over itself. The result is (5 + 4√2)/7."
     },
     {
       "id": "P05",
@@ -1055,7 +1373,7 @@ window.studyData = {
         11
       ],
       "prompt": "Write 96^(1/2), (−54)^(1/3), and x^(7/4)y^(5/4) in simplest radical form. Assume x,y ≥ 0.",
-      "answer": "Look for factors 16 and 27, then separate whole multiples of 4 from the variable exponents. Checks are 4√6, −3∛2, and xy·⁴√(x³y)."
+      "answer": "Look for factors 16 and 27, then separate whole multiples of 4 from the variable exponents. Checks are 4√6, −3∛2, and xy · ⁴√(x³y)."
     },
     {
       "id": "P06",
@@ -1075,7 +1393,7 @@ window.studyData = {
         17
       ],
       "prompt": "Simplify n^(5/2) · n², k^(13/4)/k^(1/2), and (27^(2/3))^(−1/2). Assume n ≥ 0 and k > 0.",
-      "answer": "Add, subtract, and multiply exponents respectively. Checks are n⁴√n, k²·⁴√(k³), and 1/3."
+      "answer": "Add, subtract, and multiply exponents respectively. Checks are n⁴ · √n, k² · ⁴√(k³), and 1/3."
     },
     {
       "id": "P08",
@@ -1085,8 +1403,8 @@ window.studyData = {
         20,
         21
       ],
-      "prompt": "Simplify √(−48) · √3 and 7i⁶³.",
-      "answer": "Take i outside the negative radical first. i√144 = 12i. The remainder of 63 divided by 4 is 3, so 7i⁶³ = −7i."
+      "prompt": "Simplify √(−121), √(−48) · √3, 7i⁶³, and (i³ · √3)² · 2i.",
+      "answer": "Pull out i to get 11i in the first and i√144 = 12i in the second. Since 63 = 4·15 + 3, 7i⁶³ = −7i. In the last expression, (i³)² = i⁶ = −1 and (√3)² = 3, so the result is −6i."
     },
     {
       "id": "P09",
@@ -1095,8 +1413,8 @@ window.studyData = {
         23,
         24
       ],
-      "prompt": "Simplify (2 − 5i) − (4 + 3i) and (3 − 4i)².",
-      "answer": "Distribute the minus to both terms for −2 − 8i. In the square, the two middle products sum to −24i, giving −7 − 24i."
+      "prompt": "Simplify (2 − 5i) − (4 + 3i), (3 + 4i)(2 − i), and (3 − 4i)².",
+      "answer": "Distribute the minus to both terms for −2 − 8i. Multiply the two different binomials to get 6 − 3i + 8i − 4i² = 10 + 5i. In the square, the two middle products sum to −24i, giving −7 − 24i."
     },
     {
       "id": "P10",
@@ -1104,8 +1422,8 @@ window.studyData = {
         25,
         26
       ],
-      "prompt": "Write (4 − 6i)/(2i) as a + bi.",
-      "answer": "Multiply by i/i, giving denominator −2 and numerator 6 + 4i. The result is −3 − 2i."
+      "prompt": "Write 9/(4i) and (4 − 6i)/(2i) as a + bi.",
+      "answer": "Multiply both fractions by i/i. The first becomes 9i/(−4) = −(9/4)i. The second becomes (6 + 4i)/(−2) = −3 − 2i."
     },
     {
       "id": "P11",
@@ -1127,8 +1445,8 @@ window.studyData = {
         34,
         35
       ],
-      "prompt": "Simplify and name all applicable sets for (√36)/4, √7 − √7, √11, √(−25), −√(32/8), and −2i · 3i.",
-      "answer": "3/2 is rational, real and complex. 0 is whole, integer, rational, real and complex. √11 is irrational, real and complex. 5i is pure imaginary and complex. Its real part is zero. −2 is integer, rational, real and complex. 6 is natural, whole, integer, rational, real and complex."
+      "prompt": "Simplify and name all applicable sets for (√36)/4, √(−25), √7 − √7, |2 − 5²|, 3 + 2i, √11, −√(32/8), and −2i · 3i.",
+      "answer": "3/2 is rational, real and complex. 5i is pure imaginary and nonreal complex. 0 is whole, integer, rational, real and complex. 23 and 6 are natural, whole, integer, rational, real and complex. 3 + 2i is nonreal complex. √11 is irrational, real and complex. −2 is integer, rational, real and complex."
     },
     {
       "id": "P13",
@@ -1149,8 +1467,8 @@ window.studyData = {
         42,
         43
       ],
-      "prompt": "Factor completely 18x² − 50y², z³ − 125, and 2a⁴ + 54a.",
-      "answer": "Pull out 2 in the first and 2a in the third. Checks are 2(3x − 5y)(3x + 5y), (z − 5)(z² + 5z + 25), and 2a(a + 3)(a² − 3a + 9)."
+      "prompt": "Factor completely 18x² − 50y², z³ + 125, 40t⁴ − 5t, and 3ab⁵ + 81ab².",
+      "answer": "Pull out 2, 5t, and 3ab² where shared. The checks in order are 2(3x − 5y)(3x + 5y), (z + 5)(z² − 5z + 25), 5t(2t − 1)(4t² + 2t + 1), and 3ab²(b + 3)(b² − 3b + 9)."
     },
     {
       "id": "P15",
@@ -1165,16 +1483,16 @@ window.studyData = {
       "questions": [
         45
       ],
-      "prompt": "Factor completely over the integers x⁴ − 13x² + 36.",
-      "answer": "Treat x² as a single variable, then factor the resulting differences of squares. Check (x − 3)(x + 3)(x − 2)(x + 2)."
+      "prompt": "Factor completely over the integers x⁴ − 10x² + 24.",
+      "answer": "Treat x² as a single variable to get (x² − 4)(x² − 6). Only the first factor splits over the integers. Check (x − 2)(x + 2)(x² − 6)."
     },
     {
       "id": "P17",
       "questions": [
         46
       ],
-      "prompt": "Factor completely 6x³ + 7x² − 3x.",
-      "answer": "After taking out x, split the middle coefficient into 9 and −2. Check x(3x − 1)(2x + 3)."
+      "prompt": "Factor completely 12x³ + 14x² − 6x.",
+      "answer": "After taking out 2x, split the new middle coefficient into 9 and −2. Group to get 2x[3x(2x + 3) − (2x + 3)] = 2x(3x − 1)(2x + 3)."
     },
     {
       "id": "P18",
@@ -1189,8 +1507,8 @@ window.studyData = {
       "questions": [
         48
       ],
-      "prompt": "Use long division to divide x³ + 3x² − x + 2 by x + 3. Give the quotient and remainder.",
-      "answer": "Divide the leading terms to get x². Subtract x²(x + 3) to leave −x + 2. The next quotient term is −1. Subtract −1(x + 3) to get the remainder 5. Check: (x + 3)(x² − 1) + 5 = x³ + 3x² − x + 2."
+      "prompt": "Use long division to divide x³ + 5x² + 2x − 7 by x + 2. Give the quotient and remainder.",
+      "answer": "Subtract x²(x + 2) to leave 3x² + 2x after bringing down. Subtract 3x(x + 2) to leave −4x − 7 after bringing down. Subtract −4(x + 2) to get remainder 1. The quotient is x² + 3x − 4. Check (x + 2)(x² + 3x − 4) + 1 = x³ + 5x² + 2x − 7."
     },
     {
       "id": "P20",
@@ -1206,8 +1524,8 @@ window.studyData = {
         50,
         51
       ],
-      "prompt": "Solve and check −3|2x − 1| + 4 = −11.",
-      "answer": "Isolate the absolute value and solve 2x − 1 = ±5. Both −2 and 3 give −11 in the original."
+      "prompt": "Solve and check |4m + 3| = 5 and −3|2x − 1| + 4 = −11.",
+      "answer": "For the first, solve 4m + 3 = 5 and 4m + 3 = −5. The values 1/2 and −2 give insides 5 and −5. For the second, isolate |2x − 1| = 5. Both −2 and 3 give −3·5 + 4 = −11 in the original."
     },
     {
       "id": "P22",
@@ -1232,8 +1550,8 @@ window.studyData = {
         55,
         56
       ],
-      "prompt": "Find the discriminant and classify the roots of x² + 2x + 5 = 0, 3x² − 12 = 0, and 2x² + x − 4 = 0.",
-      "answer": "The discriminants are −16, 144, 33. These give two nonreal complex, two rational, and two irrational roots respectively."
+      "prompt": "Find the discriminant and classify the roots of x² + 2x + 5 = 0, 3x² − 12 = 0, and −2x² + 3x + 4 = 0.",
+      "answer": "The discriminants are −16, 144, 41. These give two nonreal complex, two rational, and two irrational roots respectively. The last discriminant adds 32 because 4ac = −32."
     },
     {
       "id": "P25",
@@ -1250,8 +1568,8 @@ window.studyData = {
       "questions": [
         60
       ],
-      "prompt": "Solve 2x² − 3x − 10 = x − 4. Start by moving everything to one side.",
-      "answer": "Move all terms to the left and divide by 2 to get x² − 2x − 3 = 0. The factors give −1 and 3."
+      "prompt": "Solve 3x² − 12x − 15 = x − 5. Start by moving everything to one side.",
+      "answer": "Moving the terms gives 3x² − 13x − 10 = 0. The middle-term split uses −15 and 2, whose product is −30 and sum is −13. Group to get (3x + 2)(x − 5) = 0. The roots are −2/3 and 5."
     },
     {
       "id": "P27",
@@ -1283,8 +1601,8 @@ window.studyData = {
         64,
         65
       ],
-      "prompt": "Give the zeros, multiplicities and graph behavior of −x(x − 4)²(x + 1)³. Then write a monic polynomial in standard form with zeros −2 of multiplicity 2 and 5 of multiplicity 1.",
-      "answer": "At 0 the graph crosses (multiplicity 1), at 4 it touches and turns (2), and at −1 it crosses and flattens (3). The second polynomial is (x + 2)²(x − 5) = x³ − x² − 16x − 20."
+      "prompt": "Give the zeros, multiplicities and graph behavior of −x(x − 4)²(2x + 1)³. Then write a monic polynomial in standard form with zeros −2 of multiplicity 2 and 5 of multiplicity 1.",
+      "answer": "Solve 2x + 1 = 0 to find the fractional zero. The graph crosses at 0 (multiplicity 1), touches and turns at 4 (multiplicity 2), and crosses and flattens at −1/2 (multiplicity 3). The second polynomial is (x + 2)²(x − 5) = x³ − x² − 16x − 20."
     },
     {
       "id": "P31",
@@ -1308,7 +1626,7 @@ window.studyData = {
         68
       ],
       "prompt": "Solve and check √(5 − 2m) = √(m + 2).",
-      "answer": "Both radicands must be nonnegative. Equate them and get m = 1. Both sides then equal √3."
+      "answer": "Both radicands must be nonnegative, so −2 ≤ m ≤ 5/2. Equate the radicands and get m = 1. Both original sides then equal √3."
     },
     {
       "id": "P34",
@@ -1325,7 +1643,7 @@ window.studyData = {
         71
       ],
       "prompt": "Sketch the linear, absolute-value, quadratic, cubic, square-root and cube-root parent functions. Describe all transformations of y = −3√(x + 4) + 2 and y = (1/2)(x − 3)² + 1.",
-      "answer": "The parents are x, |x|, x², x³, √x, ∛x. The square root shifts left 4 and up 2, stretches vertically by 3 and reflects across the x-axis before the shifts. The quadratic shifts right 3 and up 1 after a vertical compression by 1/2."
+      "answer": "All six parents pass through (0, 0). For x, |x|, x², x³, also plot (1, 1) and test x = −1. For √x, start at the origin and use (1, 1) and (4, 2). For ∛x, use (−8, −2) and (8, 2). Stretch the square-root parent vertically by 3 and reflect across the x-axis, then shift left 4 and up 2. Compress the quadratic vertically by 1/2, then shift right 3 and up 1."
     },
     {
       "id": "P36",
@@ -1364,8 +1682,8 @@ window.studyData = {
       "questions": [
         76
       ],
-      "prompt": "Sketch y = −∛(x − 2) + 1. Give center, domain, range, end behavior and monotonic intervals.",
-      "answer": "Center (2, 1), domain and range all reals. Left end rises and right end falls. Decreasing on all reals, with no increasing interval. Plot (1, 2) and (3, 0)."
+      "prompt": "Sketch y = −∛(x − 2) + 1. Give its center, domain, range, end behavior and monotonic intervals. Does it have an endpoint or turning point?",
+      "answer": "Center (2, 1), domain and range all reals. Left end rises and right end falls. Decreasing on all reals, with no increasing interval, endpoint or turning point. Plot (1, 2) and (3, 0)."
     },
     {
       "id": "P41",
@@ -1373,8 +1691,8 @@ window.studyData = {
         77,
         78
       ],
-      "prompt": "Graph both y < |x + 2| − 1 and y ≥ −2|x − 1| + 3. Use a test point for each.",
-      "answer": "First graph the boundaries. The first is a dashed upright V with vertex (−2, −1). Shade below it. The point (0, 0) satisfies the inequality since 0 < 1. The second is a solid downward V with vertex (1, 3). Shade above it. The point (0, 0) fails since 0 ≥ 1 is false. Try (1, 4) as well. At x = 1 the boundary height is 3, so 4 ≥ 3 puts that point in the shaded region."
+      "prompt": "Graph both y < |x + 2| − 1 and y ≥ −(1/2)|x − 1| + 3. Use a test point for each.",
+      "answer": "The first boundary is a dashed upright V with vertex (−2, −1). Shade below it. At (0, 0), 0 < 1 is true. The second is a solid downward V through (−1, 2), (1, 3) and (3, 2). Shade above it. At (0, 0), 0 ≥ 5/2 is false. At (1, 4), 4 ≥ 3 is true."
     },
     {
       "id": "P42",
@@ -1383,7 +1701,7 @@ window.studyData = {
         84
       ],
       "prompt": "Find f(5) − 2, then solve g(x) = −9.",
-      "answer": "Substitute 5 into f and then subtract 2. The result is 19. Solving x + 2 = −9 gives x = −11."
+      "answer": "Substitute 5 into both terms in f that contain x. The value is 36, so f(5) − 2 = 34. Solving x + 2 = −9 gives x = −11."
     },
     {
       "id": "P43",
@@ -1393,7 +1711,7 @@ window.studyData = {
         89
       ],
       "prompt": "Find (f − g)(x), (f · h)(x), and (f + h)(−3).",
-      "answer": "Distribute the negative and multiply whole expressions. Checks are x² − x − 6, −x⁴ + 7x² − 12, and −1."
+      "answer": "Distribute the negative and multiply the whole polynomials. Checks are x² + 2x − 6, −2x⁴ − 6x³ + 11x² + 9x − 12, and −19. For the last check, the two outputs are −4 and −15."
     },
     {
       "id": "P44",
@@ -1401,7 +1719,7 @@ window.studyData = {
         87
       ],
       "prompt": "Simplify (g/f)(x) and list its excluded inputs.",
-      "answer": "Factor x² − 4, record both zeros of the original denominator, then cancel. The result is 1/(x − 2) with x ≠ −2 and x ≠ 2."
+      "answer": "Factor the original denominator and record both zeros. The result is (x + 2)/((x + 4)(x − 1)) with x ≠ −4 and x ≠ 1. The numerator shares neither denominator factor."
     },
     {
       "id": "P45",
@@ -1410,7 +1728,7 @@ window.studyData = {
         90
       ],
       "prompt": "Find (h ∘ g)(x) and g(f(3)).",
-      "answer": "Feed g(x) into h to get 3 − (x + 2)² = −x² − 4x − 1. For the numeric composition, f(3) = 5 and g(5) = 7."
+      "answer": "Feed g(x) into h to get 3 − 2(x + 2)² = −2x² − 8x − 5. For the numeric composition, f(3) = 14 and g(14) = 16."
     }
   ]
 };

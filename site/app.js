@@ -32,7 +32,8 @@ let focusQuestion = false;
 // Both prompts follow the operation on the student's generated problem.
 const practiceMoves = new Map([
   [[1], "Split the number into a perfect square times a leftover factor. Split the variable power into pairs and a leftover copy.", "Take the square root of each square factor. Keep the leftover factors together under the radical bar."],
-  [[2, 3], "Look at the small index on each radical. Since the indices match, combine the radicands using the operation between them.", "For a cube root, look for groups of three equal factors. For a fourth root, look for groups of four. Keep any restrictions from the original denominator."],
+  [[2], "Both indices are three, so write one cube root. Multiply the coefficients and add the exponents on matching bases inside it.", "Look for a perfect cube in the number and groups of three equal variable factors. Leave the leftover factors inside."],
+  [[3], "Check where the numerator’s fourth root is real and the denominator’s fourth root is positive. Keep those restrictions.", "Divide the coefficients and subtract the exponents on matching bases under one fourth root. Look for groups of four before simplifying."],
   [[4], "Simplify each square root separately. Keep its outside coefficient attached.", "Circle terms with the same radical. Add or subtract only their coefficients."],
   [[5], "Draw two arrows from the outside radical, one to each term inside the parentheses.", "Multiply first, keeping the sign of each term. Then take out any perfect-square factors."],
   [[6, 7], "Simplify the radical in the denominator. Which square root could multiply it to make a whole number?", "Multiply the top and bottom by that same root. If the numerator has two terms, multiply both before reducing."],
@@ -47,7 +48,10 @@ const practiceMoves = new Map([
   [[25, 26, 27], "Look at the denominator. For a single multiple of i, multiply top and bottom by i. For a two-term complex denominator, use its conjugate.", "Multiply every term in the numerator as well. Replace i² with −1, then divide each part of the numerator by the real denominator."],
   [[28, 29, 30, 31, 32, 33, 34, 35], "Simplify the value first. Check whether any nonzero imaginary part survives.", "For a real value, list every set it belongs to, including real and complex. In this class zero is whole and natural numbers start at one. A nonzero multiple of i alone is pure imaginary."],
   [[36, 37, 38, 39], "Compare both sides. Which terms or factors moved, combined, or appeared in more than one place?", "Look for a factor multiplying both terms, factors trading places, opposites adding to zero, or reciprocals multiplying to one."],
-  [[40, 41, 42, 43, 44, 45, 46, 47], "Check for a greatest common factor first and keep it outside. Count the terms left inside.", "For two terms, look for square or cube patterns. For three, look for a repeated square or use the factoring X. For four, factor each pair and look for a shared binomial. Inspect every factor once more."],
+  [[40, 41, 43, 44, 47], "Check for a greatest common factor first and keep it outside. Count the terms left inside.", "For two terms, look for square or cube patterns. For three, look for a repeated square or use the factoring X. For four, factor each pair and look for a shared binomial. Inspect every factor once more."],
+  [[42], "Factor out the common numerical factor and x. Look at the two terms that remain. Can you write each one as a cube?", "In A³ − B³, the short factor is A − B. The long factor is A² + AB + B². Use the complete base A, including its coefficient, and keep the common factor outside."],
+  [[45], "Let u = x². Rewrite x⁴ as u² so the expression becomes a quadratic in u.", "Find two numbers whose product is the constant and whose sum is the middle coefficient. Factor in u, replace u with x², and check each factor for a difference of squares."],
+  [[46], "Take out the greatest common factor, including x. Label the remaining trinomial’s coefficients a, b, and c.", "On the factoring X, put ac at the top and b at the bottom. Find two numbers with that product and sum, split the middle term, and factor by grouping. Keep the original common factor."],
   [[48], "Write the dividend in descending powers under the division bracket. Leave a column for every power, using zero if a term is missing.", "Divide the leading terms. Multiply the new quotient term by the whole divisor, subtract that whole product, then bring down the next term."],
   [[49], "Set the divisor equal to zero to find the number for the left of the synthetic row. Write a coefficient for each power, including the missing cubic term.", "Bring the first coefficient straight down. Multiply, then add in the next column. The last entry is the remainder."],
   [[50, 51], "Isolate the absolute-value bars. Once they equal a positive distance, write two equations for the expression inside.", "Use the positive distance in one equation and its negative in the other. Substitute both solutions into the original bars."],
@@ -58,17 +62,22 @@ const practiceMoves = new Map([
   [[60], "Move everything to one side so the other side is zero. Combine like terms before factoring.", "Use the factoring X to split the middle term. Once you have a product equal to zero, set each factor equal to zero and solve both equations."],
   [[61, 65], "Start with the given zeros. A zero r gives a factor (x − r). Write the factors before expanding.", "Use the stated multiplicity as the exponent on a factor. Monic means the leading coefficient is one. Multiply the factors and collect powers in descending order."],
   [[62, 63], "Get a product equal to zero. For a difference of cubes use the cube pattern. For four terms, look for a common binomial by grouping.", "Set each factor equal to zero. Keep the quadratic factor and solve it too, even when its roots involve i."],
-  [[64], "For each distinct factor, write the input that makes it zero. Remember any x outside the parentheses.", "The exponent on that factor is its multiplicity. Odd multiplicities cross the axis. Even multiplicities touch and turn."],
-  [[66, 67, 68, 69], "Isolate the radical and read its index. Undo a square root by squaring both sides. Undo a cube root by cubing both sides.", "For a square root, check its radicand and the sign of the expression equal to it. Test every candidate in the original equation."],
+  [[64], "Set each factor base equal to zero. A factor such as 2x + c can give a fraction. The outside x gives zero directly.", "The exponent on that factor is its multiplicity. Odd multiplicities cross the axis, with a flatter crossing when the multiplicity is greater than one. Even multiplicities touch and turn."],
+  [[66, 67], "Isolate the radical and read its index. Undo a square root by squaring both sides. Undo a cube root by cubing both sides.", "For a square root, check its radicand and the sign of the expression equal to it. Test every candidate in the original equation."],
+  [[68], "Both square roots are already isolated. Write an inequality requiring each radicand to be at least zero.", "Square both sides and solve the equation between the radicands. Put your candidate into both original roots and check that the two values agree."],
+  [[69], "A principal square root is nonnegative. Write down both conditions: its radicand must be at least zero, and so must the other side of the equation.", "Square both sides, factor, and test each candidate in the original. Discard a candidate if the two original sides have different signs."],
   [[70, 71], "Identify the parent from the square root or square. Find the x-value that makes the expression inside it zero.", "Trace what the outside multiplier does to a parent height, then apply any vertical shift. Describe each change in words."],
-  [[72, 73, 75, 76], "Find where the shifted input is zero. Plot that anchor point, then substitute a second allowed input.", "Read domain horizontally and range vertically. Follow the graph from left to right to say where it increases or decreases."],
+  [[72, 73], "Find where the shifted input is zero. Plot that anchor point, then substitute a second allowed input.", "Read domain horizontally and range vertically. Follow the graph from left to right to say where it increases or decreases."],
   [[74], "Graph the cubic and locate the two points where it changes direction. Check each height by substituting its x-coordinate.", "Use both coordinates for a relative maximum or minimum. Use only the x-coordinates to write the intervals between turns."],
+  [[75], "Set the expression inside the square root equal to zero. Substitute that x-value to find the included endpoint.", "Use another input that makes the radicand a perfect square. Follow the curve from its endpoint to read off its domain, range, and direction."],
+  [[76], "Use inputs that make the expression inside the cube root equal to −1, 0, and 1. Plot all three points.", "A cube root accepts negative and positive inputs. The middle point is the center. Follow both tails to see the direction and end behavior."],
   [[77, 78], "Replace the inequality sign with an equals sign to get the V-shaped boundary. Find its vertex and a point on each arm.", "Use dashes for a strict inequality and a solid line when equality is included. Substitute a point off the boundary to decide which side to shade."],
   [[83], "Put the given input in parentheses everywhere x appears in f. Finish the square before adding or subtracting.", "After finding f at that input, look outside the function notation and perform the remaining subtraction."],
   [[84], "The question gives the output of g. Write the formula for g(x) on one side and that output on the other.", "Solve for the missing input. Put your value back into g to see whether it produces the given output."],
   [[85, 86, 89], "Write both function rules with parentheses. The operation between their names tells you what to do with the two outputs.", "For subtraction, change both signs in the second group. For multiplication, distribute every term. If a number is given, use that same input in both functions."],
   [[87], "Write the first function as the numerator and the second as the denominator. Factor the original denominator.", "Set each denominator factor equal to zero and exclude those inputs. Any common factor may cancel only after its original restriction is recorded."],
-  [[88, 90], "Start at the innermost function. Write its output before touching the outside rule.", "Substitute that entire output in parentheses everywhere the outer function uses its input. Square a binomial before combining terms."],
+  [[88], "Start at the innermost function. Write its output before touching the outside rule.", "Substitute that entire output in parentheses everywhere the outer function uses its input. Square a binomial before combining terms."],
+  [[90], "Find the numerical input inside the innermost parentheses and evaluate that function first.", "Use the single number you just found as the input of the outer function. Check that you applied the two rules in the printed order."],
 ].flatMap(([ids, first, next]) => ids.map(id => [id, {first, next}])));
 
 const firstMoves = {
@@ -163,10 +172,22 @@ function relevantExplanations(topic) {
   return [...matching, ...topic.explanations.filter((line) => !matching.includes(line))];
 }
 
-function relevantVideos(topic) {
-  const match = (video) => [...video.cue.matchAll(/#(\d+)(?:–(\d+))?/g)]
-    .some(([, first, last]) => current.id >= Number(first) && current.id <= Number(last || first));
-  return [...topic.videos].sort((a, b) => Number(match(b)) - Number(match(a)));
+function videoResources(topic) {
+  const matched = [], general = [], other = [];
+  for (const video of topic.videos) {
+    const numbers = [...video.cue.matchAll(/#(\d+)(?:–(\d+))?/g)];
+    if (numbers.some(([, first, last]) => current.id >= Number(first) && current.id <= Number(last || first))) matched.push(video);
+    else if (numbers.length) other.push(video);
+    else general.push(video);
+  }
+  const list = videos => `<ul class="help-links">${videos.map(video =>
+    `<li>${video.links.map(link => external(link.url, link.name)).join("")}${video.cue ? `<p>${scrub(video.cue)}</p>` : ""}</li>`
+  ).join("")}</ul>`;
+  const primary = matched.length ? matched : general;
+  const more = matched.length ? [...general, ...other] : other;
+  return primary.length
+    ? list(primary) + (more.length ? `<details class="written-walkthrough"><summary>More resources for this topic</summary>${list(more)}</details>` : "")
+    : list(more);
 }
 
 function getHint(topic) {
@@ -205,7 +226,7 @@ function renderSteps(steps, pointTable) {
     ${steps.map(([title, explanation, ...math], index) => `
       <li class="example-step">
         <h5>${scrub(title)}</h5>
-        <p>${scrub(explanation)}</p>
+        <p>${formatMath(explanation)}</p>
         ${writtenMath(math)}
         ${index === pointTable?.step ? workTable("Coordinates to plot", ["x", "y"], pointTable.pairs) : ""}
       </li>`).join("")}
@@ -217,7 +238,7 @@ function workedExample(example) {
     <header class="example-intro">
       <h4 id="example-title">${scrub(example.title)}</h4>
       <p class="example-prompt">${formatMath(example.prompt)}</p>
-      <p>${scrub(example.meaning)}</p>
+      <p>${formatMath(example.meaning)}</p>
     </header>
     ${renderSteps(example.steps, example.pointTable)}
     ${example.plot ? `<figure class="example-graph">
@@ -238,7 +259,8 @@ function moreGuidance(topic, firstMove, specificGuidance) {
   const paragraphs = [...new Set([hint, ...guidance])].filter(text => text && text !== firstMove);
   return `<details class="written-walkthrough more-guidance">
     <summary>More guidance</summary>
-    ${paragraphs.map(text => `<p>${scrub(text)}</p>`).join("")}
+    ${paragraphs.map(text => `<p>${formatMath(text)}</p>`).join("")}
+    ${window.conceptReview.skillLink(current.id)}
   </details>`;
 }
 
@@ -283,7 +305,7 @@ function renderHelp(topic) {
   } else if (helpMode === "understand") {
     const firstMove = practiceItem ? practiceMoves.get(current.id).first : (firstMoves[current.id] || example.transfer);
     content = `<div class="question-explainer">
-      ${practiceItem ? `<h4>${scrub(example.title)}</h4>` : `<h4>What is this asking?</h4>
+      ${practiceItem ? `<h4>What to write first</h4>` : `<h4>What is this asking?</h4>
         <p>The square-root bar covers all of 243a²⁵. The 25 means there are 25 factors of a. Simplifying means writing the same value with as few factors as possible left under the bar. Start with the number, then look for pairs among the letters.</p>
         <h4>What to write first</h4>`}
       <p>${scrub(firstMove)}</p>
@@ -306,9 +328,7 @@ function renderHelp(topic) {
         </div>`
       : workedExample(example);
   } else {
-    content = `<ul class="help-links">${relevantVideos(topic).map((video) =>
-      `<li>${video.cue ? `<p>${scrub(video.cue)}</p>` : ""}${video.links.map((link) => external(link.url, link.name)).join("")}</li>`
-    ).join("")}</ul>`;
+    content = window.conceptReview.skillLink(current.id) + videoResources(topic);
   }
   return `<aside class="help" aria-labelledby="help-title">
     <h3 id="help-title">${icon("bulb")} Get unstuck</h3>
@@ -333,14 +353,15 @@ function renderStudy() {
   const reviewed = state.reviewed.includes(current.id);
   const currentTitle = practiceItem ? `Practice for #${current.id}` : `Question #${current.id}`;
   const equation = practiceItem ? practiceItem.prompt : current.text;
+  const spans = !practiceItem && current.spans;
   const equationMarkup = current.id === 1 && !practiceItem
     ? '<math><msqrt><mrow><mn>243</mn><msup><mi>a</mi><mn>25</mn></msup></mrow></msqrt></math>'
-    : formatMath(equation);
+    : spans ? spans.map((part, index) => index % 2 ? `<span class="prompt-math">${formatMath(part)}</span>` : scrub(part)).join("") : formatMath(equation);
   const qNote = current.id === 87 && !practiceItem ? "Printed as the second #85 in the worksheet." : "";
   const context = currentContext(topic);
   const directions = practiceItem ? "" : current.id === 1 ? "Simplify each expression." : current.directions;
   elements.lesson.innerHTML = `
-    <div class="lesson-top"><h2 id="lesson-title" tabindex="-1">${scrub(topic.title)}</h2></div>
+    <div class="lesson-top"><h1 id="lesson-title" tabindex="-1">${scrub(topic.title)}</h1></div>
     <nav class="question-list" aria-label="Questions in this lesson">${topic.questions.map((question) =>
       `<a class="question-chip ${state.reviewed.includes(question.id) ? "done" : ""}" href="#question-${question.id}"
           ${current.id === question.id ? 'aria-current="page"' : ""}
@@ -350,12 +371,12 @@ function renderStudy() {
     <div class="study-work">
       <article class="problem">
         <div class="problem-head">
-          <h3 id="problem-title" tabindex="-1">${currentTitle}</h3>
+          <h2 id="problem-title" tabindex="-1">${currentTitle}</h2>
         </div>
         ${context ? `<p class="question-note">${scrub(context)}</p>` : ""}
         ${directions ? `<p class="question-note">${scrub(directions)}</p>` : ""}
         ${qNote ? `<p class="question-note">${qNote}</p>` : ""}
-        <p class="equation ${[1, 3, 4, 5].includes(topics.indexOf(topic)) && !practiceItem ? "expression" : ""}">${equationMarkup}</p>
+        <p class="equation${spans ? " written-prompt" : ""}">${equationMarkup}</p>
         ${answerVisible && practiceItem ? `<p class="practice-check"><strong>Answer check</strong><br>${formatMath(practiceItem.answer)}</p>` : ""}
         <div class="work-actions">
           ${practiceItem
@@ -363,7 +384,7 @@ function renderStudy() {
                <button class="button light" data-action="check-answer" aria-expanded="${answerVisible}">${answerVisible ? "Hide check" : "Show answer check"}</button>
                <button class="button light" data-action="original">${icon("prev")} Original question</button>`
             : `<button class="button soft" data-action="generate">${icon("repeat")} Try a similar problem</button>
-               <button class="button light" data-action="review" aria-pressed="${reviewed}">${icon("check")} ${reviewed ? "Reviewed" : "Mark reviewed"}</button>
+               <button class="button light" data-action="review" aria-pressed="${reviewed}">${icon("check")} <span>${reviewed ? "Reviewed" : "Mark reviewed"}</span></button>
                ${hasWhiteboard ? `<button class="button light" data-action="open-whiteboard">${icon("play")} Whiteboard video</button>` : ""}`}
         </div>
       </article>
@@ -388,7 +409,7 @@ function renderRoute() {
   }
   const id = Number(/^question-(\d+)$/.exec(route)?.[1]);
   const next = questionById.get(id);
-  const reviewRoute = /^review(?:-(\d+))?$/.exec(route);
+  const reviewRoute = /^review(?:-(\d+)(?:\?step=(\d+))?)?$/.exec(route);
   const previousView = activeView;
   activeView = reviewRoute ? "review" : "study";
   const review = activeView === "review";
@@ -408,10 +429,16 @@ function renderRoute() {
   }
   if (review) {
     elements.lesson.classList.remove("whiteboard-question", "lesson-q1", "guide-solutions");
-    window.conceptReview.render(Number(reviewRoute[1]));
+    window.conceptReview.render(Number(reviewRoute[1]), Number(reviewRoute[2]) - 1);
     if (focusQuestion) {
-      moveFocus("review-title");
-      elements.lesson.scrollIntoView({block: "start"});
+      if (reviewRoute[2]) {
+        const video = elements.lesson.querySelector("video");
+        video.focus({preventScroll: true});
+        video.scrollIntoView({block: "center"});
+      } else {
+        moveFocus("review-title");
+        elements.lesson.scrollIntoView({block: "start"});
+      }
     }
   } else {
     if (next) {
@@ -514,7 +541,15 @@ document.addEventListener("click", (event) => {
     else state.reviewed.push(current.id);
     state.last = current.id;
     persist();
-    announce(index < 0 ? `Question ${current.id} marked reviewed.` : `Question ${current.id} marked for review.`);
+    const reviewed = index < 0;
+    button.setAttribute("aria-pressed", String(reviewed));
+    button.querySelector("span").textContent = reviewed ? "Reviewed" : "Mark reviewed";
+    const chip = elements.lesson.querySelector('.question-chip[aria-current="page"]');
+    chip.classList.toggle("done", reviewed);
+    chip.setAttribute("aria-label", "Question " + current.id + (reviewed ? ", reviewed" : ""));
+    renderNavigation(topicFor(current.id));
+    announce(reviewed ? `Question ${current.id} marked reviewed.` : `Question ${current.id} marked for review.`);
+    return;
   } else if (action.startsWith("help-")) helpMode = action.slice(5);
   renderStudy();
   if (action === "generate" || action === "original") moveFocus("problem-title");
