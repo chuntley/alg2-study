@@ -1,0 +1,24 @@
+.guide-warmup { font-size: .96rem; line-height: 1.5; }
+.guide-warmup > summary { font-weight: 650; }
+.guide-warmup p { max-width: 68ch; }
+.guide-warmup .warmup-check { margin: .75rem 0; }
+.guide-warmup .warmup-check > summary { color: var(--mint); }
+.guide-warmup .warmup-rules { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1.25rem; row-gap: .4rem; margin: .65rem 0; }
+.guide-warmup .warmup-rules dt { color: var(--muted); }
+.guide-warmup .warmup-rules dd { margin: 0; color: var(--text); }
+.guide-warmup .warmup-formula { font: 1.25rem var(--math); color: var(--text); }
+.guide-warmup .warmup-references { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .86rem; }
+.warmup-graphs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .8rem 1.4rem; margin-block: .75rem; }
+.warmup-graph { margin: 0; border-top: 1px solid var(--line); padding-top: .5rem; }
+.warmup-graph figcaption { display: flex; justify-content: space-between; gap: .3rem; color: var(--text); }
+.warmup-graph figcaption span { font-family: var(--math); }
+.warmup-graph svg { display: block; width: min(100%, 10.5rem); height: auto; margin: .3rem auto; color: var(--mint); }
+.warmup-axes { fill: none; stroke: var(--muted); stroke-width: .75; }
+.warmup-axis-labels { fill: var(--muted); font: 6.8px sans-serif; }
+.warmup-curve { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.warmup-points { fill: currentColor; }
+.guide-warmup .warmup-anchors { font: .96rem var(--math); color: var(--text); }
+@media (max-width: 660px) {
+  .guide-warmup .warmup-rules { display: block; }
+  .guide-warmup .warmup-rules dt { margin-top: .55rem; }
+}

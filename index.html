@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151b20">
+  <title>Algebra II · Mid-Year Review</title>
+  <link rel="stylesheet" href="site/style.css">
+  <link rel="stylesheet" href="site/radicals-learning.css">
+  <link rel="stylesheet" href="site/guide-warmups.css">
+  <script defer src="site/data.js"></script>
+  <script defer src="site/practice.js"></script>
+  <script defer src="site/walkthroughs.js"></script>
+  <script defer src="site/guide-2-39.js"></script>
+  <script defer src="site/guide-40-69.js"></script>
+  <script defer src="site/guide-70-90.js"></script>
+  <script defer src="site/guide-warmups.js"></script>
+  <script defer src="site/media/guide-cues.js"></script>
+  <script defer src="site/walkthrough-graphs.js"></script>
+  <script defer src="site/media/radicals-1-cues.js"></script>
+  <script defer src="site/media/absolute-50-cues.js"></script>
+  <script defer src="site/media/polynomial-62-cues.js"></script>
+  <script defer src="site/media/inequality-77-cues.js"></script>
+  <script defer src="site/lesson-fullscreen.js"></script>
+  <script defer src="site/radicals-video.js"></script>
+  <script defer src="site/radicals-slides.js"></script>
+  <link rel="stylesheet" href="site/review.css">
+  <script defer src="site/review-1-5.js"></script>
+  <script defer src="site/review-6-10.js"></script>
+  <script defer src="site/review-11-13.js"></script>
+  <script defer src="site/review-videos.js"></script>
+  <script defer src="site/media/review-cues.js"></script>
+  <script defer src="site/concept-review.js"></script>
+  <link rel="preload" as="script" href="site/app.js">
+  <script defer src="site/boot.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1 0-4h14M8 7h8m-8 4h6"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v11H3zm3-2h6l2 2h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H5m6 6-6-6 6-6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-9 9m8 1v5H5V5h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-6c0-2-3-3-3-7a6 6 0 0 1 12 0c0 4-3 5-3 7z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7m1-13v6h-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <a class="skip-link" href="#workspace">Skip to study workspace</a>
+  <header class="topbar">
+    <a class="brand" href="#review" aria-label="Algebra II study workspace">
+      <span class="brand-symbol" aria-hidden="true">ƒ</span>
+      <span>Algebra II <span class="brand-divider">/</span> <span class="brand-detail">Mid-year review</span></span>
+    </a>
+    <nav class="top-links" aria-label="Main navigation">
+      <a href="#review" data-view="workspace"><svg class="icon"><use href="#i-book"/></svg><span>Study</span></a>
+      <a href="#sources" data-view="sources"><svg class="icon"><use href="#i-files"/></svg><span>Sources</span></a>
+    </nav>
+  </header>
+  <main id="workspace" tabindex="-1">
+    <div class="layout" id="study-layout">
+      <aside class="topic-pane" aria-label="Study navigation">
+        <nav class="study-modes" aria-label="Study sections">
+          <a href="#review" data-view="review">Review</a>
+          <a href="#study" data-view="study">Study guide</a>
+        </nav>
+        <div class="topic-heading">
+          <h2 id="index-heading">Topics</h2>
+          <button class="icon-button mobile-only" id="topic-toggle" type="button" aria-controls="topic-controls" aria-expanded="false" aria-label="Show study guide topics">Topics <svg class="icon"><use href="#i-menu"/></svg></button>
+        </div>
+        <div id="topic-controls">
+          <form class="search-box" id="question-search" role="search">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input type="search" id="question-query" aria-label="Find a topic or question number" placeholder="Find a topic or #">
+          </form>
+          <nav id="topic-list" aria-label="Study guide topics"></nav>
+        </div>
+        <div class="progress-summary" id="progress-summary"></div>
+      </aside>
+      <section class="lesson" id="lesson" aria-label="Current lesson"></section>
+    </div>
+    <section class="secondary-view" id="secondary-view" hidden></section>
+  </main>
+  <footer class="site-footer"><span>Algebra II semester review</span><a id="footer-guide" target="_blank" rel="noopener">Open original study guide <svg class="icon"><use href="#i-external"/></svg></a></footer>
+  <div id="status" class="sr-only" role="status"></div>
+  <noscript><p class="no-script">Enable JavaScript in your browser, then reload this page to open the interactive tutor.</p></noscript>
+</body>
+</html>

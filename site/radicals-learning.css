@@ -1,0 +1,501 @@
+.whiteboard-question {
+  --lesson-rule: #43565b;
+  --lesson-rail: #182126;
+  --lesson-cue: #dfe9e4;
+}
+
+.whiteboard-question .problem {
+  min-height: 0;
+  padding: clamp(16px, 2.1vw, 27px);
+}
+
+.whiteboard-question .problem-head h3 {
+  font-size: 1.27rem;
+}
+
+.whiteboard-question .problem .equation {
+  min-height: 64px;
+  padding-block: 10px 15px;
+  font-size: clamp(1.6rem, 2.3vw, 2.12rem);
+}
+
+.whiteboard-question .problem .button[data-action="open-whiteboard"] {
+  background: #214739;
+  border-color: #214739;
+  color: #f2f8ed;
+}
+
+.whiteboard-question .problem .button[data-action="open-whiteboard"]:hover {
+  background: #16382c;
+  border-color: #16382c;
+}
+
+.whiteboard-question .help:has(.whiteboard-lesson) {
+  padding: clamp(14px, 2vw, 25px);
+}
+
+.whiteboard-question .whiteboard-lesson {
+  min-width: 0;
+}
+
+.whiteboard-question .whiteboard-lesson > h4 {
+  margin: 0;
+  font-size: clamp(1.32rem, 2.2vw, 2rem);
+  line-height: 1.17;
+  letter-spacing: -.025em;
+}
+
+.whiteboard-question .whiteboard-lesson .board-invitation {
+  margin: .48rem 0 1rem;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+.whiteboard-question .whiteboard-media,
+.whiteboard-question .whiteboard-tools {
+  min-width: 0;
+}
+
+.whiteboard-question .whiteboard-lesson video {
+  margin: 0;
+  border: 1px solid var(--lesson-rule);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.whiteboard-question .whiteboard-lesson .voice-credit {
+  margin: .43rem 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.whiteboard-question .whiteboard-tools {
+  margin-top: 1rem;
+}
+
+.whiteboard-question .whiteboard-lesson .board-prompt {
+  margin: 0;
+  padding: .68rem .76rem;
+  border: 1px solid var(--lesson-rule);
+  border-radius: 9px;
+  background: var(--lesson-rail);
+  color: var(--lesson-cue);
+  font: 500 1.13rem/1.38 var(--math);
+  max-width: none;
+}
+
+.whiteboard-question .whiteboard-lesson .board-prompt:empty {
+  display: none;
+}
+
+.whiteboard-question .whiteboard-chapter-heading {
+  margin: .92rem 0 .3rem;
+  font-size: .86rem;
+  line-height: 1.3;
+}
+
+.whiteboard-question .whiteboard-chapters {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+.whiteboard-question .whiteboard-chapters button {
+  min-height: 44px;
+  align-items: center;
+  grid-template-columns: 4.1ch minmax(0, 1fr);
+  padding: .42rem .63rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.whiteboard-question .whiteboard-chapters button:hover {
+  background: var(--raised);
+  text-decoration: none;
+}
+
+.whiteboard-question .whiteboard-chapters button[aria-current] {
+  background: #2b4337;
+  border-color: #536f5e;
+  color: var(--mint);
+  text-decoration: none;
+}
+
+.whiteboard-question .whiteboard-chapters button[aria-current] time {
+  color: var(--mint);
+}
+
+.whiteboard-question .written-walkthrough {
+  margin-top: .65rem;
+  padding-top: 0;
+}
+
+.whiteboard-question .whiteboard-lesson > .written-walkthrough {
+  margin-top: .9rem;
+}
+
+.whiteboard-question .written-walkthrough > summary {
+  min-height: 44px;
+  padding-block: .7rem;
+  line-height: 1.35;
+}
+
+.whiteboard-question .written-walkthrough[open] > summary {
+  color: var(--text);
+}
+
+.whiteboard-question .voice-transcript p {
+  max-width: 70ch;
+}
+
+.whiteboard-question .walkthrough {
+  padding-block: .5rem .25rem;
+}
+
+.whiteboard-question .example-step p,
+.whiteboard-question .example-transfer p {
+  max-width: 68ch;
+}
+
+.whiteboard-question .math-work {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.whiteboard-question .example-transfer {
+  margin-top: .3rem;
+  padding: .8rem .9rem .88rem;
+  border: 1px solid var(--lesson-rule);
+  border-radius: 10px;
+  background: var(--lesson-rail);
+}
+
+.whiteboard-question .radical-reference {
+  margin-top: .35rem;
+}
+
+.whiteboard-question .radical-reference a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .25em;
+  min-height: 30px;
+  padding-block: .25rem;
+}
+
+.guide-solutions .whiteboard-lesson > .more-guidance {
+  margin: 0 0 clamp(.9rem, 1.7vw, 1.25rem);
+  padding-inline: .75rem;
+  border: 1px solid var(--lesson-rule);
+  border-radius: 9px;
+  background: var(--lesson-rail);
+}
+
+.guide-solutions .more-guidance > summary {
+  width: 100%;
+}
+
+.guide-solutions .more-guidance > p {
+  max-width: 68ch;
+}
+
+.guide-solutions .more-guidance .reference-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .8rem;
+  margin-block: .7rem .75rem;
+}
+
+.guide-solutions .more-guidance .reference-links a {
+  margin: 0;
+  padding-block: .25rem;
+}
+
+.guide-solutions .help-pane > .written-walkthrough .example-step {
+  padding-block: 1rem;
+}
+
+.guide-solutions .help-pane > .written-walkthrough .math-work {
+  width: 100%;
+  padding: .6rem .75rem;
+  font-size: clamp(1rem, 4.3vw, 1.2rem);
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+
+.lesson-q1 .radical-deck {
+  max-width: none;
+  margin-block: .5rem 1rem;
+}
+
+.lesson-q1 .deck-intro {
+  margin-bottom: .6rem;
+}
+
+.lesson-q1 .deck-intro h4 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.lesson-q1 .deck-page {
+  --notebook-ink: #21302b;
+  --notebook-deep: #215746;
+  --notebook-rule: #d0d9c8;
+  box-shadow: none;
+  border-radius: 12px;
+  background: #f8f5e7;
+  color: var(--notebook-ink);
+}
+
+.lesson-q1 .deck-slide {
+  display: grid;
+  gap: .85rem;
+  min-height: 0;
+  padding: clamp(14px, 2vw, 24px);
+  background: none;
+}
+
+.lesson-q1 .deck-slide::before {
+  content: none;
+}
+
+.lesson-q1 .deck-copy h5 {
+  margin: 0 0 .4rem;
+  color: var(--notebook-deep);
+  font: 720 clamp(1.24rem, 2.3vw, 1.65rem)/1.16 var(--font);
+  letter-spacing: -.02em;
+}
+
+.lesson-q1 .help-pane .deck-copy p,
+.lesson-q1 .help-pane .deck-takeaway {
+  color: var(--notebook-ink);
+}
+
+.lesson-q1 .notebook-work {
+  min-width: 0;
+  padding: .56rem .5rem;
+  border-block: 1px solid var(--notebook-rule);
+  background: #f0f1de;
+}
+
+.lesson-q1 .notebook-work .board-equation {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.26rem, 3vw, 1.78rem);
+  line-height: 1.36;
+}
+
+.lesson-q1 .notebook-work .board-equation + .board-equation {
+  margin-top: .25em;
+}
+
+.lesson-q1 .notebook-work .board-equality {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .14em .28em;
+}
+
+.lesson-q1 .deck-takeaway {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: .91rem;
+}
+
+.lesson-q1 .deck-controls {
+  align-items: center;
+  gap: 6px;
+  padding-top: .65rem;
+}
+
+.lesson-q1 .deck-controls .button {
+  min-height: 44px;
+}
+
+.lesson-q1 .deck-play {
+  margin-inline-start: auto;
+}
+
+.lesson-q1 .slide-jumps {
+  gap: 4px;
+  margin-top: .7rem;
+}
+
+.lesson-q1 .slide-jumps button {
+  min-width: 40px;
+  min-height: 44px;
+  border-color: var(--lesson-rule);
+}
+
+.lesson-q1 .notebook-lines .board-equation {
+  color: var(--text);
+}
+
+@media (min-width: 1100px) {
+  .whiteboard-question .whiteboard-lesson:has(.whiteboard-tools) {
+    display: grid;
+    grid-template-columns: minmax(0, 2.45fr) minmax(220px, 1fr);
+    align-items: start;
+    column-gap: clamp(18px, 2.35vw, 34px);
+  }
+
+  .whiteboard-question .whiteboard-lesson > h4,
+  .whiteboard-question .whiteboard-lesson > .board-invitation,
+  .whiteboard-question .whiteboard-lesson > .written-walkthrough {
+    grid-column: 1 / -1;
+  }
+
+  .whiteboard-question .whiteboard-tools {
+    margin-top: 0;
+  }
+
+  .guide-solutions .help-pane > .written-walkthrough .example-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1.17fr) minmax(18rem, 1fr);
+    grid-template-rows: min-content auto;
+    column-gap: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .guide-solutions .help-pane > .written-walkthrough .math-work {
+    grid-area: 1 / 2 / span 2;
+    align-self: start;
+    margin: 0;
+  }
+
+  .lesson-q1 .deck-slide {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1.25rem;
+  }
+
+  .lesson-q1 .deck-takeaway {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .guide-solutions .help-pane > .written-walkthrough .example-step {
+    padding-inline-start: 0;
+  }
+
+  .guide-solutions .help-pane > .written-walkthrough .example-step h5 {
+    min-height: 23px;
+    padding-inline-start: 33px;
+  }
+}
+
+@media (max-width: 420px) {
+  .whiteboard-question .help-tab {
+    padding-inline: 5px;
+  }
+
+  .lesson-q1 .deck-play {
+    margin-inline-start: 0;
+  }
+}
+
+
+.guide-plot { margin: .75rem auto; max-width: 32rem; }
+.guide-plot img { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+@media (max-width: 620px) {
+  .whiteboard-question .whiteboard-media, .concept-film {
+    container-type: inline-size;
+  }
+
+  /* Keep native touch controls below the handwriting when a student pauses to copy a line. */
+  .whiteboard-question .whiteboard-media:not(.lesson-fullscreen-active) video:not(:fullscreen),
+  .concept-theater .concept-film:not(.lesson-fullscreen-active) video:not(:fullscreen) {
+    height: calc(56.25cqi + 54px);
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center top;
+    background: #151b20;
+  }
+}
+
+.lesson-player-controls {
+  display: flex;
+  justify-content: end;
+  margin-block: 0 .45rem;
+}
+
+.lesson-fullscreen-button {
+  min-height: 44px;
+  padding: .43rem .72rem;
+  font-size: .88rem;
+  white-space: nowrap;
+}
+
+.lesson-q1 .deck-intro {
+  flex-wrap: wrap;
+  gap: .4rem .7rem;
+}
+
+.lesson-q1 .deck-intro .lesson-fullscreen-button {
+  margin-inline-start: auto;
+}
+
+.lesson-fullscreen-surface.lesson-fullscreen-active {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg, #151b20);
+  padding: max(.6rem, env(safe-area-inset-top)) max(.6rem, env(safe-area-inset-right))
+    max(.6rem, env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-left));
+}
+
+.lesson-fullscreen-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.lesson-fullscreen-player.lesson-fullscreen-active {
+  display: flex;
+  flex-direction: column;
+}
+
+.whiteboard-lesson .lesson-fullscreen-player.lesson-fullscreen-active > video {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  background: #101619;
+}
+
+.lesson-fullscreen-player.lesson-fullscreen-active > .whiteboard-captions {
+  align-self: center;
+  width: min(100%, 52rem);
+}
+
+.lesson-fullscreen-player.lesson-fullscreen-active > .voice-credit {
+  margin-block: .35rem 0;
+}
+
+.lesson-q1 .radical-deck.lesson-fullscreen-active {
+  margin: 0;
+}
+
+.radical-deck.lesson-fullscreen-active > :not(.sr-only) {
+  max-width: 67rem;
+  margin-inline: auto;
+}
+
+.radical-deck.lesson-fullscreen-active .deck-copy h5 {
+  font-size: clamp(1.31rem, 3.3vw, 2.4rem);
+}
+
+.radical-deck.lesson-fullscreen-active .notebook-work .board-equation {
+  font-size: clamp(1.2rem, 3.6vw, 2.5rem);
+}

@@ -1,0 +1,11 @@
+/config/openai-api-key.txt
+/sources/
+/docs/sources/
+/study/normalized/
+/study/my-review.md
+/site/local-source-text.js
+/.codex-home/
+/.impeccable/
+.DS_Store
+__pycache__/
+*.pyc
