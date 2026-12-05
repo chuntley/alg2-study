@@ -65,6 +65,18 @@ window.radicalsSlides = (() => {
   let timer = null;
   let deck;
 
+  function writtenSolution() {
+    return `<details class="written-walkthrough"><summary>Read the written solution for question 1</summary>
+        <ol class="notebook-lines">
+          <li>Copy the question. For a real square root, a must be at least zero because a²⁵ has the same sign as a. ${line(original)}</li>
+          <li>Rewrite 243 as 81 × 3. ${line(equals + factoredNumber)}</li>
+          <li>Take the square root of 81. ${line(equals + nineOutside)}</li>
+          <li>Split off 24 copies of a. ${line(equals + factoredPower)}</li>
+          <li>Since a²⁴ = (a¹²)² and a¹² ≥ 0, take a¹² outside. ${line(equals + answer)}</li>
+        </ol>
+      </details>`;
+  }
+
   function render() {
     return `<section class="radical-deck" aria-labelledby="radical-deck-title">
       <div class="deck-intro">
@@ -81,15 +93,6 @@ window.radicalsSlides = (() => {
         ${slides.map((slide, i) => `<button type="button" data-slide-index="${i}" aria-label="Step ${i + 1}, ${slide.title}">${i + 1}</button>`).join("")}
       </div>
       <p class="sr-only" data-slide-status role="status"></p>
-      <details class="written-walkthrough"><summary>See the lines for question 1 together</summary>
-        <ol class="notebook-lines">
-          <li>Copy the question. ${line(original)}</li>
-          <li>Rewrite 243 as 81 × 3. ${line(equals + factoredNumber)}</li>
-          <li>Take the square root of 81. ${line(equals + nineOutside)}</li>
-          <li>Split off 24 copies of a. ${line(equals + factoredPower)}</li>
-          <li>Take the square root of a²⁴. ${line(equals + answer)}</li>
-        </ol>
-      </details>
     </section>`;
   }
 
@@ -161,5 +164,5 @@ window.radicalsSlides = (() => {
     });
   }
 
-  return { render, mount, stop, reset() { stop(); index = 0; } };
+  return { render, writtenSolution, mount, stop, reset() { stop(); index = 0; } };
 })();

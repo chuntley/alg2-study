@@ -316,14 +316,19 @@ window.studyData = {
           ]
         },
         {
-          "cue": "For #25–26, start with division by a pure imaginary number. For #27, jump to 2:33. The captions show where the example switches to a denominator with two terms, changes the sign of its imaginary term, and uses cancellation to make the denominator real.",
+          "cue": "For #25–26, start with the one-term denominator. Watch what happens to the denominator when you multiply it by i. Apply the same multiplier to the numerator.",
           "links": [
             {
               "name": "The Organic Chemistry Tutor · Opening example",
               "url": "https://www.youtube.com/watch?v=EfRRpVB62Ko"
-            },
+            }
+          ]
+        },
+        {
+          "cue": "For #27, jump to 2:33. Watch the sign change when the instructor writes the conjugate. Multiply the denominators and follow the two middle terms as they cancel.",
+          "links": [
             {
-              "name": "Conjugate example",
+              "name": "The Organic Chemistry Tutor · Conjugate example",
               "url": "https://www.youtube.com/watch?v=EfRRpVB62Ko&t=153s"
             }
           ]
@@ -578,18 +583,28 @@ window.studyData = {
           ]
         },
         {
-          "cue": "For #45, watch the substitution chapter at 18:15. For #41–43, jump to cubes at 23:49. For #47, jump to grouping at 26:47. The Organic Chemistry Tutor.",
+          "cue": "For #45, jump to 18:15. Look for the repeated power that becomes a single variable. After factoring, substitute the original power back into each factor.",
           "links": [
             {
-              "name": "Substitution",
+              "name": "The Organic Chemistry Tutor · Substitution",
               "url": "https://www.youtube.com/watch?v=mXvt9OumKH8&t=1095s"
-            },
+            }
+          ]
+        },
+        {
+          "cue": "For #41–43, jump to 23:49. Identify the two cube bases before choosing the signs in the binomial and trinomial.",
+          "links": [
             {
-              "name": "Cubes",
+              "name": "The Organic Chemistry Tutor · Cubes",
               "url": "https://www.youtube.com/watch?v=mXvt9OumKH8&t=1429s"
-            },
+            }
+          ]
+        },
+        {
+          "cue": "For #47, jump to 26:47. Follow the common binomial that appears after the terms are grouped in pairs.",
+          "links": [
             {
-              "name": "Grouping",
+              "name": "The Organic Chemistry Tutor · Grouping",
               "url": "https://www.youtube.com/watch?v=mXvt9OumKH8&t=1607s"
             }
           ]
@@ -822,7 +837,7 @@ window.studyData = {
         "P27"
       ],
       "explanations": [
-        "Questions 54–56 read the discriminant b² − 4ac after putting the equation in standard form. A negative value gives two nonreal complex roots and zero gives one repeated real root. With integer coefficients, a positive perfect square gives two rational roots and a positive nonsquare gives two irrational roots.",
+        "Questions 54–56 read the discriminant b² − 4ac after putting the equation in standard form. The guide calls the two roots for a negative discriminant “imaginary roots.” Each has a nonzero imaginary part. For these integer-coefficient quadratics, zero gives one repeated rational root, a positive perfect square gives two rational roots, and a positive nonsquare gives two irrational roots.",
         "Questions 57–60 choose a method. Isolate a squared term when possible, check for quick factoring, complete the square if it gives a clean expression, or use the quadratic formula. Keep both signs when solving a square equation and simplify radicals exactly. Question 61 turns roots r₁ and r₂ into factors (x − r₁)(x − r₂)."
       ],
       "videos": [
@@ -872,7 +887,7 @@ window.studyData = {
           ]
         }
       ],
-      "warmup": "Write the discriminant formula and describe what its sign tells you.",
+      "warmup": "Fill in the discriminant formula. Use the four printed cases to classify the roots in questions 54–56.",
       "context": ""
     },
     {
@@ -1187,11 +1202,11 @@ window.studyData = {
       "questions": [
         {
           "id": 83,
-          "text": "Evaluate f(7) − 2.",
+          "text": "Evaluate [f(7)] − 2.",
           "directions": "",
           "spans": [
             "Evaluate ",
-            "f(7) − 2",
+            "[f(7)] − 2",
             "."
           ]
         },

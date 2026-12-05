@@ -6,7 +6,7 @@ window.whiteboardVideo = (() => {
       stem: "radicals-1",
       chapters: () => window.radicalVideoChapters,
       voice: () => window.radicalVideoVoice ?? "Samantha",
-      invitation: "Work this one with me on paper. Start by copying the whole square root. We’ll work on 243 first and come back to the exponent.",
+      invitation: "Copy the whole square root. Its bar covers both 243 and a²⁵. To simplify, look for square factors you can take out. Write 243 as 81 · 3 under the bar first.",
       prompts: [
         "Trace the bar with your finger. Which factors are underneath it?",
         "Cover the next line. If 243 is 81 × 3, which factor has a square root you know?",

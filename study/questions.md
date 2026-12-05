@@ -174,7 +174,7 @@ For #75, there is no end behavior as `x → −∞` since the domain starts at 0
 
 | # | Task |
 | --- | --- |
-| 83 | Evaluate `f(7) − 2`. |
+| 83 | Evaluate `[f(7)] − 2`. |
 | 84 | Find `x` if `g(x) = −23`. |
 | 85 | Find `(f − g)(x)`. |
 | 86 | Find `(f · h)(x)`. |

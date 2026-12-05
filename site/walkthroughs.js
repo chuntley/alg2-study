@@ -136,7 +136,14 @@ window.walkthroughs = (() => {
       ["Use i² = −1", "The i² term is real: 16 × (−1) is −16. Combine the two real terms and the two imaginary terms.", "9 − 16 − 24i = −7 − 24i"],
     ], "Draw a 2 × 2 multiplication grid if you tend to miss terms. Replace i² before collecting the real terms.");
 
-  add([25, 26], "Divide by a pure imaginary number", "Write (4 − 6i)/(2i) in a + bi form.",
+  add([25], "Clear i from a one-term denominator", "Write 9/(4i) in standard form.",
+    "The fraction asks what number times 4i gives 9. A factor of i on top and bottom leaves the fraction’s value unchanged.", [
+      ["Multiply by one", "Choose i/i so that the two copies of i in the denominator multiply to i².", "9/(4i) · (i/i) = 9i/(4i²)"],
+      ["Use i² = −1", "Replacing i² makes the denominator negative. Move that sign to the numerator.", "9i/(4i²) = 9i/(−4)", "= −(9/4)i"],
+      ["Check the sign", "Multiply by the original denominator. The two negative signs cancel.", "[−(9/4)i](4i) = −9i²", "= 9"],
+    ], "On #25, multiply 15/(6i) by i/i. What happens to the sign when you replace i²?");
+
+  add([26], "Divide by a pure imaginary number", "Write (4 − 6i)/(2i) in a + bi form.",
     "The final form a + bi has real coefficients. Here the denominator is a single multiple of i, so multiplying by i/i turns it into a real number.", [
       ["Multiply top and bottom by i", "Multiplying by i/i is multiplying by 1. Distribute i through both terms in the numerator.", "(4 − 6i)/(2i) · i/i = (4i − 6i²)/(2i²)"],
       ["Replace each i² by −1", "This makes the denominator −2. In the numerator, −6i² becomes +6.", "(4i − 6i²)/(2i²) = (6 + 4i)/(−2)"],
@@ -151,12 +158,26 @@ window.walkthroughs = (() => {
       ["Separate the two coefficients", "Divide each term by 5 to see a and b.", "−4/5 + (7/5)i"],
     ], "Write the conjugate of your denominator. Multiply the denominator first to check that no i term remains.");
 
-  add([28, 30, 31, 33, 34], "Classify a number after simplifying", "Classify (√36)/4, √7 − √7, and √11.",
+  add([28, 30, 33], "Classify a number after simplifying", "Classify (√36)/4, √7 − √7, and √11.",
     "Name all number sets the simplified value belongs to. A value can fit several sets at once. The nested order is natural, whole, integer, rational, real, then complex. Irrational numbers are real and complex too.", [
       ["Simplify the fraction", "The root covers only 36. Divide 6 by 4. A ratio of integers is rational, and every rational number is real and complex.", "(√36)/4 = 6/4 = 3/2", "Sets: rational, real, complex"],
       ["Simplify before judging the roots", "Two copies of the same value cancel. Zero is whole, and it also belongs to all the larger sets listed here.", "√7 − √7 = 0", "Sets: whole, integer, rational, real, complex"],
       ["Check the remaining radicand", "11 is a positive integer and not a perfect square. Its square root cannot be written as a fraction of integers.", "√11", "Sets: irrational, real, complex"],
     ], "Reduce the entire expression first. For a result that is a whole number, keep moving outward through the larger sets.");
+
+  add([31], "Classify a value inside absolute-value bars", "Simplify |2 − 5²| and name every set it belongs to.",
+    "The bars ask for the distance from zero after you evaluate everything inside. The exponent applies to 5.", [
+      ["Work inside the bars", "Square first, then subtract. Keep the bars while the inside is still being evaluated.", "|2 − 5²| = |2 − 25|", "= |−23|"],
+      ["Find the distance", "From −23 to zero is 23 units.", "|−23| = 23"],
+      ["Name all the sets", "Start with the counting numbers and follow the larger sets in order. You can write 23 as a fraction and as a complex number with imaginary part zero.", "23 = 23/1 = 23 + 0i", "Natural, whole, integer, rational, real, complex"],
+    ], "On #31, square the 4 while keeping both bars on the page. What value do the bars enclose after subtraction?");
+
+  add([34], "Classify a negative square root", "Simplify −√(32/8) and name every set it belongs to.",
+    "The radical bar covers the fraction. The minus sign in front takes the opposite of the principal square root.", [
+      ["Simplify the radicand", "Divide inside the root. Keep the leading minus sign outside.", "−√(32/8) = −√4"],
+      ["Take the root, then its opposite", "The principal square root of 4 is 2. The leading minus gives its opposite.", "√4 = 2", "−√4 = −2"],
+      ["Start at integers and work outward", "A negative integer can be written over 1. It lies in the rational, real and complex sets as well.", "−2 = −2/1 = −2 + 0i", "Integer, rational, real, complex"],
+    ], "On #34, simplify 45/5 under the bar. Where will the minus sign go when you write your next line?");
 
   add([29, 32, 35], "Classify numbers that contain i", "Classify √(−25), 2 + 4i, and (−2i)(3i).",
     "A nonzero i term makes a number nonreal. An expression that contains i can still simplify to a real number, so simplify first.", [
@@ -491,19 +512,33 @@ window.walkthroughs = (() => {
       caption: "The solid boundary is included. The origin lies below it and outside the shaded region.",
     });
 
-  add([83, 84], "Tell an input from an output", "Let f(x) = x² + 3x − 4 and g(x) = x + 2. Find f(5) − 2, then solve g(x) = −9.",
-    "The number inside function parentheses is an input. If the input is given, substitute it. If the output is given, write an equation and solve to find the input.", [
-      ["Substitute the given input into f", "Use 5 everywhere the rule has x. Evaluate the square and the product before adding and subtracting.", "f(5) = (5)² + 3(5) − 4", "= 25 + 15 − 4 = 36"],
-      ["Apply the operation outside f", "The −2 is outside the parentheses and changes the output.", "f(5) − 2 = 36 − 2 = 34"],
-      ["Work backwards from a given output", "For g(x) = −9, replace g(x) with its rule and solve for x. You can check by plugging that input back into g.", "x + 2 = −9 → x = −11", "g(−11) = −11 + 2 = −9"],
-    ], "Before calculating, underline the input if one is given. When only an output is given, use the function rule to set up an equation.");
+  add([83], "Evaluate first, then subtract", "Let f(x) = x² + 3x − 4. Find f(5) − 2.",
+    "The 5 in parentheses is the input. The subtraction outside the parentheses acts on the output.", [
+      ["Substitute into both x positions", "Each x in the rule receives the same input.", "f(5) = (5)² + 3(5) − 4"],
+      ["Find the output", "Square and multiply before adding the terms.", "f(5) = 25 + 15 − 4", "= 36"],
+      ["Apply the outside subtraction", "The question asks for two less than that output.", "f(5) − 2 = 36 − 2", "= 34"],
+    ], "On #83, write f(7) on its own line and substitute 7 in both places. Save the outside subtraction for the next line.");
 
-  add([85, 86, 89], "Combine functions at the same input", "Let f(x) = x² + 3x − 4, g(x) = x + 2, and h(x) = 3 − 2x². Find (f − g)(x), (f · h)(x), and (f + h)(−3).",
-    "The operation between two function names tells you what to do with their outputs at the same x. Subtraction and multiplication apply to the entire rules. An input like −3 goes into both functions.", [
-      ["Subtract using parentheses", "Write g(x) in parentheses so the minus sign goes to both terms. Combine 3x with −x and −4 with −2.", "(f − g)(x) = (x² + 3x − 4) − (x + 2)", "= x² + 3x − 4 − x − 2", "= x² + 2x − 6"],
-      ["Multiply each pair of terms", "Each of the two terms of h multiplies all three terms in f. Write the two partial products and combine like powers.", "(f · h)(x) = (x² + 3x − 4)(3 − 2x²)", "3 times f: 3x² + 9x − 12", "−2x² times f: −2x⁴ − 6x³ + 8x²", "Product: −2x⁴ − 6x³ + 11x² + 9x − 12"],
-      ["Evaluate both functions at the same number", "Use parentheses around −3 before squaring and multiplying. Then add the two outputs.", "f(−3) = (−3)² + 3(−3) − 4 = −4", "h(−3) = 3 − 2(−3)² = −15", "(f + h)(−3) = −4 + (−15) = −19"],
-    ], "Write out both rules with parentheses around them. Apply the operation between the parentheses before simplifying.");
+  add([84], "Find the input from the output", "Let g(x) = x + 2. If g(x) = −9, find x.",
+    "The value −9 is the output. You need the input that produces it.", [
+      ["Write the equation", "Replace g(x) with its rule and keep the given output on the right.", "x + 2 = −9"],
+      ["Undo the addition", "Subtract 2 on both sides to leave x alone.", "x = −9 − 2", "x = −11"],
+      ["Test the input", "Put −11 back into the original rule and compare its output with the given value.", "g(−11) = −11 + 2", "= −9"],
+    ], "On #84, set the rule x + 1 equal to the given output. Which operation leaves x alone?");
+
+  add([85], "Subtract two function rules", "Let f(x) = x² + 3x − 4 and g(x) = x + 2. Find (f − g)(x).",
+    "At the same input x, subtract the entire output of g from the output of f.", [
+      ["Write both rules", "Put parentheses around g(x) to show which terms are being subtracted.", "(f − g)(x) = f(x) − g(x)", "= (x² + 3x − 4) − (x + 2)"],
+      ["Distribute the minus sign", "Taking away x + 2 subtracts both the x and the 2.", "= x² + 3x − 4 − x − 2"],
+      ["Collect like terms", "Combine the x terms and the constants. Keep the squared term.", "(f − g)(x) = x² + 2x − 6"],
+    ], "For the subtraction #85, put the whole rule x + 1 in parentheses after the minus sign.");
+
+  add([86], "Multiply two function rules", "Let f(x) = x² + 3x − 4 and h(x) = 3 − 2x². Find (f · h)(x).",
+    "The filled dot asks for a product. At each x, multiply the two outputs.", [
+      ["Write the factors", "Keep each polynomial together inside its own parentheses.", "(f · h)(x) = (x² + 3x − 4)(3 − 2x²)"],
+      ["Distribute each term of h", "Multiply 3 by every term of f. Do the same with −2x², keeping the sign of each product.", "3(x² + 3x − 4) = 3x² + 9x − 12", "−2x²(x² + 3x − 4) = −2x⁴ − 6x³ + 8x²"],
+      ["Add the partial products", "Only 8x² and 3x² have the same power. Add them and write the result in descending powers.", "(f · h)(x) = −2x⁴ − 6x³ + (8 + 3)x² + 9x − 12", "= −2x⁴ − 6x³ + 11x² + 9x − 12"],
+    ], "On #86, write the product of the two rules. Make one row for 15 times f(x) and another for −2x² times f(x).");
 
   add([87], "Divide functions and identify excluded inputs", "Let f(x) = x² + 3x − 4 and g(x) = x + 2. Simplify (g/f)(x) and list its excluded inputs.",
     "Read g/f in order. Put the rule for g on top and the rule for f on the bottom. Find every input that makes the denominator zero.", [
@@ -512,12 +547,27 @@ window.walkthroughs = (() => {
       ["Check for a shared factor", "The numerator x + 2 differs from both denominator factors, so leave the factors in place. A shared x term on its own cannot be canceled.", "(x + 2)/((x + 4)(x − 1))", "Restrictions: x ≠ −4 and x ≠ 1"],
     ], "Write the guide quotient as a fraction and find the original denominator zeros before simplifying.");
 
-  add([88, 90], "Compose functions by working inside out", "Let f(x) = x² + 3x − 4, g(x) = x + 2, and h(x) = 3 − 2x². Find (h ∘ g)(x) and g(f(3)).",
-    "The small circle means composition: the output from the inside function becomes the input to the outside function. It is different from multiplying the two outputs.", [
-      ["Rewrite the circle as nested parentheses", "h ∘ g means h of g. g takes the input first, even though h appears first in the written expression.", "(h ∘ g)(x) = h(g(x))"],
-      ["Substitute the whole inside rule", "Replace x in h with the full expression x + 2. Square the binomial first. Then distribute −2 to all three terms in the result.", "h(g(x)) = 3 − 2(x + 2)²", "= 3 − 2(x² + 4x + 4)", "= −2x² − 8x − 5"],
-      ["Handle a numerical composition one function at a time", "For g(f(3)), evaluate f(3) first. Its output becomes g’s input.", "f(3) = 3² + 3(3) − 4 = 14", "g(f(3)) = g(14) = 14 + 2 = 16"],
-    ], "Circle the innermost function. Write its output on the first line, then substitute it into the outside function.");
+  add([88], "Put one rule inside another", "Let g(x) = x + 2 and h(x) = 3 − 2x². Find (h ∘ g)(x).",
+    "The open circle means composition. Start with x, apply g, then give the whole output of g to h.", [
+      ["Write the nested functions", "The rule on the right of the circle takes x first.", "(h ∘ g)(x) = h(g(x))", "= h(x + 2)"],
+      ["Replace the input of h", "Its rule squares the input, so put parentheses around the entire expression.", "h(x + 2) = 3 − 2(x + 2)²"],
+      ["Expand the square", "Multiply two copies of the binomial. Keep the middle terms.", "(x + 2)² = (x + 2)(x + 2)", "= x² + 4x + 4"],
+      ["Simplify the outside rule", "Multiply all three terms by −2 and combine the constants.", "(h ∘ g)(x) = 3 − 2(x² + 4x + 4)", "= −2x² − 8x − 5"],
+    ], "On #88, write h(g(x)) and replace g(x) first. Which whole expression gets squared in h?");
+
+  add([89], "Add two outputs at a negative input", "Let f(x) = x² + 3x − 4 and h(x) = 3 − 2x². Find (f + h)(−3).",
+    "The plus sign adds the two outputs. Both functions receive the same input, −3.", [
+      ["Write the two evaluations", "Keep parentheses around the negative input when substituting.", "(f + h)(−3) = f(−3) + h(−3)"],
+      ["Find each output", "Squaring −3 gives 9. The coefficient −2 in h multiplies that square.", "f(−3) = (−3)² + 3(−3) − 4", "= 9 − 9 − 4 = −4", "h(−3) = 3 − 2(−3)²", "= 3 − 18 = −15"],
+      ["Add", "Both outputs are negative, so their sum is farther below zero.", "(f + h)(−3) = −4 + (−15)", "= −19"],
+    ], "On #89, write f(−2) + h(−2). Find each output on a separate line before adding.");
+
+  add([90], "Pass a number through two functions", "Let f(x) = x² + 3x − 4 and g(x) = x + 2. Find g(f(3)).",
+    "The inner parentheses tell you where 3 goes. The output of f becomes the input of g.", [
+      ["Evaluate the inner function", "Use 3 in both x positions of f.", "f(3) = 3² + 3(3) − 4", "= 9 + 9 − 4 = 14"],
+      ["Use that output as the next input", "Now replace f(3) inside g with its value.", "g(f(3)) = g(14)"],
+      ["Evaluate the outer function", "The rule for g adds 2 to the input it receives.", "g(14) = 14 + 2", "= 16"],
+    ], "On #90, calculate f(8) first. Write g with that result in parentheses before applying its rule.");
 
   return examples;
 })();

@@ -47,7 +47,8 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 - **Watch for reducing a large exponent mod 4.** [Khan Academy · Powers of the imaginary unit](https://www.khanacademy.org/math/math-1-2-3/algebra2/introduction-to-complex-numbers-algebra-2/v/calculating-i-raised-to-arbitrary-exponents)
 - **Watch for replacing the product of two imaginary terms using `i² = −1`.** [Khan Academy · Multiplying complex numbers](https://www.khanacademy.org/math/math2/xe2ae2386aa2e13d6%3Acomplex/xe2ae2386aa2e13d6%3Acomplex-mul/v/multiplying-complex-numbers)
-- **For #25–26, start with division by a pure imaginary number. For #27, jump to 2:33.** The captions show where the example switches to a denominator with two terms, changes the sign of its imaginary term, and uses cancellation to make the denominator real. [The Organic Chemistry Tutor · Opening example](https://www.youtube.com/watch?v=EfRRpVB62Ko) · [Conjugate example](https://www.youtube.com/watch?v=EfRRpVB62Ko&t=153s)
+- **For #25–26, start with the one-term denominator.** Watch what happens to the denominator when you multiply it by i. Apply the same multiplier to the numerator. [The Organic Chemistry Tutor · Opening example](https://www.youtube.com/watch?v=EfRRpVB62Ko)
+- **For #27, jump to 2:33.** Watch the sign change when the instructor writes the conjugate. Multiply the denominators and follow the two middle terms as they cancel. [The Organic Chemistry Tutor · Conjugate example](https://www.youtube.com/watch?v=EfRRpVB62Ko&t=153s)
 - Class references · [4.4 Powers of i](normalized/unit-4.md#lesson-44), [4.5 Complex operations](normalized/unit-4.md#lesson-45), [4.6 Complex division](normalized/unit-4.md#lesson-46). Try P08–P11.
 
 ## Classifying numbers and properties
@@ -67,7 +68,9 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 - **For #40, identify the two squares after removing the common factor.** [Khan Academy · Difference of squares](https://www.khanacademy.org/math/engageny-alg2/alg2-1/alg2-1b-factorization/v/factoring-difference-of-squares)
 - **For #41 and #43, see where the cube bases go and which middle term gets a minus sign.** [Khan Academy · Sum of cubes](https://www.youtube.com/watch?v=Touv2APcBRw)
 - **For #44, watch how the first and last terms are squares and how the middle term confirms the repeated factor.** [Khan Academy · Factoring perfect squares](https://www.khanacademy.org/math/get-ready-for-algebra-ii/x6e4201668896ef07%3Aget-ready-for-polynomial-operations-and-complex-numbers/x6e4201668896ef07%3Afactoring-quadratics-with-perfect-squares/v/factoring-perfect-square-trinomials)
-- **For #45, watch the substitution chapter at 18:15. For #41–43, jump to cubes at 23:49. For #47, jump to grouping at 26:47.** [Substitution](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1095s) · [Cubes](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1429s) · [Grouping](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1607s) · The Organic Chemistry Tutor
+- **For #45, jump to 18:15.** Look for the repeated power that becomes a single variable. After factoring, substitute the original power back into each factor. [The Organic Chemistry Tutor · Substitution](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1095s)
+- **For #41–43, jump to 23:49.** Identify the two cube bases before choosing the signs in the binomial and trinomial. [The Organic Chemistry Tutor · Cubes](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1429s)
+- **For #47, jump to 26:47.** Follow the common binomial that appears after the terms are grouped in pairs. [The Organic Chemistry Tutor · Grouping](https://www.youtube.com/watch?v=mXvt9OumKH8&t=1607s)
 - Class references · [5.2 Factoring polynomials](normalized/unit-5.md#lesson-52), [Factoring brochure](normalized/unit-5.md#factoring-brochure). Try P14–P18.
 
 ## Polynomial division
@@ -89,7 +92,7 @@ For a video, jump to the linked chapter or look for the described step. The cue 
 
 ## Quadratic equations
 
-**Questions 54–56** read the discriminant `b² − 4ac` after putting the equation in standard form. A negative value gives two nonreal complex roots and zero gives one repeated real root. With integer coefficients, a positive perfect square gives two rational roots and a positive nonsquare gives two irrational roots.
+**Questions 54–56** read the discriminant `b² − 4ac` after putting the equation in standard form. The guide calls the two roots for a negative discriminant “imaginary roots.” Each has a nonzero imaginary part. For these integer-coefficient quadratics, zero gives one repeated rational root, a positive perfect square gives two rational roots, and a positive nonsquare gives two irrational roots.
 
 **Questions 57–60** choose a method. Isolate a squared term when possible, check for quick factoring, complete the square if it gives a clean expression, or use the quadratic formula. Keep both signs when solving a square equation and simplify radicals exactly. **Question 61** turns roots `r₁` and `r₂` into factors `(x − r₁)(x − r₂)`.
 

@@ -10,7 +10,7 @@ LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 WARMUPS = {
     2: "Recall i, i², i³, and i⁴.",
     4: "Write the difference of squares, sum of cubes, and difference of cubes formulas.",
-    7: "Write the discriminant formula and describe what its sign tells you.",
+    7: "Fill in the discriminant formula. Use the four printed cases to classify the roots in questions 54–56.",
     10: "Sketch the linear, absolute-value, quadratic, cubic, square-root, and cube-root parent functions.",
 }
 DIRECTIONS = {
@@ -81,8 +81,6 @@ for index, ((title, lesson), (question_title, question_text), (_, practice_text)
                 if line.rsplit(")", 1)[-1].startswith(". "):
                     description = line[2:]
                 cue = plain(description)
-                if line.endswith("· The Organic Chemistry Tutor"):
-                    cue += " The Organic Chemistry Tutor."
                 videos.append({"cue": cue, "links": [{"name": name, "url": url} for name, url in links]})
         elif line:
             explanations.append(plain(line))

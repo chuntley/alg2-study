@@ -195,10 +195,24 @@ window.makePractice = function makePractice(question) {
     `Divide x³ + ${n + k}x²${signed(n * k - m, "x")} − ${n * m + k} by x + ${n}. Give the quotient and remainder.`,
     `Subtract x²(x + ${n}) first. The leading term left is ${k}x², so write +${k}x in the quotient. Subtract ${k}x(x + ${n}) to leave −${m}x, then bring down −${n * m + k}. Subtract −${m}(x + ${n}). The quotient is x² + ${k}x − ${m}, with remainder −${k}. Multiply the divisor by the quotient and add the remainder to check.`
   );
-  if (question === 49) return result(
-    `Divide x⁴ − ${n * n}x² − ${m}x + ${k} by x − ${n}. Give the quotient and remainder.`,
-    `Write a zero in the cubic column. The quotient is x³ + ${n}x² − ${m}. The remainder is ${k - n * m}.`
-  );
+  if (question === 49) {
+    const coefficients = [1, 0, -n * n, -m, k];
+    const products = [""], sums = [coefficients[0]];
+    for (const coefficient of coefficients.slice(1)) {
+      const product = n * sums.at(-1);
+      products.push(product);
+      sums.push(coefficient + product);
+    }
+    return {
+      prompt: `Divide x⁴ − ${n * n}x² − ${m}x + ${k} by x − ${n}. Give the quotient and remainder.`,
+      answer: `Use ${n} on the left because x − ${n} vanishes there. Keep the zero in the cubic column. Bring down 1, then multiply each bottom entry by ${n} and add in the next column. Read the first four bottom entries as coefficients starting at x³. The quotient is x³ + ${n}x² − ${m}. The remainder is ${sums.at(-1)}.`,
+      table: {
+        label: "Synthetic division work",
+        columns: ["", "x⁴", "x³", "x²", "x", "1"],
+        rows: [["Dividend", ...coefficients], [`Multiply by ${n}`, ...products], ["Bottom row", ...sums]],
+      },
+    };
+  }
   if (question === 50) {
     const offset = 2 * k + 1;
     const distance = 4 * n + offset;
@@ -210,7 +224,7 @@ window.makePractice = function makePractice(question) {
     return result(`Solve and check −3|2x − ${n}| + ${k} = ${k - 3 * m}.`, `Isolate the bars, then set 2x − ${n} equal to ${m} and −${m}. The solutions are ${fraction(n - m, 2)} and ${fraction(n + m, 2)}. For both, the absolute value is ${m}, so the original left side is ${k - 3 * m}.`);
   }
   if (question <= 53) return question === 52
-    ? result(`Solve |x + ${n}| ≤ ${m}. Graph the answer on a number line and write interval notation.`, `Shade between the included endpoints. [−${n + m}, ${m - n}]`)
+    ? result(`Solve |x + ${n}| ≤ ${m}. Graph the answer on a number line and write interval notation.`, `The inside must be between −${m} and ${m}, inclusive. Write −${m} ≤ x + ${n} ≤ ${m}. Subtract ${n} from all three parts to get −${n + m} ≤ x ≤ ${m - n}. Draw filled dots at the endpoints and shade between them. [−${n + m}, ${m - n}]`)
     : result(`Solve −2|2x − ${n}| < −${2 * m}. Graph the answer on a number line and write interval notation.`, `Divide by −2 and flip the sign, then solve 2x − ${n} < −${m} or 2x − ${n} > ${m}. Shade outward from the open endpoints. (−∞, ${fraction(n - m, 2)}) ∪ (${fraction(n + m, 2)}, ∞)`);
   if (question <= 56) {
     const variants = {

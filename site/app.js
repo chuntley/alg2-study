@@ -24,7 +24,7 @@ try {
 
 let current = questionById.get(state.last);
 let activeView;
-let helpMode = state.last === 1 ? "example" : "understand";
+let helpMode = "understand";
 let practiceItem = null;
 let answerVisible = false;
 let focusQuestion = false;
@@ -74,7 +74,9 @@ const practiceMoves = new Map([
   [[77, 78], "Replace the inequality sign with an equals sign to get the V-shaped boundary. Find its vertex and a point on each arm.", "Use dashes for a strict inequality and a solid line when equality is included. Substitute a point off the boundary to decide which side to shade."],
   [[83], "Put the given input in parentheses everywhere x appears in f. Finish the square before adding or subtracting.", "After finding f at that input, look outside the function notation and perform the remaining subtraction."],
   [[84], "The question gives the output of g. Write the formula for g(x) on one side and that output on the other.", "Solve for the missing input. Put your value back into g to see whether it produces the given output."],
-  [[85, 86, 89], "Write both function rules with parentheses. The operation between their names tells you what to do with the two outputs.", "For subtraction, change both signs in the second group. For multiplication, distribute every term. If a number is given, use that same input in both functions."],
+  [[85], "Write f(x) minus the entire rule for g(x) in parentheses.", "Distribute the minus sign to both terms of g, then combine like terms."],
+  [[86], "The filled dot asks for a product. Write the two rules side by side in parentheses.", "Make one row for each term of h times the whole rule for f. Add the rows by matching powers of x."],
+  [[89], "Write f and h separately with the given negative input in both pairs of parentheses.", "Square the input in parentheses. Finish each evaluation, then add the two outputs."],
   [[87], "Write the first function as the numerator and the second as the denominator. Factor the original denominator.", "Set each denominator factor equal to zero and exclude those inputs. Any common factor may cancel only after its original restriction is recorded."],
   [[88], "Start at the innermost function. Write its output before touching the outside rule.", "Substitute that entire output in parentheses everywhere the outer function uses its input. Square a binomial before combining terms."],
   [[90], "Find the numerical input inside the innermost parentheses and evaluate that function first.", "Use the single number you just found as the input of the outer function. Check that you applied the two rules in the printed order."],
@@ -82,7 +84,7 @@ const practiceMoves = new Map([
 
 const firstMoves = {
   1: "Write 243 ÷ 3 = 81. Since 81 = 9 × 9, rewrite the question as √(81 · 3a²⁵). Take the square root of 81 on your next line.",
-  3: "Divide the radicands under one fourth root, then look for fourth powers. Which variable exponents can you subtract?",
+  3: "Write 2a²b > 0 for the denominator and 32a¹³b⁵ ≥ 0 for the numerator. Which signs of a and b allow both?",
   8: "Use the denominator’s conjugate, 5 + √3. What do the two middle terms do when you multiply the denominators?",
   20: "Circle pairs of i factors. Each pair is i² = −1. How many pairs fit into 49, and what is left?",
   27: "The denominator is 7 − i. Multiply both parts of the fraction by 7 + i, then replace i² with −1.",
@@ -104,9 +106,9 @@ const firstMoves = {
   62: "Write 27 as 3³. Match x³ − 3³ with the difference-of-cubes pattern before trying to solve.",
   63: "Group the cubic and squared terms, then the linear and constant terms. The same binomial appears in both groups.",
   64: "Set each factor equal to zero. The exponent on that factor tells you whether the graph crosses or turns.",
-  68: "Both sides are principal square roots. Equate the radicands, then check that both are defined at your candidate.",
+  68: "Write −7 − 4m ≥ 0 and 2m + 11 ≥ 0. Find the inputs the two roots allow in common.",
   69: "Since the left side is a principal square root, the right side must be ≥ 0. After squaring, test each candidate in the original.",
-  74: "In Desmos, locate the two turning points. Use their x-values to mark where the graph changes direction.",
+  74: "Substitute x = 1 and x = 2 into the cubic to start your table. Plot the points, then check the turns on the graph in Desmos.",
   75: "Start at x = 0, the first allowed input. Find its y-value before choosing another point.",
   76: "Set x + 3 equal to zero to find the center. The minus sign outside the root reflects the parent curve.",
   77: "Write y = |x − 4| − 1 to find the boundary. Set x − 4 equal to zero, then plug in that x to get the vertex’s y-coordinate.",
@@ -152,24 +154,22 @@ function renderNavigation(topic) {
   const matching = id
     ? topics.filter((option) => option.questions.some((q) => q.id === Number(id[1])))
     : topics.filter((option) => (option.title + " " + option.originalTitle).toLowerCase().includes(search));
-  elements["topic-list"].innerHTML = matching.length ? matching.map((option) => {
-    const first = option.questions[0].id;
-    const last = option.questions.at(-1).id;
-    const target = id ? Number(id[1]) : first;
-    return `<a class="topic-link" href="#question-${target}" ${option === topic ? 'aria-current="true"' : ""}>${scrub(option.title)} <span class="topic-range">${first}–${last}</span></a>`;
-  }).join("") : `<p class="empty">${id ? "That question is outside the assigned review." : "No matching topic. Try a question number."}</p>`;
+  const topicList = elements["topic-list"];
+  if (Number(id?.[1]) === 85) {
+    topicList.innerHTML = `<a class="topic-link" data-printed-number-choice href="#question-85">First #85 · Subtract (f − g)(x)</a>
+      <a class="topic-link" data-printed-number-choice href="#question-87">Second #85 · Divide (g/f)(x)</a>`;
+  } else {
+    topicList.innerHTML = matching.length ? matching.map((option) => {
+      const first = option.questions[0].id;
+      const last = option.questions.at(-1).id;
+      const target = id ? Number(id[1]) : first;
+      return `<a class="topic-link" href="#question-${target}" ${option === topic ? 'aria-current="true"' : ""}>${scrub(option.title)} <span class="topic-range">${first}–${last}</span></a>`;
+    }).join("") : `<p class="empty">${id ? "That question is outside the assigned review." : "No matching topic. Try a question number."}</p>`;
+  }
   const completed = new Set(state.reviewed).size;
   elements["progress-summary"].innerHTML = `
     <div class="progress-track" aria-hidden="true"><span style="width:${completed / questions.length * 100}%"></span></div>
     <span>${completed} of ${questions.length} reviewed</span>`;
-}
-
-function relevantExplanations(topic) {
-  const matching = topic.explanations.filter((line) => {
-    const groups = [...line.matchAll(/(?:Questions?\s+|#)(\d+)(?:–(\d+))?/gi)];
-    return groups.some(([, first, last]) => current.id >= Number(first) && current.id <= Number(last || first));
-  });
-  return [...matching, ...topic.explanations.filter((line) => !matching.includes(line))];
 }
 
 function videoResources(topic) {
@@ -188,13 +188,6 @@ function videoResources(topic) {
   return primary.length
     ? list(primary) + (more.length ? `<details class="written-walkthrough"><summary>More resources for this topic</summary>${list(more)}</details>` : "")
     : list(more);
-}
-
-function getHint(topic) {
-  if (practiceItem) return practiceMoves.get(current.id).first;
-  if (firstMoves[current.id]) return firstMoves[current.id];
-  const text = relevantExplanations(topic)[0];
-  return text.split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0, 2).join(" ");
 }
 
 function formatMath(text) {
@@ -253,10 +246,7 @@ function workedExample(example) {
   </article>`;
 }
 
-function moreGuidance(topic, firstMove, specificGuidance) {
-  const hint = specificGuidance ? firstMoves[current.id] : getHint(topic);
-  const guidance = specificGuidance ?? (practiceItem ? [practiceMoves.get(current.id).next] : relevantExplanations(topic));
-  const paragraphs = [...new Set([hint, ...guidance])].filter(text => text && text !== firstMove);
+function moreGuidance(paragraphs) {
   return `<details class="written-walkthrough more-guidance">
     <summary>More guidance</summary>
     ${paragraphs.map(text => `<p>${formatMath(text)}</p>`).join("")}
@@ -270,7 +260,7 @@ function renderHelp(topic) {
   const original = !practiceItem && example.original;
   let content;
   if (helpMode === "understand" && guideLesson) {
-    const guidance = moreGuidance(topic, guideLesson.intro, [guideLesson.steps[0][1]]);
+    const guidance = moreGuidance([firstMoves[current.id], guideLesson.steps[0][1]].filter(text => text && text !== guideLesson.intro));
     const board = window.whiteboardVideo.has(current.id)
       ? window.whiteboardVideo.render(current.id, guidance)
       : `<div class="question-explainer"><h4>What to write first</h4><p>${scrub(guideLesson.intro)}</p></div>${guidance}`;
@@ -296,37 +286,29 @@ function renderHelp(topic) {
         ${graph ? `<figure class="guide-plot"><img src="site/media/guide-${current.id}-graph.png" alt="${scrub(graph)}"></figure>` : ""}
       </details>`;
   } else if (helpMode === "understand" && original) {
-    content = `${window.whiteboardVideo.render(current.id, moreGuidance(topic, undefined, original.guidance))}
+    content = `${window.whiteboardVideo.render(current.id, moreGuidance([firstMoves[current.id], ...(original.guidance ?? topic.explanations)]))}
       <details class="written-walkthrough">
         <summary>${scrub(original.title)}</summary>
         ${renderSteps(original.steps, original.pointTable)}
         ${current.id === 77 ? '<figure class="guide-plot"><img src="site/media/inequality-77-graph.png" alt="A dashed V with vertex (4, −1). At each x, the shading lies below the dashed boundary and includes the origin. The point (4, 0) is outside the shaded area."></figure>' : ""}
       </details>`;
+  } else if (helpMode === "understand" && !practiceItem && current.id === 1) {
+    content = `${window.whiteboardVideo.render(1, moreGuidance([firstMoves[1], "Now split a²⁵ into pairs of equal factors. How many pairs fit, and how many copies of a are left?"]))}
+      <details class="written-walkthrough self-paced-notebook">
+        <summary>Step through the notebook yourself</summary>
+        ${window.radicalsSlides.render()}
+      </details>
+      ${window.radicalsSlides.writtenSolution()}
+      <div class="reference-links">
+        ${external("https://openstax.org/books/elementary-algebra-2e/pages/9-2-simplify-square-roots#fs-id1169596377846", "See the number and variable steps together · OpenStax, Example 9.16")}
+        ${external("https://www.purplemath.com/modules/radicals.htm", "See how pairs come out of a square root · Purplemath")}
+      </div>`;
   } else if (helpMode === "understand") {
-    const firstMove = practiceItem ? practiceMoves.get(current.id).first : (firstMoves[current.id] || example.transfer);
-    content = `<div class="question-explainer">
-      ${practiceItem ? `<h4>What to write first</h4>` : `<h4>What is this asking?</h4>
-        <p>The square-root bar covers all of 243a²⁵. The 25 means there are 25 factors of a. Simplifying means writing the same value with as few factors as possible left under the bar. Start with the number, then look for pairs among the letters.</p>
-        <h4>What to write first</h4>`}
-      <p>${scrub(firstMove)}</p>
-    </div>
-    ${moreGuidance(topic, firstMove)}`;
+    const { first, next } = practiceMoves.get(current.id);
+    content = `<div class="question-explainer"><h4>What to write first</h4><p>${scrub(first)}</p></div>
+      ${moreGuidance([next])}`;
   } else if (helpMode === "example") {
-    content = current.id === 1 && !practiceItem
-      ? `${window.whiteboardVideo.render(current.id)}
-        <details class="written-walkthrough self-paced-notebook">
-          <summary>Step through the notebook yourself</summary>
-          ${window.radicalsSlides.render()}
-        </details>
-        <details class="written-walkthrough">
-          <summary>Read a similar worked example · √(432x⁹)</summary>
-          ${workedExample(example)}
-        </details>
-        <div class="reference-links">
-          ${external("https://openstax.org/books/elementary-algebra-2e/pages/9-2-simplify-square-roots#fs-id1169596377846", "See the number and variable steps together · OpenStax, Example 9.16")}
-          ${external("https://www.purplemath.com/modules/radicals.htm", "See how pairs come out of a square root · Purplemath")}
-        </div>`
-      : workedExample(example);
+    content = workedExample(example);
   } else {
     content = window.conceptReview.skillLink(current.id) + videoResources(topic);
   }
@@ -377,7 +359,9 @@ function renderStudy() {
         ${directions ? `<p class="question-note">${scrub(directions)}</p>` : ""}
         ${qNote ? `<p class="question-note">${qNote}</p>` : ""}
         <p class="equation${spans ? " written-prompt" : ""}">${equationMarkup}</p>
-        ${answerVisible && practiceItem ? `<p class="practice-check"><strong>Answer check</strong><br>${formatMath(practiceItem.answer)}</p>` : ""}
+        ${answerVisible && practiceItem ? `<div class="practice-check"><strong>Answer check</strong><br>${formatMath(practiceItem.answer)}
+          ${practiceItem.table ? workTable(practiceItem.table.label, practiceItem.table.columns, practiceItem.table.rows) : ""}
+        </div>` : ""}
         <div class="work-actions">
           ${practiceItem
             ? `<button class="button soft" data-action="generate">${icon("repeat")} Another problem</button>
@@ -448,7 +432,7 @@ function renderRoute() {
       persist();
       practiceItem = null;
       answerVisible = false;
-      helpMode = current.id === 1 ? "example" : "understand";
+      helpMode = "understand";
       if (current.id === 1) window.radicalsSlides.reset();
     }
     renderStudy();
@@ -492,6 +476,11 @@ elements["question-query"].addEventListener("input", () => {
 });
 elements["question-search"].addEventListener("submit", (event) => {
   event.preventDefault();
+  const choice = elements["topic-list"].querySelector("[data-printed-number-choice]");
+  if (choice) {
+    choice.focus();
+    return;
+  }
   elements["topic-list"].querySelector("a")?.click();
 });
 
@@ -519,7 +508,7 @@ document.addEventListener("click", (event) => {
   const action = button.dataset.action;
   if (action === "open-whiteboard") {
     if (!document.getElementById("whiteboard-title")) {
-      helpMode = current.id === 1 ? "example" : "understand";
+      helpMode = "understand";
       renderStudy();
     }
     const title = document.getElementById("whiteboard-title");
