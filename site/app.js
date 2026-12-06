@@ -253,10 +253,13 @@ function questionMediaStem(id) {
   return ({1: "radicals-1", 50: "absolute-50", 62: "polynomial-62", 77: "inequality-77"})[id] || `guide-${id}`;
 }
 
+const whiteboardMediaVersion = "paced-1";
+
 function whiteboardMedia(stem, label, voice) {
   const media = `site/media/${stem}`;
+  const videoUrl = `${media}.mp4?v=${whiteboardMediaVersion}`;
   return `<video controls playsinline preload="metadata" aria-label="${scrub(label)}"
-    poster="${media}-poster.png" src="${media}.mp4"><a href="${media}.mp4">Open the narrated video</a></video>
+    poster="${media}-poster.png" src="${videoUrl}"><a href="${videoUrl}">Open the narrated video</a></video>
     <div class="whiteboard-captions" hidden><span></span></div>
     <p class="loading-indicator" data-chapters-loading role="status" hidden>Loading chapters…</p>
     <button type="button" class="button" data-retry-chapters hidden>Retry loading chapters</button>
@@ -264,7 +267,7 @@ function whiteboardMedia(stem, label, voice) {
       <p role="status"></p>
       <button type="button" class="button" data-retry-video>Retry video</button>
     </div>
-    <p class="voice-credit">AI-generated narration${voice ? ` · ${scrub(voice)}` : ""} · <a href="${media}.mp4">Open video file</a></p>`;
+    <p class="voice-credit">AI-generated narration${voice ? ` · ${scrub(voice)}` : ""} · <a href="${videoUrl}">Open video file</a></p>`;
 }
 
 function questionWhiteboard(id, guidance) {

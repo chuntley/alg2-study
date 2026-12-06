@@ -95,7 +95,7 @@ window.whiteboardVideo = (() => {
   function loadCues(stem) {
     if (!cueRequests.has(stem)) {
       const script = document.createElement("script");
-      script.src = `site/media/${stem}-cues.js`;
+      script.src = `site/media/${stem}-cues.js?v=${whiteboardMediaVersion}`;
       const request = new Promise(resolve => {
         script.onload = resolve;
         script.onerror = () => {

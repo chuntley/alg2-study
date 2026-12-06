@@ -154,7 +154,7 @@ ACTIONS = {
 }
 
 
-def render_graph_cue(encoder, board, chapter, row, frames, cue):
+def render_graph_cue(output, board, chapter, row, frames, cue):
     step = chapter*3 + row
     entries = WRITING[step]
     letters = []
@@ -201,7 +201,7 @@ def render_graph_cue(encoder, board, chapter, row, frames, cue):
             graph(frame,step,t)
             previous = pixels(frame)
             last_time = t
-        encoder.stdin.write(previous)
+        output.write(previous)
     # The exporter takes its poster from this board; subsequent frames repaint the grid.
     if step==1:
         graph(board,step,1)

@@ -25,6 +25,8 @@ MEDIA = SITE / 'media'
 SIZE = (1024, 576)
 FPS = 20
 RATE = 24000
+STEP_HOLD_SECONDS = 3
+SENTENCE_HOLD_SECONDS = 1.4
 SCALE = 2
 PAPER = '#fcfbf6'
 COLORS = {'ink': '#20343a', 'green': '#11645a', 'note': '#235e91'}
@@ -70,7 +72,7 @@ def ink_between(draw, segments, distances, start, end, color):
             draw.ellipse((x-r, y-r, x+r, y+r), fill=color)
 
 
-def encode_board(encoder, board, paths, color, frames, write_frames):
+def encode_board(output, board, paths, color, frames, write_frames):
     segments, distances = geometry(paths)
     draw = ImageDraw.Draw(board)
     length = distances[-1]
@@ -79,9 +81,9 @@ def encode_board(encoder, board, paths, color, frames, write_frames):
         ink_between(draw, segments, distances, length*i/write_frames,
                     length*(i+1)/write_frames, color)
         rgb = board.resize(SIZE, Image.Resampling.LANCZOS).tobytes()
-        encoder.stdin.write(rgb)
+        output.write(rgb)
     for _ in range(frames-write_frames):
-        encoder.stdin.write(rgb)
+        output.write(rgb)
 
 
 QUESTIONS = [
@@ -127,7 +129,7 @@ def pause_frame(cue, phrase, fallback, frames):
     return round(frames*fallback)
 
 
-def animate_nine(encoder, board, line, frames, cue):
+def animate_nine(output, board, line, frames, cue):
     # One copy of the matched 9s goes in front. The whole 81 remains visible on the previous line.
     motion = round(1.4 * FPS)
     travel = max(FPS, pause_frame(cue, 'write nine', .28, frames))
@@ -138,7 +140,7 @@ def animate_nine(encoder, board, line, frames, cue):
     tail = layout('√{3a^{25}}', root_x, 405, 4.45, 360)
     pair_mark = [([(229, 269), (296, 271), (374, 268)], 2.3),
                  ([(121, 365), (154, 367), (189, 364)], 2.3)]
-    encode_board(encoder, board, pair_mark + prefix, green, travel, min(travel, FPS))
+    encode_board(output, board, pair_mark + prefix, green, travel, min(travel, FPS))
     nine = glyph_stamp('9', green, 4.45)
     for j in range(motion):
         t = j / (motion - 1)
@@ -149,20 +151,20 @@ def animate_nine(encoder, board, line, frames, cue):
         y = 231 + (405 - 231) * down
         moving = board.copy()
         stamp_at(moving, nine, x-4, y-4-4.45*3)
-        encoder.stdin.write(pixels(moving))
+        output.write(pixels(moving))
     strokes, lengths = geometry(digit)
     ink_between(ImageDraw.Draw(board), strokes, lengths, 0, lengths[-1], green)
     still = pixels(board)
     for _ in range(leftover - travel - motion):
-        encoder.stdin.write(still)
+        output.write(still)
     notes = margin_note(line, 405)
     remaining = frames - leftover
     tail_frames = min(remaining//2, 2*FPS)
-    encode_board(encoder, board, tail, green, tail_frames, tail_frames)
-    encode_board(encoder, board, notes, COLORS['note'], remaining-tail_frames, 2*FPS)
+    encode_board(output, board, tail, green, tail_frames, tail_frames)
+    encode_board(output, board, notes, COLORS['note'], remaining-tail_frames, 2*FPS)
 
 
-def animate_groups(encoder, board, line, frames, cue):
+def animate_groups(output, board, line, frames, cue):
     # Show all 25 factors first. Animate the *same* factors to their destinations.
     split = pause_frame(cue, 'now split', .66, frames)
     spare = pause_frame(cue, 'one left over', .32, frames)
@@ -209,7 +211,7 @@ def animate_groups(encoder, board, line, frames, cue):
                 mark(draw, [(x, 405), (x+1, 413), (x+225, 414), (x+226, 405)], note)
                 stamp_at(frame, group_label, x+36, 419)
             stamp_at(frame, spare_label, 864, 419)
-        encoder.stdin.write(pixels(frame))
+        output.write(pixels(frame))
     return frame
 
 
@@ -220,7 +222,7 @@ def margin_note(line, y):
     return strokes
 
 
-def write_line(encoder, board, line, row, frames, chapter):
+def write_line(output, board, line, row, frames, chapter):
     y = 123 + row * 94
     # Keep the equals signs in the margin when one line continues the previous line.
     x = 46 if line.math.startswith('=') else 84
@@ -228,9 +230,9 @@ def write_line(encoder, board, line, row, frames, chapter):
     notes = margin_note(line, y)
     color = COLORS['green'] if (chapter, row) in {(1, 3), (2, 3), (3, 2), (4, 3)} else COLORS['ink']
     math_frames = min(frames // 2, max(FPS, round(math_length(math_strokes) / 380 * FPS)))
-    encode_board(encoder, board, math_strokes, color, math_frames, math_frames)
+    encode_board(output, board, math_strokes, color, math_frames, math_frames)
     rest = frames - math_frames
-    encode_board(encoder, board, notes, COLORS['note'], rest,
+    encode_board(output, board, notes, COLORS['note'], rest,
                  min(rest, max(FPS, round(math_length(notes) / 420 * FPS))))
 
 
@@ -264,6 +266,68 @@ def short_captions(text, pcm, start):
             for phrase, a, b in zip(phrases, boundaries, boundaries[1:])]
 
 
+def pace_take(text, pcm, start, fps):
+    """Insert thinking time at sentence breaks where the recording is already quiet."""
+    captions = short_captions(text, pcm, start)
+    end = round(start + len(pcm) / (2 * RATE), 3)
+    raw = {'start': round(start, 3), 'end': end, 'text': text, 'captions': captions}
+    paced_captions = [dict(part) for part in captions]
+    samples = memoryview(pcm).cast('h')
+    samples_per_frame = RATE // fps
+    half_window = RATE // 16
+    holds = {}
+    audio = bytearray()
+    previous = 0
+    added = 0
+    for i, part in enumerate(captions[:-1]):
+        if not part['text'].rstrip().endswith(('.', '?', '!')):
+            continue
+        expected = (part['end'] - start) * fps
+        # Caption boundaries are approximate. Require a quiet eighth of a second
+        # before lengthening it, so a timing estimate cannot split a spoken word.
+        first = max(math.ceil(expected - .45 * fps), math.ceil(half_window / samples_per_frame))
+        last = min(math.floor(expected + .45 * fps), (len(samples) - half_window) // samples_per_frame)
+        for frame in sorted(range(first, last + 1), key=lambda n: abs(n - expected)):
+            center = frame * samples_per_frame
+            if not (captions[i]['start'] + .15 < start + frame / fps < captions[i+1]['end'] - .15):
+                continue
+            if center * 2 <= previous or max(map(abs, samples[center-half_window:center+half_window])) > 200:
+                continue
+            hold = round(SENTENCE_HOLD_SECONDS * fps)
+            holds[frame] = hold
+            audio.extend(pcm[previous:center * 2])
+            audio.extend(bytes(hold * samples_per_frame * 2))
+            previous = center * 2
+            added += hold
+            # Both captions meet at the silent cut. Keep the finished idea visible during the hold.
+            boundary = round(start + (frame + added) / fps, 3)
+            paced_captions[i]['end'] = boundary
+            paced_captions[i+1]['start'] = boundary
+            break
+    audio.extend(pcm[previous:])
+    for original, paced in zip(captions, paced_captions):
+        for edge in ('start', 'end'):
+            if paced[edge] == original[edge]:
+                elapsed = original[edge] - start
+                extra = sum(hold for f, hold in holds.items() if f / fps <= elapsed)
+                paced[edge] = round(original[edge] + extra / fps, 3)
+    return raw, {**raw, 'captions': paced_captions, 'end': round(end + added / fps, 3)}, audio, holds
+
+
+class HeldFrames:
+    """Keep the last rendered frame on screen during each added silence."""
+
+    def __init__(self, stream, holds):
+        self.stream = stream
+        self.holds = holds
+        self.count = 0
+
+    def write(self, pixels):
+        self.count += 1
+        for _ in range(1 + self.holds.get(self.count, 0)):
+            self.stream.write(pixels)
+
+
 def build(folder, takes, *, lesson=LESSON, headings=QUESTIONS, stem='radicals-1',
           chapters_js='radicalVideoChapters', render_cue=None):
     MEDIA.mkdir(exist_ok=True)
@@ -284,7 +348,7 @@ def build(folder, takes, *, lesson=LESSON, headings=QUESTIONS, stem='radicals-1'
             heading = layout(headings[chapter_number], 46, 26, 3.5, 925)
             heading.append(([(46, 82), (160, 81), (256, 83)], 1.6))
             count = FPS
-            encode_board(encoder, board, heading, COLORS['green'], count, count)
+            encode_board(encoder.stdin, board, heading, COLORS['green'], count, count)
             voice.writeframes(bytes(count*RATE//FPS*2))
             clock += count
             diagram = None
@@ -293,26 +357,30 @@ def build(folder, takes, *, lesson=LESSON, headings=QUESTIONS, stem='radicals-1'
                 start = clock/FPS
                 spoken = len(pcm) / (2*RATE)
                 frames = math.ceil((spoken + .45) * FPS)
-                timeline[-1]['cues'].append({'start': start, 'end': round(start+spoken, 3), 'text': text,
-                                              'captions': short_captions(text, pcm, start)})
-                voice.writeframes(pcm + bytes(frames*RATE//FPS*2 - len(pcm)))
-                cue = timeline[-1]['cues'][-1]
+                cue, paced, audio, holds = pace_take(text, pcm, start, FPS)
+                timeline[-1]['cues'].append(paced)
+                holds[frames] = STEP_HOLD_SECONDS * FPS
+                length = frames + sum(holds.values())
+                voice.writeframes(audio + bytes(length * RATE // FPS * 2 - len(audio)))
+                output = HeldFrames(encoder.stdin, holds)
                 if render_cue:
-                    render_cue(encoder, board, chapter_number, row, frames, cue)
+                    render_cue(output, board, chapter_number, row, frames, cue)
                 elif (chapter_number, row) == (1, 3):
-                    animate_nine(encoder, board, line, frames, cue)
+                    animate_nine(output, board, line, frames, cue)
                 elif (chapter_number, row) == (2, 1):
-                    diagram = animate_groups(encoder, board, line, frames, cue)
+                    diagram = animate_groups(output, board, line, frames, cue)
                 else:
                     transition = 0
                     if diagram is not None:
                         transition = FPS // 2
                         for j in range(transition):
                             blend = Image.blend(diagram, board, (j+1)/transition)
-                            encoder.stdin.write(pixels(blend))
+                            output.write(pixels(blend))
                         diagram = None
-                    write_line(encoder, board, line, row, frames-transition, chapter_number)
-                clock += frames
+                    write_line(output, board, line, row, frames-transition, chapter_number)
+                if output.count != frames:
+                    raise ValueError(f"{stem}: expected {frames} animation frames, drew {output.count}")
+                clock += length
                 if chapter_number == 0 and row == 1:
                     board.resize(SIZE, Image.Resampling.LANCZOS).save(folder / f'{stem}-poster.png')
             print(f'Wrote {title} at {clock/FPS:.1f}s', flush=True)

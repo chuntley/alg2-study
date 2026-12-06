@@ -11,7 +11,7 @@ import tempfile
 import time
 import wave
 
-from build import MEDIA, RATE, SITE, short_captions
+from build import MEDIA, RATE, SITE, STEP_HOLD_SECONDS, SENTENCE_HOLD_SECONDS, pace_take
 from narration import MODEL, VOICE, api_key, narrate
 
 ROOT = SITE.parent
@@ -77,15 +77,13 @@ def build_lesson(n, lesson, key, folder):
             lead = 4
             length = (len(pcm) // 2 * FPS + RATE - 1) // RATE + lead + 10
             start = (total + lead) / FPS
-            cue = {
-                "start": round(start, 3),
-                "end": round(start + len(pcm) / (2 * RATE), 3),
-                "text": transcript,
-                "captions": short_captions(transcript, pcm, start),
-            }
-            chapters.append({"title": title, "start": round(total / FPS, 3), "cues": [cue]})
+            cue, paced, pcm, holds = pace_take(transcript, pcm, start, FPS)
+            chapters.append({"title": title, "start": round(total / FPS, 3), "cues": [paced]})
             frames, still = chapter_images(n, lesson, i, cue, length, FPS, folder)
-            images.update({total + offset: path for offset, path in frames.items()})
+            for offset, path in frames.items():
+                delay = sum(hold for frame, hold in holds.items() if lead + frame <= offset)
+                images[total + offset + delay] = path
+            length += sum(holds.values()) + STEP_HOLD_SECONDS * FPS
             if i == 0:
                 still.save(folder / f"{stem}-poster.png")
             silence = bytes(2 * lead * (RATE // FPS))
@@ -192,7 +190,7 @@ def main():
 
     def render(n):
         digest = hashlib.sha256(
-            json.dumps([MODEL, VOICE, source[n]], sort_keys=True).encode()
+            json.dumps([MODEL, VOICE, SENTENCE_HOLD_SECONDS, STEP_HOLD_SECONDS, source[n]], sort_keys=True).encode()
         ).hexdigest()
         previous = manifest.get(str(n), {})
         if (

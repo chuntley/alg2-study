@@ -139,7 +139,7 @@ def beats(chapter, row):
             (.34, 'one real root', hand('real root', 53, 379, 2.35, 207), BLUE)]
 
 
-def split_signs(encoder, board, frames):
+def split_signs(output, board, frames):
     # Start below the parent denominator and land in each child's sign slot.
     prefix, _ = lettering('−3 ', 0, 0, CHILD_SIZE)
     start = len(prefix)
@@ -158,12 +158,12 @@ def split_signs(encoder, board, frames):
             x = source_x + (target_x - source_x) * t + bend * sin(pi * t)
             y = 272 + (target_y - 272) * t
             stamp_at(moving, stamp, x - offset_x, y - offset_y)
-        encoder.stdin.write(pixels(moving))
+        output.write(pixels(moving))
     for stamp, (offset_x, offset_y), _, target_x, target_y, _ in markers:
         stamp_at(board, stamp, target_x - offset_x, target_y - offset_y)
 
 
-def render_cue(encoder, board, chapter, row, frames, cue):
+def render_cue(output, board, chapter, row, frames, cue):
     sequence = beats(chapter,row)
     starts = [0]
     for offset, phrase, _, _ in sequence[1:]:
@@ -176,12 +176,12 @@ def render_cue(encoder, board, chapter, row, frames, cue):
             moving = min(FPS, length//2)
             still = pixels(board)
             for _ in range(length-moving):
-                encoder.stdin.write(still)
-            split_signs(encoder,board,moving)
+                output.write(still)
+            split_signs(output,board,moving)
             segments, distances = geometry(strokes)
             ink_between(ImageDraw.Draw(board), segments, distances, 0, distances[-1], color)
         else:
-            encode_board(encoder,board,strokes,color,length,min(write_frames,length))
+            encode_board(output,board,strokes,color,length,min(write_frames,length))
 
 
 if __name__ == '__main__':

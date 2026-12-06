@@ -129,7 +129,7 @@ def beats(chapter, row):
     return [(0, '', hand('m = 1    or    m =', 278, 470, 3.8) + fraction('−7','2', 680, 491, 3.1), INK)]
 
 
-def render_cue(encoder, board, chapter, row, frames, cue):
+def render_cue(output, board, chapter, row, frames, cue):
     sequence = beats(chapter, row)
     starts = [0]
     for offset, phrase, _, _ in sequence[1:]:
@@ -146,7 +146,7 @@ def render_cue(encoder, board, chapter, row, frames, cue):
     for (_, _, strokes, ink), start, end in zip(sequence, starts, starts[1:]+[frames]):
         duration = end - start
         write_frames = max(FPS//2, round(math_length(strokes)*FPS/440))
-        encode_board(encoder, board, strokes, ink, duration, min(duration, write_frames))
+        encode_board(output, board, strokes, ink, duration, min(duration, write_frames))
 
 
 if __name__ == '__main__':
