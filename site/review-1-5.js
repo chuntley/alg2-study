@@ -1,6 +1,7 @@
 "use strict";
 
-(window.reviewLessons ||= []).push({
+window.reviewLessons = window.reviewLessons || [];
+window.reviewLessons.push({
   id: 1,
   title: "Radicals",
   intro: "Look at what the radical bar covers and which root it asks for. Then decide whether you need to pull out a perfect power, combine terms, or clear a denominator.",

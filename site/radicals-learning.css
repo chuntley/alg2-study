@@ -66,7 +66,6 @@
   margin: 0;
   border: 1px solid var(--lesson-rule);
   border-radius: 12px;
-  background: var(--paper);
 }
 
 .whiteboard-question .whiteboard-lesson .voice-credit {

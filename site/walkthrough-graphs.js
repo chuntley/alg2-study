@@ -53,7 +53,7 @@ window.drawWalkthroughGraph = function drawWalkthroughGraph() {
   if (plot.shade) {
     trace();
     const edgeY = plot.shade === "above" ? 0 : height;
-    ctx.lineTo(samples.at(-1)[0], edgeY);
+    ctx.lineTo(samples[samples.length - 1][0], edgeY);
     ctx.lineTo(samples[0][0], edgeY);
     ctx.closePath();
     ctx.fillStyle = "#33584c";

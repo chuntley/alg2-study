@@ -389,10 +389,24 @@ details[open] > summary::after { transform: rotate(225deg); margin-top: .24rem; 
   width: 100%;
   display: block;
   aspect-ratio: 16 / 9;
-  background: #fafbf7;
+  background: var(--ground);
   border-radius: 6px;
   margin-block: .65rem;
 }
+.loading-indicator { display: flex; align-items: center; gap: .55rem; }
+.loading-indicator::before {
+  content: "";
+  flex: none;
+  width: .9em;
+  height: .9em;
+  border: 2px solid var(--line);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: loading-turn .9s linear infinite;
+}
+@keyframes loading-turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .loading-indicator::before { animation: none; } }
+.whiteboard-lesson .loading-indicator { margin: .35rem 0; color: var(--mint); }
 #whiteboard-title { scroll-margin-top: 105px; }
 .whiteboard-captions {
   display: grid;

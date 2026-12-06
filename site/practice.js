@@ -199,13 +199,13 @@ window.makePractice = function makePractice(question) {
     const coefficients = [1, 0, -n * n, -m, k];
     const products = [""], sums = [coefficients[0]];
     for (const coefficient of coefficients.slice(1)) {
-      const product = n * sums.at(-1);
+      const product = n * sums[sums.length - 1];
       products.push(product);
       sums.push(coefficient + product);
     }
     return {
       prompt: `Divide x⁴ − ${n * n}x² − ${m}x + ${k} by x − ${n}. Give the quotient and remainder.`,
-      answer: `Use ${n} on the left because x − ${n} vanishes there. Keep the zero in the cubic column. Bring down 1, then multiply each bottom entry by ${n} and add in the next column. Read the first four bottom entries as coefficients starting at x³. The quotient is x³ + ${n}x² − ${m}. The remainder is ${sums.at(-1)}.`,
+      answer: `Use ${n} on the left because x − ${n} vanishes there. Keep the zero in the cubic column. Bring down 1, then multiply each bottom entry by ${n} and add in the next column. Read the first four bottom entries as coefficients starting at x³. The quotient is x³ + ${n}x² − ${m}. The remainder is ${sums[sums.length - 1]}.`,
       table: {
         label: "Synthetic division work",
         columns: ["", "x⁴", "x³", "x²", "x", "1"],

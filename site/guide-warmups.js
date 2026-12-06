@@ -29,7 +29,7 @@ window.guideWarmup = (() => {
       const [x,y] = map(point);
       return `<circle cx="${x}" cy="${y}" r="2.15"/>`;
     }).join("");
-    const anchors = points.map(([x,y]) => `(${x}, ${y})`.replaceAll("-", "−")).join(", ");
+    const anchors = points.map(([x,y]) => `(${x}, ${y})`.replace(/-/g, "−")).join(", ");
     return `<figure class="warmup-graph">
       <figcaption><strong>${name}</strong> <span>${formula}</span></figcaption>
       <svg viewBox="-63 -63 126 126" role="img" aria-label="${name} parent graph. ${shape}">
@@ -90,7 +90,7 @@ window.guideWarmup = (() => {
   return (topicIndex, prompt) => {
     const item = items[topicIndex];
     if (!item || !prompt) return "";
-    const escapedPrompt = prompt.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const escapedPrompt = scrub(prompt);
     return `<details class="warmup guide-warmup"><summary>Warm-up · ${item.title}</summary>
       <p>${escapedPrompt}</p><p>${item.hint}</p>
       <details class="warmup-check"><summary>${item.reveal}</summary>${item.answer()}</details>

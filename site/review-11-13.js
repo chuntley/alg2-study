@@ -1,6 +1,7 @@
 "use strict";
 
-(window.reviewLessons ||= []).push(
+window.reviewLessons = window.reviewLessons || [];
+window.reviewLessons.push(
   {
     id: 11,
     title: "Function graphs",

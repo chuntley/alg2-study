@@ -130,7 +130,7 @@ window.radicalsSlides = (() => {
     deck = document.querySelector(".radical-deck");
     if (!deck) return;
     show();
-    window.lessonFullscreen.mount(deck, {controls: deck.querySelector(".deck-intro")});
+    window.lessonFullscreen?.mount(deck, {controls: deck.querySelector(".deck-intro")});
     const disclosure = deck.closest("details");
     disclosure?.addEventListener("toggle", () => {
       if (disclosure.open || !timer) return;

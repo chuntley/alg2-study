@@ -8,19 +8,14 @@ const elements = Object.fromEntries([
   "progress-summary", "status",
 ].map((id) => [id, document.getElementById(id)]));
 const storageKey = "algebra2-review-v1";
-const defaultState = { last: 1, reviewed: [], scratch: {}, notes: "" };
-let state;
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-  state = {
-    last: questionById.has(saved?.last) ? saved.last : 1,
-    reviewed: Array.isArray(saved?.reviewed) ? saved.reviewed.filter((id) => questionById.has(id)) : [],
-    scratch: saved?.scratch && typeof saved.scratch === "object" ? saved.scratch : {},
-    notes: typeof saved?.notes === "string" ? saved.notes : "",
-  };
-} catch {
-  state = structuredClone(defaultState);
-}
+let saved;
+try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+const state = {
+  last: questionById.has(saved?.last) ? saved.last : 1,
+  reviewed: Array.isArray(saved?.reviewed) ? saved.reviewed.filter((id) => questionById.has(id)) : [],
+  scratch: saved?.scratch && typeof saved.scratch === "object" ? saved.scratch : {},
+  notes: typeof saved?.notes === "string" ? saved.notes : "",
+};
 
 let current = questionById.get(state.last);
 let activeView;
@@ -161,7 +156,7 @@ function renderNavigation(topic) {
   } else {
     topicList.innerHTML = matching.length ? matching.map((option) => {
       const first = option.questions[0].id;
-      const last = option.questions.at(-1).id;
+      const last = option.questions[option.questions.length - 1].id;
       const target = id ? Number(id[1]) : first;
       return `<a class="topic-link" href="#question-${target}" ${option === topic ? 'aria-current="true"' : ""}>${scrub(option.title)} <span class="topic-range">${first}–${last}</span></a>`;
     }).join("") : `<p class="empty">${id ? "That question is outside the assigned review." : "No matching topic. Try a question number."}</p>`;
@@ -250,8 +245,34 @@ function moreGuidance(paragraphs) {
   return `<details class="written-walkthrough more-guidance">
     <summary>More guidance</summary>
     ${paragraphs.map(text => `<p>${formatMath(text)}</p>`).join("")}
-    ${window.conceptReview.skillLink(current.id)}
+    ${window.conceptReview?.skillLink(current.id) ?? ""}
   </details>`;
+}
+
+function questionMediaStem(id) {
+  return ({1: "radicals-1", 50: "absolute-50", 62: "polynomial-62", 77: "inequality-77"})[id] || `guide-${id}`;
+}
+
+function whiteboardMedia(stem, label, voice) {
+  const media = `site/media/${stem}`;
+  return `<video controls playsinline preload="metadata" aria-label="${scrub(label)}"
+    poster="${media}-poster.png" src="${media}.mp4"><a href="${media}.mp4">Open the narrated video</a></video>
+    <div class="whiteboard-captions" hidden><span></span></div>
+    <p class="loading-indicator" data-chapters-loading role="status" hidden>Loading chapters…</p>
+    <button type="button" class="button" data-retry-chapters hidden>Retry loading chapters</button>
+    <div data-playback-status hidden>
+      <p role="status"></p>
+      <button type="button" class="button" data-retry-video>Retry video</button>
+    </div>
+    <p class="voice-credit">AI-generated narration${voice ? ` · ${scrub(voice)}` : ""} · <a href="${media}.mp4">Open video file</a></p>`;
+}
+
+function questionWhiteboard(id, guidance) {
+  if (window.whiteboardVideo?.has(id)) return window.whiteboardVideo.render(id, guidance);
+  const title = `Question ${id} at the whiteboard`;
+  return `<section class="whiteboard-lesson" aria-labelledby="whiteboard-title">
+    <h4 id="whiteboard-title" tabindex="-1">${title}</h4>${guidance}
+    <div class="whiteboard-media">${whiteboardMedia(questionMediaStem(id), title)}</div></section>`;
 }
 
 function renderHelp(topic) {
@@ -261,9 +282,7 @@ function renderHelp(topic) {
   let content;
   if (helpMode === "understand" && guideLesson) {
     const guidance = moreGuidance([firstMoves[current.id], guideLesson.steps[0][1]].filter(text => text && text !== guideLesson.intro));
-    const board = window.whiteboardVideo.has(current.id)
-      ? window.whiteboardVideo.render(current.id, guidance)
-      : `<div class="question-explainer"><h4>What to write first</h4><p>${scrub(guideLesson.intro)}</p></div>${guidance}`;
+    const board = questionWhiteboard(current.id, guidance);
     const graphDescriptions = {
       48: "Long division by a + 2. The three subtractions leave 4a², then −6a, then −8. The quotient above the bracket is a² + 4a − 6.",
       49: "Synthetic division with 8 outside. The coefficients are 1, 0, −64, −7, 61. The bottom row gives quotient coefficients 1, 8, 0, −7 and remainder 5.",
@@ -283,34 +302,34 @@ function renderHelp(topic) {
       <details class="written-walkthrough">
         <summary>Read the written solution for question ${current.id}</summary>
         ${renderSteps(guideLesson.steps, guidePointTables[current.id])}
-        ${graph ? `<figure class="guide-plot"><img src="site/media/guide-${current.id}-graph.png" alt="${scrub(graph)}"></figure>` : ""}
+        ${graph ? `<figure class="guide-plot"><img loading="lazy" decoding="async" src="site/media/guide-${current.id}-graph.png" alt="${scrub(graph)}"></figure>` : ""}
       </details>`;
   } else if (helpMode === "understand" && original) {
-    content = `${window.whiteboardVideo.render(current.id, moreGuidance([firstMoves[current.id], ...(original.guidance ?? topic.explanations)]))}
+    content = `${questionWhiteboard(current.id, moreGuidance([firstMoves[current.id], ...(original.guidance ?? topic.explanations)]))}
       <details class="written-walkthrough">
         <summary>${scrub(original.title)}</summary>
         ${renderSteps(original.steps, original.pointTable)}
-        ${current.id === 77 ? '<figure class="guide-plot"><img src="site/media/inequality-77-graph.png" alt="A dashed V with vertex (4, −1). At each x, the shading lies below the dashed boundary and includes the origin. The point (4, 0) is outside the shaded area."></figure>' : ""}
+        ${current.id === 77 ? '<figure class="guide-plot"><img loading="lazy" decoding="async" src="site/media/inequality-77-graph.png" alt="A dashed V with vertex (4, −1). At each x, the shading lies below the dashed boundary and includes the origin. The point (4, 0) is outside the shaded area."></figure>' : ""}
       </details>`;
   } else if (helpMode === "understand" && !practiceItem && current.id === 1) {
-    content = `${window.whiteboardVideo.render(1, moreGuidance([firstMoves[1], "Now split a²⁵ into pairs of equal factors. How many pairs fit, and how many copies of a are left?"]))}
-      <details class="written-walkthrough self-paced-notebook">
+    content = `${questionWhiteboard(1, moreGuidance([firstMoves[1], "Now split a²⁵ into pairs of equal factors. How many pairs fit, and how many copies of a are left?"]))}
+      ${window.radicalsSlides ? `<details class="written-walkthrough self-paced-notebook">
         <summary>Step through the notebook yourself</summary>
         ${window.radicalsSlides.render()}
       </details>
-      ${window.radicalsSlides.writtenSolution()}
+      ${window.radicalsSlides.writtenSolution()}` : ""}
       <div class="reference-links">
         ${external("https://openstax.org/books/elementary-algebra-2e/pages/9-2-simplify-square-roots#fs-id1169596377846", "See the number and variable steps together · OpenStax, Example 9.16")}
         ${external("https://www.purplemath.com/modules/radicals.htm", "See how pairs come out of a square root · Purplemath")}
       </div>`;
   } else if (helpMode === "understand") {
     const { first, next } = practiceMoves.get(current.id);
-    content = `<div class="question-explainer"><h4>What to write first</h4><p>${scrub(first)}</p></div>
-      ${moreGuidance([next])}`;
+    content = practiceItem ? `<div class="question-explainer"><h4>What to write first</h4><p>${scrub(first)}</p></div>
+      ${moreGuidance([next])}` : questionWhiteboard(current.id, moreGuidance([first, next]));
   } else if (helpMode === "example") {
     content = workedExample(example);
   } else {
-    content = window.conceptReview.skillLink(current.id) + videoResources(topic);
+    content = (window.conceptReview?.skillLink(current.id) ?? "") + videoResources(topic);
   }
   return `<aside class="help" aria-labelledby="help-title">
     <h3 id="help-title">${icon("bulb")} Get unstuck</h3>
@@ -324,7 +343,7 @@ function renderHelp(topic) {
 
 function renderStudy() {
   const topic = topicFor(current.id);
-  const hasWhiteboard = !practiceItem && window.whiteboardVideo.has(current.id);
+  const hasWhiteboard = !practiceItem;
   elements.lesson.classList.toggle("whiteboard-question", hasWhiteboard);
   elements.lesson.classList.toggle("lesson-q1", hasWhiteboard && current.id === 1);
   elements.lesson.classList.toggle("guide-solutions", hasWhiteboard && (window.guideLessons[current.id] || [50, 62].includes(current.id)));
@@ -349,7 +368,7 @@ function renderStudy() {
           ${current.id === question.id ? 'aria-current="page"' : ""}
           aria-label="Question ${question.id}${state.reviewed.includes(question.id) ? ", reviewed" : ""}">${question.id}</a>`
     ).join("")}</nav>
-    ${window.guideWarmup(topics.indexOf(topic), topic.warmup)}
+    ${window.guideWarmup?.(topics.indexOf(topic), topic.warmup) ?? ""}
     <div class="study-work">
       <article class="problem">
         <div class="problem-head">
@@ -378,14 +397,14 @@ function renderStudy() {
       ${before ? `<a class="button" href="#question-${before.id}">${icon("prev")} Question ${before.id}</a>` : `<button class="button" disabled>${icon("prev")} Previous question</button>`}
       ${after ? `<a class="button" href="#question-${after.id}">Question ${after.id} ${icon("arrow")}</a>` : `<button class="button" disabled>Last assigned question</button>`}
     </nav>`;
-  window.drawWalkthroughGraph();
-  window.radicalsSlides.mount();
-  window.whiteboardVideo.mount(current.id);
+  window.drawWalkthroughGraph?.();
+  window.radicalsSlides?.mount();
+  window.whiteboardVideo?.mount(current.id);
 }
 
 function renderRoute() {
   elements.lesson.querySelector("video")?.pause();
-  window.radicalsSlides.stop();
+  window.radicalsSlides?.stop();
   let route = location.hash.slice(1) || "review";
   if (/^(?:sources(?:\?|$)|source-)/.test(route)) {
     route = "review";
@@ -433,7 +452,7 @@ function renderRoute() {
       practiceItem = null;
       answerVisible = false;
       helpMode = "understand";
-      if (current.id === 1) window.radicalsSlides.reset();
+      if (current.id === 1) window.radicalsSlides?.reset();
     }
     renderStudy();
     if (next) {
@@ -539,7 +558,11 @@ document.addEventListener("click", (event) => {
     renderNavigation(topicFor(current.id));
     announce(reviewed ? `Question ${current.id} marked reviewed.` : `Question ${current.id} marked for review.`);
     return;
-  } else if (action.startsWith("help-")) helpMode = action.slice(5);
+  } else if (action.startsWith("help-")) {
+    const requested = action.slice(5);
+    if (helpMode === requested) return;
+    helpMode = requested;
+  }
   renderStudy();
   if (action === "generate" || action === "original") moveFocus("problem-title");
   else document.querySelector(`[data-action="${action}"]`)?.focus();

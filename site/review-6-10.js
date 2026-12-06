@@ -1,6 +1,7 @@
 "use strict";
 
-(window.reviewLessons ||= []).push(
+window.reviewLessons = window.reviewLessons || [];
+window.reviewLessons.push(
   {
     id: 6,
     title: "Polynomial division",

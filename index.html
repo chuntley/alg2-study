@@ -6,33 +6,27 @@
   <meta name="theme-color" content="#151b20">
   <title>Algebra II · Mid-Year Review</title>
   <link rel="icon" type="image/svg+xml" href="site/favicon.svg">
-  <link rel="stylesheet" href="site/style.css">
-  <link rel="stylesheet" href="site/radicals-learning.css">
+  <link rel="stylesheet" href="site/style.css?v=896109e4">
+  <link rel="stylesheet" href="site/radicals-learning.css?v=7aec79c0">
   <link rel="stylesheet" href="site/guide-warmups.css">
   <script defer src="site/data.js"></script>
-  <script defer src="site/practice.js"></script>
+  <script defer src="site/practice.js?v=b19d4293"></script>
   <script defer src="site/walkthroughs.js"></script>
   <script defer src="site/guide-2-39.js"></script>
   <script defer src="site/guide-40-69.js"></script>
   <script defer src="site/guide-70-90.js"></script>
-  <script defer src="site/guide-warmups.js"></script>
-  <script defer src="site/media/guide-cues.js"></script>
-  <script defer src="site/walkthrough-graphs.js"></script>
-  <script defer src="site/media/radicals-1-cues.js"></script>
-  <script defer src="site/media/absolute-50-cues.js"></script>
-  <script defer src="site/media/polynomial-62-cues.js"></script>
-  <script defer src="site/media/inequality-77-cues.js"></script>
+  <script defer src="site/guide-warmups.js?v=50818986"></script>
+  <script defer src="site/walkthrough-graphs.js?v=fce64ef3"></script>
   <script defer src="site/lesson-fullscreen.js"></script>
-  <script defer src="site/radicals-video.js"></script>
-  <script defer src="site/radicals-slides.js"></script>
+  <script defer src="site/radicals-video.js?v=c9644ea6"></script>
+  <script defer src="site/radicals-slides.js?v=aefbba92"></script>
   <link rel="stylesheet" href="site/review.css">
-  <script defer src="site/review-1-5.js"></script>
-  <script defer src="site/review-6-10.js"></script>
-  <script defer src="site/review-11-13.js"></script>
+  <script defer src="site/review-1-5.js?v=9e009c55"></script>
+  <script defer src="site/review-6-10.js?v=1270971b"></script>
+  <script defer src="site/review-11-13.js?v=c1ee78e9"></script>
   <script defer src="site/review-videos.js"></script>
-  <script defer src="site/media/review-cues.js"></script>
-  <script defer src="site/concept-review.js"></script>
-  <script defer src="site/app.js"></script>
+  <script defer src="site/concept-review.js?v=a178faf1"></script>
+  <script defer src="site/app.js?v=c7c92be2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -74,7 +68,12 @@
         </div>
         <div class="progress-summary" id="progress-summary"></div>
       </aside>
-      <section class="lesson" id="lesson" aria-label="Current lesson"></section>
+      <section class="lesson" id="lesson" aria-label="Current lesson">
+        <p class="loading-indicator" role="status">Loading the lesson…</p>
+        <details><summary>Lesson taking a while?</summary>
+          <button class="button" type="button" onclick="location.reload()">Reload page</button>
+        </details>
+      </section>
     </div>
   </main>
   <footer class="site-footer"><span>Algebra II semester review</span><a href="#study">Open study guide</a></footer>

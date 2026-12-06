@@ -49,6 +49,7 @@ window.conceptReview = (() => {
   function skillLink(question) {
     const [id, step] = guideChapters.find(([, , questions]) => questions.includes(question));
     const lesson = lessons.find(item => item.id === id);
+    if (!lesson) return "";
     return `<a class="skill-review-link" href="${chapterHref(lesson, step)}">Review the skill · ${scrub(lesson.steps[step][0])} ${icon("arrow")}</a>`;
   }
 
@@ -74,7 +75,7 @@ window.conceptReview = (() => {
   }
 
   function videoList(concepts) {
-    return concepts.flatMap(([number]) => window.reviewVideos[number]).map(video => {
+    return concepts.flatMap(([number]) => window.reviewVideos?.[number] ?? []).map(video => {
       const start = new URL(video.url).searchParams.get("t");
       const seconds = start && /^\d+s?$/.test(start) ? parseInt(start, 10) : 0;
       const time = seconds ? " · " + timeLabel(seconds) : "";
@@ -93,10 +94,7 @@ window.conceptReview = (() => {
     const specificStep = requested === lesson.id && Number.isInteger(requestedStep) && !!lesson.steps[requestedStep];
     if (specificStep) positions[lesson.id] = requestedStep;
     const choicesForLesson = chapterChoices(lesson);
-    const recording = window.reviewRecordings[lesson.id];
-    const chapters = recording.chapters;
     const next = lessons[lessons.indexOf(lesson) + 1];
-    const media = "site/media/review-" + lesson.id;
     const reviewed = completed.has(lesson.id);
     navigation();
     save();
@@ -107,23 +105,17 @@ window.conceptReview = (() => {
       </header>
       <p class="concept-intro">${scrub(lesson.intro)}</p>
       <div class="concept-tools">
-        <h2 id="concept-choices-title">${choicesForLesson.length > 1 ? "Jump to a concept" : "Concept in this lesson"}</h2>
+        <h2 id="concept-choices-title" hidden>${choicesForLesson.length > 1 ? "Jump to a concept" : "Concept in this lesson"}</h2>
         <button type="button" data-review-videos>${icon("play")} Videos to watch</button>
-        <div class="concept-choices" role="group" aria-labelledby="concept-choices-title">
+        <div hidden class="concept-choices" role="group" aria-labelledby="concept-choices-title">
           ${choicesForLesson.map(([title, step]) => `<button type="button" data-review-concept="${step}">${scrub(title)}</button>`).join("")}
         </div>
       </div>
       <section class="whiteboard-lesson concept-theater" aria-labelledby="review-title">
         <div class="concept-film">
-          <video controls playsinline preload="metadata" aria-label="${scrub(lesson.title)} narrated whiteboard"
-            src="${media}.mp4" poster="${media}-poster.png"><a href="${media}.mp4">Open the whiteboard video</a></video>
-          <div class="whiteboard-captions" hidden><span></span></div>
-          <p class="voice-credit">AI-generated narration · OpenAI Marin</p>
+          ${whiteboardMedia(`review-${lesson.id}`, `${lesson.title} narrated whiteboard`, "OpenAI Marin")}
         </div>
-        <nav class="concept-chapters" aria-label="Whiteboard chapters">
-          <h2>Jump to a step</h2>
-          ${chapters.map((c, i) => `<button type="button" data-video-chapter="${i}"><time>${timeLabel(c.start)}</time><span>${scrub(c.title)}</span></button>`).join("")}
-        </nav>
+        <nav hidden class="concept-chapters" aria-label="Whiteboard chapters"><h2>Jump to a step</h2></nav>
       </section>
       <section class="concept-notebook" aria-label="Lesson notes">
         <details><summary>Read the worked steps</summary>
@@ -157,8 +149,9 @@ window.conceptReview = (() => {
       navigation();
     });
     const choices = [...elements.lesson.querySelectorAll("[data-review-concept]")];
+    const newestFirst = choices.slice().reverse();
     function markConcept(chapter) {
-      const currentChoice = choices.findLast(button => Number(button.dataset.reviewConcept) <= chapter) || choices[0];
+      const currentChoice = newestFirst.find(button => Number(button.dataset.reviewConcept) <= chapter) || choices[0];
       for (const button of choices) {
         if (button === currentChoice) button.setAttribute("aria-current", "step");
         else button.removeAttribute("aria-current");
@@ -176,7 +169,15 @@ window.conceptReview = (() => {
       heading.scrollIntoView({block: "start"});
     });
     const video = elements.lesson.querySelector("video");
-    window.whiteboardVideo.mount(null, {chapters, startChapter: positions[lesson.id], onChapter(index) {
+    window.whiteboardVideo?.mount(null, {id: lesson.id, startChapter: positions[lesson.id], showChapters(chapters) {
+      const nav = elements.lesson.querySelector(".concept-chapters");
+      nav.insertAdjacentHTML("beforeend", chapters.map((c, i) =>
+        `<button type="button" data-video-chapter="${i}"><time>${timeLabel(c.start)}</time><span>${scrub(c.title)}</span></button>`
+      ).join(""));
+      nav.hidden = false;
+      elements.lesson.querySelector("#concept-choices-title").hidden = false;
+      elements.lesson.querySelector(".concept-choices").hidden = false;
+    }, onChapter(index) {
       if (elements.lesson.querySelector("video") !== video || positions[lesson.id] === index) return;
       positions[lesson.id] = index;
       if (specificStep) history.replaceState(history.state, "", chapterHref(lesson, index));
