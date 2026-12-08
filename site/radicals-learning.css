@@ -496,3 +496,16 @@
 .radical-deck.lesson-fullscreen-active .notebook-work .board-equation {
   font-size: clamp(1.2rem, 3.6vw, 2.5rem);
 }
+
+.board-pictures {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: center / contain no-repeat;
+}
+.whiteboard-lesson audio { display: block; width: 100%; }
+.lesson-fullscreen-active > .board-pictures { flex: 1 1 0; min-height: 0; }
+.lesson-fullscreen-active > audio { flex-shrink: 0; }
+.whiteboard-lesson [data-board-cc] { width: fit-content; }

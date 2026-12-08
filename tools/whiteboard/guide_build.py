@@ -12,6 +12,7 @@ import time
 import wave
 
 from build import MEDIA, RATE, SITE, STEP_HOLD_SECONDS, SENTENCE_HOLD_SECONDS, pace_take
+from image_playback import export_images
 from narration import MODEL, VOICE, api_key, narrate
 
 ROOT = SITE.parent
@@ -164,6 +165,7 @@ def build_lesson(n, lesson, key, folder):
     if plot:
         plot.save(folder / f"{stem}-graph.png")
         names.append(f"{stem}-graph.png")
+    export_images(folder / f"{stem}.mp4", MEDIA)
     for name in names:
         (folder / name).replace(MEDIA / name)
     return chapters
@@ -198,6 +200,7 @@ def main():
             and previous.get("revision") == digest
             and (MEDIA / f"{stem}-{n}.mp4").is_file()
             and (MEDIA / f"{stem}-{n}-poster.png").is_file()
+            and (MEDIA / f"{stem}-{n}-pictures/timing.js").is_file()
         ):
             return n, None
         with tempfile.TemporaryDirectory(dir=ROOT / "tools") as folder:

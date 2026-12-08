@@ -116,7 +116,7 @@ window.lessonFullscreen = (() => {
         }
       }
       // On iPhone, Safari may allow fullscreen for a video even without the element API.
-      if (video) {
+      if (video instanceof HTMLVideoElement) {
         try {
           if (video.webkitSupportsFullscreen && video.webkitEnterFullscreen) {
             video.webkitEnterFullscreen();

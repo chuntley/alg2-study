@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw
 
 from lettering import lettering
 from lesson import LESSON
+from image_playback import export_images
 from narration import api_key, narrate
 
 SITE = Path(__file__).resolve().parents[2] / 'site'
@@ -393,6 +394,7 @@ def build(folder, takes, *, lesson=LESSON, headings=QUESTIONS, stem='radicals-1'
         json.dumps(timeline, indent=2, ensure_ascii=False) +
         f';\nwindow.{chapters_js.removesuffix("Chapters")}Voice = "OpenAI Marin";\n')
 
+    export_images(folder / f"{stem}.mp4", MEDIA)
     for name in (f'{stem}.mp4', f'{stem}-poster.png', f'{stem}-cues.js'):
         (folder / name).replace(MEDIA / name)
 

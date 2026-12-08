@@ -168,7 +168,7 @@ window.conceptReview = (() => {
       heading.focus({preventScroll: true});
       heading.scrollIntoView({block: "start"});
     });
-    const video = elements.lesson.querySelector("video");
+    const video = elements.lesson.querySelector("[data-board-media]");
     window.whiteboardVideo?.mount(null, {id: lesson.id, startChapter: positions[lesson.id], showChapters(chapters) {
       const nav = elements.lesson.querySelector(".concept-chapters");
       nav.insertAdjacentHTML("beforeend", chapters.map((c, i) =>
@@ -178,7 +178,7 @@ window.conceptReview = (() => {
       elements.lesson.querySelector("#concept-choices-title").hidden = false;
       elements.lesson.querySelector(".concept-choices").hidden = false;
     }, onChapter(index) {
-      if (elements.lesson.querySelector("video") !== video || positions[lesson.id] === index) return;
+      if (elements.lesson.querySelector("[data-board-media]") !== video || positions[lesson.id] === index) return;
       positions[lesson.id] = index;
       if (specificStep) history.replaceState(history.state, "", chapterHref(lesson, index));
       markConcept(index);

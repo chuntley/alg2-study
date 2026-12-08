@@ -128,13 +128,22 @@ window.whiteboardVideo = (() => {
     captionStrip.dataset.longestCue = Array.from(captions.cues ?? [], cue => cue.text)
       .reduce((longest, text) => text.length > longest.length ? text : longest, "");
     captions.mode = "disabled";
+    const toggle = lesson.querySelector("[data-board-cc]");
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        captions.mode = captions.mode === "disabled" ? "hidden" : "disabled";
+        syncCaptions();
+      });
+    }
     function syncCaptions() {
       const nativePresentation = document.fullscreenElement === video
         || document.webkitFullscreenElement === video
         || document.pictureInPictureElement === video
         || video.webkitDisplayingFullscreen
         || ["fullscreen", "picture-in-picture"].includes(video.webkitPresentationMode);
-      const inline = captions.mode === "showing" && !nativePresentation;
+      const inline = toggle ? captions.mode !== "disabled" : captions.mode === "showing" && !nativePresentation;
+      toggle?.setAttribute("aria-pressed", String(inline));
       video.classList.toggle("inline-captions", inline);
       captionStrip.hidden = !inline;
       captionText.textContent = inline ? Array.from(captions.activeCues ?? [], cue => cue.text).join(" ") : "";
@@ -151,7 +160,10 @@ window.whiteboardVideo = (() => {
   function mount(questionId, review) {
     const lesson = document.querySelector(".whiteboard-lesson");
     if (!lesson) return;
-    const video = lesson.querySelector("video");
+    const video = lesson.querySelector("[data-board-media]");
+    if (video.tagName === "AUDIO") {
+      window.whiteboardPictures.mount(video, review ? `review-${review.id}` : questionMediaStem(questionId));
+    }
     let chapters = [];
     let buttons = [];
     window.lessonFullscreen?.mount(video.parentElement, {video});

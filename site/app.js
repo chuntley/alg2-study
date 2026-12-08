@@ -258,8 +258,18 @@ const whiteboardMediaVersion = "paced-1";
 function whiteboardMedia(stem, label, voice) {
   const media = `site/media/${stem}`;
   const videoUrl = `${media}.mp4?v=${whiteboardMediaVersion}`;
-  return `<video controls playsinline preload="metadata" aria-label="${scrub(label)}"
-    poster="${media}-poster.png" src="${videoUrl}"><a href="${videoUrl}">Open the narrated video</a></video>
+  const pictures = window.whiteboardPictures && (window.whiteboardPictures.desktopSafari
+    || new URLSearchParams(location.search).get("playback") === "pictures");
+  const player = pictures ? `<canvas class="board-pictures" width="1024" height="576" role="img"
+    aria-label="${scrub(label)} animation" style="background-image:url('${media}-poster.png')"></canvas>
+    <audio controls preload="metadata" data-board-media aria-label="${scrub(label)} narration"
+      src="${media}-pictures/voice.m4a?v=${whiteboardMediaVersion}"></audio>
+    <p data-picture-status role="status" hidden></p>
+    <button type="button" class="button" data-retry-pictures hidden>Retry pictures</button>
+    <button type="button" class="button" data-board-cc aria-pressed="false" hidden>Captions</button>`
+    : `<video data-board-media controls playsinline preload="metadata" aria-label="${scrub(label)}"
+    poster="${media}-poster.png" src="${videoUrl}"><a href="${videoUrl}">Open the narrated video</a></video>`;
+  return `${player}
     <div class="whiteboard-captions" hidden><span></span></div>
     <p class="loading-indicator" data-chapters-loading role="status" hidden>Loading chapters…</p>
     <button type="button" class="button" data-retry-chapters hidden>Retry loading chapters</button>
@@ -406,7 +416,7 @@ function renderStudy() {
 }
 
 function renderRoute() {
-  elements.lesson.querySelector("video")?.pause();
+  elements.lesson.querySelector("[data-board-media]")?.pause();
   window.radicalsSlides?.stop();
   let route = location.hash.slice(1) || "review";
   if (/^(?:sources(?:\?|$)|source-)/.test(route)) {
@@ -438,7 +448,7 @@ function renderRoute() {
     window.conceptReview.render(Number(reviewRoute[1]), Number(reviewRoute[2]) - 1);
     if (focusQuestion) {
       if (reviewRoute[2]) {
-        const video = elements.lesson.querySelector("video");
+        const video = elements.lesson.querySelector("[data-board-media]");
         video.focus({preventScroll: true});
         video.scrollIntoView({block: "center"});
       } else {
