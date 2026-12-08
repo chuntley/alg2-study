@@ -129,31 +129,20 @@ window.whiteboardVideo = (() => {
       .reduce((longest, text) => text.length > longest.length ? text : longest, "");
     captions.mode = "disabled";
     const toggle = lesson.querySelector("[data-board-cc]");
-    if (toggle) {
-      toggle.hidden = false;
-      toggle.addEventListener("click", () => {
-        captions.mode = captions.mode === "disabled" ? "hidden" : "disabled";
-        syncCaptions();
-      });
-    }
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      captions.mode = captions.mode === "disabled" ? "hidden" : "disabled";
+      syncCaptions();
+    });
     function syncCaptions() {
-      const nativePresentation = document.fullscreenElement === video
-        || document.webkitFullscreenElement === video
-        || document.pictureInPictureElement === video
-        || video.webkitDisplayingFullscreen
-        || ["fullscreen", "picture-in-picture"].includes(video.webkitPresentationMode);
-      const inline = toggle ? captions.mode !== "disabled" : captions.mode === "showing" && !nativePresentation;
-      toggle?.setAttribute("aria-pressed", String(inline));
-      video.classList.toggle("inline-captions", inline);
-      captionStrip.hidden = !inline;
-      captionText.textContent = inline ? Array.from(captions.activeCues ?? [], cue => cue.text).join(" ") : "";
+      const enabled = captions.mode !== "disabled";
+      toggle.setAttribute("aria-pressed", String(enabled));
+      captionStrip.hidden = !enabled;
+      captionText.textContent = enabled ? Array.from(captions.activeCues ?? [], cue => cue.text).join(" ") : "";
     }
     captions.addEventListener("cuechange", syncCaptions);
     video.textTracks.addEventListener("change", syncCaptions);
-    for (const event of ["seeked", "fullscreenchange", "webkitpresentationmodechanged",
-      "webkitbeginfullscreen", "webkitendfullscreen", "enterpictureinpicture", "leavepictureinpicture"]) {
-      video.addEventListener(event, syncCaptions);
-    }
+    video.addEventListener("seeked", syncCaptions);
     syncCaptions();
   }
 
@@ -161,9 +150,7 @@ window.whiteboardVideo = (() => {
     const lesson = document.querySelector(".whiteboard-lesson");
     if (!lesson) return;
     const video = lesson.querySelector("[data-board-media]");
-    if (video.tagName === "AUDIO") {
-      window.whiteboardPictures.mount(video, review ? `review-${review.id}` : questionMediaStem(questionId));
-    }
+    window.whiteboardPictures.mount(video, review ? `review-${review.id}` : questionMediaStem(questionId));
     let chapters = [];
     let buttons = [];
     window.lessonFullscreen?.mount(video.parentElement, {video});
@@ -177,7 +164,7 @@ window.whiteboardVideo = (() => {
       notice.hidden = false;
     }
     function showError() {
-      showNotice("The whiteboard couldn’t play. Retry the video or open the video file.");
+      showNotice("The whiteboard couldn’t play. Retry playback or open the video file.");
     }
 
     let activeChapter = -1;
@@ -193,7 +180,7 @@ window.whiteboardVideo = (() => {
       video.play().catch(error => {
         if (error.name === "AbortError" || !video.isConnected) return;
         if (error.name === "NotAllowedError") {
-          showNotice("Press Play in the video controls to start the whiteboard.");
+          showNotice("Press Play in the audio controls to start the whiteboard.");
           video.focus();
         } else showError();
       });
@@ -264,10 +251,11 @@ window.whiteboardVideo = (() => {
         else play();
         // On a phone the chapter list and the board can be multiple screens apart.
         if (window.matchMedia("(max-width: 820px), (max-width: 940px) and (max-height: 520px)").matches) {
-          const frame = video.getBoundingClientRect();
+          const board = lesson.querySelector(".board-pictures");
+          const frame = board.getBoundingClientRect();
           if (frame.top < 0 || frame.bottom > window.innerHeight) {
             video.focus({preventScroll: true});
-            video.scrollIntoView({block: "center"});
+            board.scrollIntoView({block: "center"});
           }
         }
       }));

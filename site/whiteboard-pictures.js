@@ -4,8 +4,6 @@
 window.boardTimings = Object.create(null);
 window.whiteboardPictures = (() => {
   const requests = new Map();
-  const desktopSafari = /Macintosh/.test(navigator.userAgent)
-    && /Version\/[^ ]+.*Safari\//.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
 
   function loadTiming(stem, folder) {
     if (!requests.has(stem)) {
@@ -121,5 +119,5 @@ window.whiteboardPictures = (() => {
     retry.addEventListener("click", start);
     start();
   }
-  return {desktopSafari, mount};
+  return {mount};
 })();

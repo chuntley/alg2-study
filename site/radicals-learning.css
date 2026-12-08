@@ -62,7 +62,7 @@
   min-width: 0;
 }
 
-.whiteboard-question .whiteboard-lesson video {
+.whiteboard-question .board-pictures {
   margin: 0;
   border: 1px solid var(--lesson-rule);
   border-radius: 12px;
@@ -387,29 +387,12 @@
 .guide-plot { margin: .75rem auto; max-width: 32rem; }
 .guide-plot img { display: block; width: 100%; height: auto; border-radius: 8px; }
 
-@media (max-width: 620px) {
-  .whiteboard-question .whiteboard-media, .concept-film {
-    container-type: inline-size;
-  }
-
-  /* Keep native touch controls below the handwriting when a student pauses to copy a line. */
-  .whiteboard-question .whiteboard-media:not(.lesson-fullscreen-active) video:not(:fullscreen),
-  .concept-theater .concept-film:not(.lesson-fullscreen-active) video:not(:fullscreen) {
-    height: calc(56.25cqi + 54px);
-    aspect-ratio: auto;
-    object-fit: contain;
-    object-position: center top;
-    background: #151b20;
-  }
-}
-
 @media (max-width: 940px) and (max-height: 520px) and (orientation: landscape) {
-  .whiteboard-lesson .lesson-fullscreen-player:not(.lesson-fullscreen-active) > video:not(:fullscreen) {
+  .whiteboard-lesson .lesson-fullscreen-player:not(.lesson-fullscreen-active) > .board-pictures {
     height: min(56.25vw, calc(100svh - 4.5rem));
     aspect-ratio: auto;
     object-fit: contain;
     object-position: center;
-    background: var(--ground);
   }
 }
 
@@ -456,19 +439,6 @@
 .lesson-fullscreen-player.lesson-fullscreen-active {
   display: flex;
   flex-direction: column;
-}
-
-.whiteboard-lesson .lesson-fullscreen-player.lesson-fullscreen-active > video {
-  flex: 1 1 0;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  aspect-ratio: auto;
-  object-fit: contain;
-  object-position: center;
-  border: 0;
-  border-radius: 0;
-  background: #101619;
 }
 
 .lesson-fullscreen-player.lesson-fullscreen-active > .whiteboard-captions {
